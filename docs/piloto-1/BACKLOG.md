@@ -102,6 +102,7 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 | Al reconectarse la pantalla, los pasos pueden salir repetidos | H6 | Numerarlos y pedir solo los que faltan |
 | Supabase se pausa tras una semana sin uso | Todas | Aceptarlo: el error dice cómo reactivarlo |
 | No se sabe si las dos fotos se pueden publicar | Ninguna | Aceptarlo mientras el repositorio sea privado. Se resuelve antes de publicarlo |
+| `main` no está protegida: un push hecho a mano entra sin PR | Todas | Aceptado por la usuaria mientras el repositorio sea privado. Al publicarlo se activa la protección de ramas |
 
 ## Cortes
 
