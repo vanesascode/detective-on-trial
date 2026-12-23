@@ -174,7 +174,7 @@ El orden está en [`ROADMAP.md`](ROADMAP.md).
 
 ### Piloto 1: un agente y la comisaria
 
-Es un chat: el agente se plantea cada petición, dice lo que ha decidido y se para hasta que la comisaria le contesta. Luego sale la evaluación. Está explicado, con ejemplos, en [`CASO-Y-JUEGO.md`](../caso-01/CASO-Y-JUEGO.md), sección 10.
+Es un chat: el agente se plantea cada petición, dice lo que ha decidido y se para hasta que la comisaria le contesta. Luego sale la evaluación. Está explicado, con ejemplos, en [`SPEC.md`](../piloto-1/SPEC.md), sección 4.
 
 ### Los errores tienen consecuencias
 

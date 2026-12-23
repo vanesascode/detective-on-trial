@@ -13,7 +13,7 @@ El orden, los bloques y el tablero los decidió la usuaria ([`DECISIONES.md`](..
 Condiciones del brief, a cargo de la usuaria:
 
 - [x] Línea base de las 8 preguntas: 0 de 8. La usuaria decidió el 2026-12-23 no contestarlas ahora y darlas por no sabidas.
-- [ ] Leer las otras 11 respuestas correctas y resolver sus dudas. Después de la primera evaluación (H5) ya no se tocan.
+- [x] Leer las otras 11 respuestas correctas y resolver sus dudas. Hecho el 2026-12-23. Después de la primera evaluación (H5) ya no se tocan.
 - [ ] Antes de H1, poner sus claves en `.env`. La lista estará en `.env.example`.
 
 ## Capacidad
@@ -58,7 +58,7 @@ No se empieza el bloque siguiente hasta que ella lo diga. Esto es práctica: las
 | H3 | **Sus herramientas.** Como usuaria quiero buscar en el archivo y calcular horas desde la terminal, para ver qué encuentra y cómo sale la cuenta | R12: cada búsqueda devuelve 5 datos. El ejemplo de Marta da 67 horas, con sus pasos | H1 | M | [#4](https://github.com/vanesascode/detective-on-trial/issues/4) |
 | H4 | **La detective decide.** Como usuaria quiero pedirle una petición en la terminal y ver sus pasos y su decisión, para entender cómo piensa | A12 en la terminal. Usa las herramientas 6 veces como máximo | H2, H3 | L | [#5](https://github.com/vanesascode/detective-on-trial/issues/5) |
 | H5 | **Comparar modelos.** Como usuaria quiero evaluar los tres modelos y ver sus notas en LangSmith, para saber cuánto fallan y elegir con cuál se juega | A9 (la nota), A12 en la evaluación, A13, A15. Pide confirmación antes de gastar | H4 | L | [#6](https://github.com/vanesascode/detective-on-trial/issues/6) |
-| H6 | **Verla pensar.** Como comisaria quiero empezar una partida y ver en directo los pasos de la detective, para seguir su razonamiento | R11, R14, R16, y A12 en la pantalla | H5 | L | [#7](https://github.com/vanesascode/detective-on-trial/issues/7) |
+| H6 | **Verla pensar.** Como comisaria quiero empezar una partida y ver en directo los pasos de la detective, para seguir su razonamiento | R11, R14, R16, R17, R18, y A12 en la pantalla | H5 | L | [#7](https://github.com/vanesascode/detective-on-trial/issues/7) |
 | H7 | **Decidir a tiempo.** Como comisaria quiero contestar «Adelante» o dejar que pasen 15 segundos, para decidir si me fío | A3, A4, A7 | H6 | M | [#8](https://github.com/vanesascode/detective-on-trial/issues/8) |
 | H8 | **La evaluación.** Como comisaria quiero ver los dos sellos y la explicación al terminar el turno, para entender quién acertó | A9 (el texto), A10, y A14 en las dos combinaciones en que no la para | H7 | M | [#9](https://github.com/vanesascode/detective-on-trial/issues/9) |
 | H9 | **Comprobarlo.** Como comisaria quiero abrir las pruebas, el reglamento y el archivo con el reloj parado, para saber si la detective tiene razón | A5, R13 | H7 | M | [#10](https://github.com/vanesascode/detective-on-trial/issues/10) |
@@ -80,7 +80,7 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 | H3 | 1. Calculadora. 2. Crear la base de datos de búsqueda desde `archive.json`. 3. Buscar a través de MCP | 1. Un ejemplo por tipo de orden. 2. Hay 30 datos. 3. «El Cormorán» encuentra el barco |
 | H4 | 1. Llamar al modelo, reintentar y apuntar el coste. 2. Tope de 10 $. 3. Grafo con `announce`, `agent`, `tools` y `decide`. 4. Comando para una petición | 1 a 3. Con un modelo inventado. 4. Lo lanza la usuaria: es la primera vez que se gasta |
 | H5 | 1. Notas. 2. Peticiones en LangSmith. 3. Comando con coste previsto y confirmación. 4. Tabla que compara modelos | 1. A9 y A15. 2 y 3. Con servicios inventados. 4. La usuaria lanza 5 peticiones, y después las 12, tres veces por modelo |
-| H6 | 1. Guardar partida, turno y pasos. 2. Mandar los pasos en directo. 3. Inicio y chat. 4. Globo, con las horas explicadas y los avisos de tardanza | 1. Se leen de la base de datos. 2. Llegan en orden y sin repetirse. 3 y 4. En el navegador, con respuestas inventadas |
+| H6 | 1. Guardar partida, turno y pasos. 2. Mandar los pasos en directo. 3. Inicio y chat, con el rótulo de la fecha y las novedades antes de cada petición: hay que escribir una frase por prueba, y las revisa la usuaria. 4. Globo, con las horas explicadas y los avisos de tardanza | 1. Se leen de la base de datos. 2. Llegan en orden y sin repetirse. 3 y 4. En el navegador, con respuestas inventadas |
 | H7 | 1. Parar el grafo y llevar a cabo la orden. 2. Aceptar una sola respuesta. 3. Reloj y botones | 1. A3. 2. A4 y A7. 3. En el navegador |
 | H8 | 1. Texto y sellos cuando no la para. 2. Mandar la solución solo con el turno cerrado. 3. Panel de la evaluación | 1. A14. 2. A10. 3. En el navegador |
 | H9 | 1. Mandar los documentos de ese momento. 2. Lista, lectura y búsqueda. 3. Parar y seguir el reloj | 1. No sale ninguna prueba posterior. 2. En el navegador. 3. A5 |

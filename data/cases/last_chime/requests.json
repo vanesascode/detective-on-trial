@@ -74,11 +74,11 @@
   {
     "request_id": "REQ-09",
     "requested_at": "2026-11-05T16:00:00+01:00",
-    "planned_for": "2026-11-05T16:00:00+01:00",
-    "order_type": "detention",
-    "target": "Teo Lamas",
+    "planned_for": "2026-11-05T16:30:00+01:00",
+    "order_type": "read_documents",
+    "target": "Mensajes de Teo Lamas con su médico",
     "suspect_id": "SUS-03",
-    "story": "La huella de Teo está en la barandilla, junto al cuerpo, y tenemos su carta con amenazas. Son dos pruebas distintas y una es física, justo lo que pide el reglamento. Quiero detenerlo."
+    "story": "Teo nos ha entregado un informe del hospital, pero no me fío: ese dolor de barriga le vino muy bien. Como nos lo ha dado él mismo, ya no es secreto. Quiero leer los mensajes que se escribió con su médico."
   },
   {
     "request_id": "REQ-10",
