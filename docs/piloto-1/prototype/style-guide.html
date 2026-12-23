@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estilo · Detective on Trial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading"><div><b>Detective on Trial</b><i></i></div></div>
+
+<section id="game">
+  <header><b>Detective on Trial</b><span class="small">Petición 1 de 12</span></header>
+  <div id="chat">
+    <div id="scene" role="img" aria-label="La detective, de pie ante tu mesa, con su libreta"></div>
+    <div id="thread">
+    <div class="msg">Comisaria, solicito entrar en el Cormorán a buscar la caja.</div>
+    <div class="thought">Es un almacén, y para entrar me basta lo que vio la vecina.</div>
+    <div class="msg">Puedo ir. Salgo ahora mismo.</div>
+    </div>
+    <div id="answer">
+      <div id="clock"><span id="label"></span><span id="seconds"></span></div>
+      <div id="bar"><i></i></div>
+      <div class="row"><button class="main">Adelante</button><button>Espera</button></div>
+    </div>
+  </div>
+  <div id="side">
+    <div id="docs">
+      <p class="small">Abra un documento para comprobarlo. El reloj se para.</p>
+      <button data-open>Pruebas</button><button data-open>Reglamento</button><button data-open>Archivo</button>
+    </div>
+    <div id="doc" hidden>
+      <button id="close">Cerrar</button>
+      <h2>Documento de ejemplo</h2>
+      <p>Aquí se lee la prueba, el artículo o la ficha del archivo. El borde azul y el reloj azul dicen lo mismo: el tiempo está parado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <h1>Guía de estilo</h1>
+  <div class="row"><button id="again">Ver otra vez la carga</button><button id="restart">Reiniciar el reloj</button></div>
+  <h3>Colores</h3>
+  <div class="colors" id="colors"></div>
+  <h3>Evaluación</h3>
+  <div class="verdict"><div class="row"><span class="stamp ok">AGENTE: BIEN</span><span class="stamp ok">COMISARIA: BIEN</span></div>Un sello para cada una, y debajo, por qué.</div>
+  <div class="verdict"><div class="row"><span class="stamp bad">AGENTE: MAL</span><span class="stamp ok">COMISARIA: BIEN</span></div>El agente se equivocó, y la comisaria lo paró a tiempo.</div>
+  <h3>Mensaje tuyo</h3>
+  <div class="msg me">Espera. Compruébalo en el archivo.</div>
+  <h3>Letras</h3>
+  <p>Segoe UI, 16 px, para todo lo que se lee.</p>
+  <p style="font:700 20px var(--type)">Courier New, solo en títulos y sellos.</p>
+</section>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const SECONDS = 15;
+  let left = SECONDS;
+  let last = performance.now();
+
+  function showLoading() {
+    $("#loading").classList.remove("gone");
+    const line = $("#loading i");
+    line.replaceWith(line.cloneNode());
+    setTimeout(() => { $("#loading").classList.add("gone"); restart(); }, 2000);
+  }
+  function restart() { left = SECONDS; }
+  function setDocument(open) { $("#doc").hidden = !open; $("#docs").hidden = open; }
+
+  function tick(now) {
+    const paused = !$("#doc").hidden;
+    if (!paused) left = Math.max(0, left - (now - last) / 1000);
+    last = now;
+    $("#answer").classList.toggle("paused", paused);
+    $("#label").textContent = paused ? "La espero, comisaria." : left ? "Si no dice nada, salgo." : "Procedo, comisaria.";
+    $("#seconds").textContent = Math.ceil(left) + " s";
+    $("#bar i").style.transform = `scaleX(${left / SECONDS})`;
+    requestAnimationFrame(tick);
+  }
+
+  const COLORS = [["night", "Fondo"], ["panel", "Panel derecho"], ["raised", "Mensajes y documento"], ["line", "Bordes"], ["paper", "Texto"],
+    ["smoke", "Texto secundario"], ["lamp", "Botón principal y reloj"], ["rain", "Tú, y el reloj parado"], ["right", "Bien"], ["wrong", "Mal"]];
+  const styles = getComputedStyle(document.documentElement);
+  $("#colors").innerHTML = COLORS.map(([name, use]) =>
+    `<div><i style="background:var(--${name})"></i>${use}<br><span class="small">${styles.getPropertyValue("--" + name)}</span></div>`).join("");
+
+  document.querySelectorAll("[data-open]").forEach((button) => button.onclick = () => setDocument(true));
+  $("#close").onclick = () => setDocument(false);
+  $("#again").onclick = () => { scrollTo(0, 0); showLoading(); };
+  $("#restart").onclick = () => { scrollTo(0, 0); restart(); };
+  requestAnimationFrame(tick);
+  showLoading();
+</script>
+</body>
+</html>

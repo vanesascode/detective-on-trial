@@ -6,8 +6,8 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 ## Estado actual
 
 - **Funcionalidad en curso:** F1, piloto 1
-- **Fase:** Brief aprobado (puerta 1). Toca diseñar
-- **Siguiente skill:** `specify-functional-architecture`, que crea `SPEC.md`, `ARCHITECTURE.md`, `BRAND.md` y los ADR en `docs/piloto-1/`
+- **Fase:** Diseño terminado. La usuaria ha aprobado el prototipo, la spec, la arquitectura con sus ADR y la marca. Toca dividirlo en historias
+- **Siguiente skill:** `plan-backlog`, que crea `BACKLOG.md` en `docs/piloto-1/`
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
 - **Última actualización:** 2026-12-23
 

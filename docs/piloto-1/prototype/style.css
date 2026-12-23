@@ -1,0 +1,81 @@
+:root {
+  --night: #0e0f0c;   /* page */
+  --panel: #171712;   /* documents, cards */
+  --raised: #24221b;  /* agent messages, open document */
+  --line: #3d362c;    /* borders */
+  --paper: #e6dfd0;   /* main text */
+  --smoke: #a39c8d;   /* secondary text */
+  --lamp: #e5b567;    /* main action, running clock */
+  --rain: #93a9b1;    /* the player, paused clock */
+  --right: #9db47e;   /* "Bien" */
+  --wrong: #df7a62;   /* "Mal" */
+  --text: "Segoe UI", system-ui, sans-serif;
+  --type: "Courier New", Courier, monospace;
+  --radius: 4px;
+}
+html { color-scheme: dark; scrollbar-color: var(--line) var(--night); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 16px/1.55 var(--text); }
+button { font: 600 15px var(--text); border-radius: var(--radius); padding: 10px 20px; cursor: pointer; border: 1px solid var(--line); background: none; color: var(--paper); }
+button:hover { border-color: var(--smoke); }
+button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+button.main { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+.small { color: var(--smoke); font-size: 14px; }
+
+#loading { position: fixed; inset: 0; z-index: 2; background: var(--night) url("../../comisaria-noir-cover.jpeg") center / cover; transition: opacity .4s; }
+#loading.gone { opacity: 0; pointer-events: none; }
+#loading div { position: absolute; inset: auto 0 0; padding: 120px 48px 40px; background: linear-gradient(transparent, var(--night)); }
+#loading b { font: 700 34px var(--type); }
+#loading i { display: block; height: 2px; margin-top: 16px; background: var(--lamp); transform-origin: left; animation: fill 2s linear; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+#game { height: 100vh; min-height: 620px; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 32px; border-bottom: 1px solid var(--line); }
+header b { font: 700 18px var(--type); }
+#chat { display: flex; flex-direction: column; min-height: 0; }
+/* Cropped in CSS, from the hat to the notebook, so the original photo stays whole. */
+#scene { flex: none; aspect-ratio: 2.2; max-height: 34vh; background: linear-gradient(transparent 55%, var(--night) 98%), url("../../agent-chatting.jpeg") 57% 31% / 135% no-repeat; }
+#thread { position: relative; margin-top: -2px; background: var(--night); flex: 1; min-height: 0; overflow: auto; padding: 0 32px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.msg { max-width: 46ch; padding: 12px 16px; border-radius: var(--radius); background: var(--raised); }
+.thought { max-width: 46ch; padding: 2px 16px; border-left: 2px solid var(--line); color: var(--smoke); font-style: italic; }
+.me { align-self: flex-end; background: none; border: 1px solid var(--rain); }
+#answer { padding: 12px 32px 24px; }
+#clock { display: flex; justify-content: space-between; color: var(--lamp); }
+#bar { height: 3px; margin: 8px 0 16px; background: var(--line); }
+#bar i { display: block; height: 100%; background: var(--lamp); transform-origin: left; }
+.paused #clock { color: var(--rain); } .paused #bar i { background: var(--rain); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+#side { padding: 28px 32px; background: var(--panel); border-left: 1px solid var(--line); overflow: auto; }
+#docs button { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+#doc { padding: 24px; background: var(--raised); border-top: 3px solid var(--rain); border-radius: var(--radius); }
+#doc h2 { margin: 0 0 12px; font: 700 20px var(--type); }
+#doc button { float: right; margin-bottom: 12px; }
+#doc input { clear: both; display: block; }
+[hidden] { display: none !important; }
+
+#guide { padding: 56px 32px; border-top: 1px solid var(--line); }
+h1 { font: 700 26px var(--type); margin: 0 0 24px; } h3 { margin: 40px 0 12px; font-size: 17px; }
+.colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.colors i { display: block; height: 56px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
+.verdict { max-width: 60ch; padding: 16px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; }
+.stamp { display: inline-block; font: 700 18px var(--type); border: 2px solid; border-radius: 3px; padding: 2px 10px; margin-bottom: 8px; }
+.ok { color: var(--right); } .bad { color: var(--wrong); }
+@media (max-width: 899px) { #game { height: auto; grid-template: none / minmax(0, 1fr); } #side { border-left: 0; border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Playable prototype */
+button:disabled { opacity: .5; cursor: default; }
+textarea, input { width: 100%; font: 16px/1.5 var(--text); color: var(--paper); background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+textarea:focus-visible, input:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+textarea { resize: vertical; min-height: 72px; margin: 8px 0 12px; }
+.thought ul { margin: 6px 0; padding-left: 18px; font-size: 14px; font-style: normal; }
+#thread .thought { max-width: 62ch; }
+.entry { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.entry h3 { margin: 0 0 4px; font-size: 16px; }
+.entry p { margin: 4px 0; white-space: pre-line; }
+.page { max-width: 760px; margin: 0 auto; padding: 72px 32px; }
+.page h1 { font-size: 34px; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin: 32px 0; }
+.counts b { display: block; font: 700 34px var(--type); }
+a { color: var(--lamp); }
+.proto { padding: 16px 32px; border-top: 1px solid var(--line); }
