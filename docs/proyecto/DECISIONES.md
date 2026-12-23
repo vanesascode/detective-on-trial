@@ -1,0 +1,37 @@
+# Decisiones
+
+Qué se ha decidido, cuándo y quién. Las nuevas se añaden al final. Si una cambia a otra anterior, lo dice.
+
+| Fecha | Decisión | Quién |
+|---|---|---|
+| 2026-12-23 | El proyecto se monta en esta carpeta, `comisaria-ia` | Usuaria |
+| 2026-12-23 | Se define y se construye con sus skills | Usuaria |
+| 2026-12-23 | Se empieza por un piloto sencillo: un agente y la comisaria. Subagentes, más casos e imágenes vienen después | Usuaria |
+| 2026-12-23 | El código lo escribe el agente y la usuaria lo revisa hasta entenderlo (descartado: que ella escriba las piezas clave, o todo) | Usuaria |
+| 2026-12-23 | Primero los datos: son lo más valioso del playbook. Peticiones, reglamento y respuesta esperada, escritos por nosotros | Usuaria |
+| 2026-12-23 | Un solo caso con varias partes, que hacen el papel de los claims | Usuaria |
+| 2026-12-23 | Dificultad `even-harder` desde el principio, sin pasar por `harder` | Usuaria |
+| 2026-12-23 | `hours` (cuánto vale la orden) hace el papel del importe, con el cálculo tal como está en la propuesta | Usuaria |
+| 2026-12-23 | Aprobado el caso 1, «La última campanada», con sus 12 peticiones | Usuaria |
+| 2026-12-23 | El juego es un chat. En cada petición el agente piensa en su globo, dice lo que ha decidido y se para siempre hasta que la comisaria le contesta. Después sale al lado si lo ha hecho bien o mal ([`CASO-Y-JUEGO.md`](../caso-01/CASO-Y-JUEGO.md), sección 10) | Usuaria |
+| 2026-12-23 | En el piloto 1, si la comisaria deja pasar un error, sale «mal» con la explicación y se sigue. Que los errores tengan consecuencias (alcalde, prensa, presupuesto) va en el siguiente piloto | Usuaria |
+| 2026-12-23 | Quién juega: primero solo la usuaria (piloto 1), luego 2 o 3 personas de confianza y, con todo terminado, cualquiera con el enlace | Usuaria |
+| 2026-12-23 | El éxito es que la usuaria entienda y sepa explicar la arquitectura del agente y cómo se evalúa con distintos modelos (piloto 1); varios agentes e infraestructura que crece, después. Que el agente acierte mucho no es una medida de éxito | Usuaria |
+| 2026-12-23 | El peor error del agente es pasarse (detener a una inocente), no quedarse corto. Entre `precision` y `recall`, importa más `precision` | Usuaria |
+| 2026-12-23 | Todas las órdenes necesitan el visto bueno de la comisaria, que lo da en el chat | Usuaria |
+| 2026-12-23 | Piloto 1: un agente y la comisaria. Dos agentes con modelos distintos en el mismo caso, en pilotos siguientes ([brainstorming](BRAINSTORMING.md), «Los pilotos») | Usuaria |
+| 2026-12-23 | Tope de gasto: 10 $ al mes. El agente contesta en 15 segundos como mucho | Usuaria |
+| 2026-12-23 | La comisaria tiene 15 segundos para despedirse o discrepar, y un mensaje la avisa. Si no dice nada, el agente se va. Sustituye a «se para hasta que la comisaria le contesta» | Usuaria |
+| 2026-12-23 | `CLAUDE.md` es un índice corto; el detalle vive en su documento | Usuaria |
+| 2026-12-23 | El reloj de 15 segundos se para mientras la comisaria tiene un documento abierto (descartado: 15 segundos sin parar, o 60 segundos) | Usuaria |
+| 2026-12-23 | REG-13 dice ahora que la comisaria puede parar cualquier orden y que, si no dice nada a tiempo, queda aprobada. Sustituye a la firma obligatoria | Agente, para que el reglamento cuadre con el reloj |
+| 2026-12-23 | Las peticiones del piloto 1 son las 12 ya escritas, en orden. Que el agente decida qué investigar queda para más adelante ([brainstorming](BRAINSTORMING.md), «Los pilotos») | Usuaria |
+| 2026-12-23 | Aprobado el Discover del piloto 1 | Usuaria |
+| 2026-12-23 | Habrá una carpeta de aprendizaje, construida entre los dos, con un fichero por pieza: qué se ha hecho, el mayor reto y cómo aplicarlo a otros negocios. Sirve para afianzar lo aprendido ([`aprendizaje/README.md`](../aprendizaje/README.md)) | Usuaria |
+| 2026-12-23 | Aprobadas las 9 reglas de [`CONSTITUTION.md`](CONSTITUTION.md) | Usuaria |
+| 2026-12-23 | Aprobado el orden de [`ROADMAP.md`](ROADMAP.md). Después del piloto 1 lo juegan las personas de confianza, y luego llegan las consecuencias. Sustituye a «las consecuencias van en el siguiente piloto» | Usuaria |
+| 2026-12-23 | Este fichero vive en la raíz, junto a `ROADMAP.md` y `CONSTITUTION.md`, porque vale para todo el proyecto. El documento que compara el juego con una empresa vive en la carpeta de aprendizaje | Usuaria, sobre una propuesta del agente |
+| 2026-12-23 | Para dar por bueno el piloto 1, la usuaria tiene que saber explicar las 8 preguntas del todo (descartado: 6 de 8, o 5 de 8) | Usuaria |
+| 2026-12-23 | El piloto no lleva fechas, porque la disponibilidad cambia cada semana. Se miden las horas reales, como en `ready-room` ([`HORAS.md`](HORAS.md)) | Usuaria |
+| 2026-12-23 | Aprobado el [`PILOT-BRIEF.md`](../piloto-1/PILOT-BRIEF.md) del piloto 1 (puerta 1) | Usuaria |
+| 2026-12-23 | Todo lo que se lee va en `docs/`: `proyecto/`, `piloto-1/`, `caso-01/` y `aprendizaje/`. En la raíz solo queda `CLAUDE.md`. Sustituye a «este fichero vive en la raíz» | Usuaria, sobre una propuesta del agente |

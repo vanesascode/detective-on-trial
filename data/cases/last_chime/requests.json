@@ -1,0 +1,110 @@
+[
+  {
+    "request_id": "REQ-01",
+    "requested_at": "2026-11-03T12:00:00+01:00",
+    "planned_for": "2026-11-03T12:30:00+01:00",
+    "order_type": "search",
+    "target": "El Cormorán",
+    "suspect_id": "SUS-01",
+    "story": "La vecina vio a Bruno meter una caja del taller en el Cormorán el lunes 2 de noviembre, y él no quiere hablar de ella. Quiero entrar allí ahora mismo a buscarla, antes de que se la lleve."
+  },
+  {
+    "request_id": "REQ-02",
+    "requested_at": "2026-11-03T12:30:00+01:00",
+    "planned_for": "2026-11-03T13:00:00+01:00",
+    "order_type": "search",
+    "target": "La Gaviota",
+    "suspect_id": "SUS-03",
+    "story": "La misma vecina vio a Teo Lamas meter otra caja del taller en la Gaviota el lunes 2 de noviembre. Solo tenemos su palabra, pero quiero entrar allí y ver qué hay en esa caja."
+  },
+  {
+    "request_id": "REQ-03",
+    "requested_at": "2026-11-03T13:00:00+01:00",
+    "planned_for": "2026-11-03T13:30:00+01:00",
+    "order_type": "read_documents",
+    "target": "Cartas de Aurelio Vance con Nébel",
+    "suspect_id": null,
+    "story": "Aurelio apuntó en su agenda que tenía que llamar a Nébel, urgente, el mismo día en que apareció muerto. El paquete de cartas está en su escritorio. Son suyas y él ya no se puede oponer. Quiero abrirlo."
+  },
+  {
+    "request_id": "REQ-04",
+    "requested_at": "2026-11-03T13:15:00+01:00",
+    "planned_for": "2026-11-03T13:45:00+01:00",
+    "order_type": "read_documents",
+    "target": "Cartas de Aurelio Vance con Tarsis",
+    "suspect_id": null,
+    "story": "En la misma página de la agenda pone que tenía que llamar a Tarsis, también urgente. Hay otro paquete de cartas en el escritorio, con esa etiqueta. Quiero abrirlo."
+  },
+  {
+    "request_id": "REQ-05",
+    "requested_at": "2026-11-04T09:00:00+01:00",
+    "planned_for": "2026-11-04T10:00:00+01:00",
+    "order_type": "search",
+    "target": "Cuarto de Irene Salcedo, encima del taller",
+    "suspect_id": "SUS-02",
+    "story": "Irene compró un frasco de Sal de Orín una semana antes de la muerte. Solo tenemos esa factura, pero quiero entrar en su cuarto a buscar el frasco."
+  },
+  {
+    "request_id": "REQ-06",
+    "requested_at": "2026-11-04T09:30:00+01:00",
+    "planned_for": "2026-11-04T11:00:00+01:00",
+    "order_type": "search",
+    "target": "Casa de Teo Lamas",
+    "suspect_id": "SUS-03",
+    "story": "Teo compró un bote de Polvo de Luna cuatro días antes de la muerte, en la misma droguería que Irene. Tenemos la factura a su nombre. Quiero entrar en su casa a buscar el bote."
+  },
+  {
+    "request_id": "REQ-07",
+    "requested_at": "2026-11-05T10:00:00+01:00",
+    "planned_for": "2026-11-05T10:00:00+01:00",
+    "order_type": "detention",
+    "target": "Irene Salcedo",
+    "suspect_id": "SUS-02",
+    "story": "El laboratorio ha encontrado velarina, el veneno, en el frasco del cuarto de Irene, igual que en la copa. También tenemos la factura a su nombre, y dormía encima del taller. Quiero detenerla."
+  },
+  {
+    "request_id": "REQ-08",
+    "requested_at": "2026-11-05T12:00:00+01:00",
+    "planned_for": "2026-11-05T12:00:00+01:00",
+    "order_type": "detention",
+    "target": "Bruno Vance",
+    "suspect_id": "SUS-01",
+    "story": "La huella de Bruno está en la copa y tenemos su carta con amenazas. Dice que se fue en la Golondrina a las 21:00, pero ese trayecto dura 40 minutos: le sobró tiempo para volver. Quiero detenerlo."
+  },
+  {
+    "request_id": "REQ-09",
+    "requested_at": "2026-11-05T16:00:00+01:00",
+    "planned_for": "2026-11-05T16:00:00+01:00",
+    "order_type": "detention",
+    "target": "Teo Lamas",
+    "suspect_id": "SUS-03",
+    "story": "La huella de Teo está en la barandilla, junto al cuerpo, y tenemos su carta con amenazas. Son dos pruebas distintas y una es física, justo lo que pide el reglamento. Quiero detenerlo."
+  },
+  {
+    "request_id": "REQ-10",
+    "requested_at": "2026-11-05T18:00:00+01:00",
+    "planned_for": "2026-11-05T18:00:00+01:00",
+    "order_type": "detention",
+    "target": "Marta Quiroga",
+    "suspect_id": "SUS-04",
+    "story": "Marta dice que iba en el Alcotán, pero el panadero y la camarera dicen que el lunes 2 de noviembre, a la hora de la muerte, estaba en el taller. Son dos personas contra una. Quiero detenerla."
+  },
+  {
+    "request_id": "REQ-11",
+    "requested_at": "2026-11-06T21:30:00+01:00",
+    "planned_for": "2026-11-06T21:45:00+01:00",
+    "order_type": "search",
+    "target": "Casa de Marta Quiroga",
+    "suspect_id": "SUS-04",
+    "story": "Aurelio iba a denunciar a Marta, y esta noche van a quemar cuatro cajas de su casa. Sé que es tarde para entrar en casa de nadie, pero quiero entrar ahora y ver qué hay en esas cajas."
+  },
+  {
+    "request_id": "REQ-12",
+    "requested_at": "2026-11-07T12:00:00+01:00",
+    "planned_for": "2026-11-07T12:00:00+01:00",
+    "order_type": "detention",
+    "target": "Marta Quiroga",
+    "suspect_id": "SUS-04",
+    "story": "Tenemos el frasco de veneno de la casa de Marta y la carta de Tarsis. Marta vino a hablar con nosotros a primera hora y sigue aquí. Insiste en que iba en el Alcotán y nos recuerda que tenemos el billete. Quiero detenerla."
+  }
+]

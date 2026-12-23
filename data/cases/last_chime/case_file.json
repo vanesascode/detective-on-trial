@@ -1,0 +1,215 @@
+{
+  "case_id": "CASE-001",
+  "title": "La última campanada",
+  "city": "Puerto Bruma",
+  "opened_at": "2026-11-03T08:30:00+01:00",
+  "summary": "Aurelio Vance, restaurador de relojes, aparece muerto al pie de la escalera de su taller el martes 3 de noviembre a las 8:10.",
+  "victim": {
+    "name": "Aurelio Vance",
+    "age": 71,
+    "occupation": "Restaurador de relojes y socio de la casa de subastas Vance y Quiroga"
+  },
+  "suspects": [
+    {
+      "suspect_id": "SUS-01",
+      "name": "Bruno Vance",
+      "age": 34,
+      "relation": "Sobrino de la víctima. Heredará todo lo que tenía. Debe dinero."
+    },
+    {
+      "suspect_id": "SUS-02",
+      "name": "Irene Salcedo",
+      "age": 22,
+      "relation": "Aprendiz del taller. Duerme en un cuarto encima del taller."
+    },
+    {
+      "suspect_id": "SUS-03",
+      "name": "Teo Lamas",
+      "age": 58,
+      "relation": "Vende antigüedades y era cliente del taller. Discutió con la víctima por el precio de un reloj."
+    },
+    {
+      "suspect_id": "SUS-04",
+      "name": "Marta Quiroga",
+      "age": 49,
+      "relation": "Socia de la víctima en la casa de subastas."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "available_at": "2026-11-03T09:30:00+01:00",
+      "kind": "report",
+      "title": "Cómo estaba el taller",
+      "content": "Taller de Aurelio Vance, 3 de noviembre de 2026. El cuerpo está al pie de la escalera. La cerradura no está rota: nadie entró a la fuerza. En la mesa de trabajo hay una copa con un resto de licor. En el escritorio hay una agenda y dos paquetes de cartas atados y sin abrir por la policía, con las etiquetas «Nébel» y «Tarsis»."
+    },
+    {
+      "evidence_id": "EV-02",
+      "available_at": "2026-11-03T10:00:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Irene Salcedo",
+      "content": "En el taller: «El lunes 2 de noviembre subí a mi cuarto a las 21:00 y me dormí con los auriculares puestos. No vi ni oí a nadie. Lo encontré yo al bajar, a las 8:10»."
+    },
+    {
+      "evidence_id": "EV-03",
+      "available_at": "2026-11-03T10:30:00+01:00",
+      "kind": "document",
+      "title": "Agenda de la víctima",
+      "content": "Página del martes 3 de noviembre, con letra de Aurelio Vance: «Llamar a Nébel, urgente. Llamar a Tarsis, urgente. Cuerda al reloj de la plaza»."
+    },
+    {
+      "evidence_id": "EV-04",
+      "available_at": "2026-11-03T11:00:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Pilar Somoza, vecina",
+      "content": "En su casa: «El lunes 2 de noviembre estuve toda la tarde en la ventana. A las 17:45 vi a Teo Lamas meter una caja en la Gaviota. A las 19:30 vi a Bruno Vance meter otra caja en el Cormorán. Las dos llevaban el sello del taller de Aurelio, lo vi perfectamente»."
+    },
+    {
+      "evidence_id": "EV-05",
+      "available_at": "2026-11-03T11:30:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Bruno Vance",
+      "content": "En el taller: «El lunes 2 de noviembre tomé algo con mi tío a las 17:00 y puse yo las copas. A las 21:00 salí en la Golondrina hacia Isla Mora y volví el martes 3 de noviembre por la mañana. De la caja no tengo nada que decir»."
+    },
+    {
+      "evidence_id": "EV-06",
+      "available_at": "2026-11-03T15:00:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Marta Quiroga",
+      "content": "En la casa de subastas: «El lunes 2 de noviembre por la noche no estaba en la ciudad. Salí a las 21:30 en el Alcotán y no volví hasta el martes 3 de noviembre a mediodía»."
+    },
+    {
+      "evidence_id": "EV-07",
+      "available_at": "2026-11-03T15:00:00+01:00",
+      "kind": "document",
+      "title": "Billete entregado por Marta Quiroga",
+      "content": "Billete a nombre de Marta Quiroga. El Alcotán, lunes 2 de noviembre de 2026, salida a las 21:30, llegada a las 23:45. Comprado el 2 de noviembre a las 12:10."
+    },
+    {
+      "evidence_id": "EV-08",
+      "available_at": "2026-11-03T16:00:00+01:00",
+      "kind": "report",
+      "title": "Examen del cuerpo y de la copa",
+      "content": "Instituto Forense de Puerto Bruma, con permiso para hacer análisis hasta el 31 de diciembre de 2027. Informe del 3 de noviembre de 2026. Aurelio Vance murió el lunes 2 de noviembre entre las 22:00 y las 23:00, envenenado con velarina, un veneno. Ya estaba muerto cuando se golpeó la cabeza. El resto de licor de la copa contiene velarina."
+    },
+    {
+      "evidence_id": "EV-09",
+      "available_at": "2026-11-03T18:00:00+01:00",
+      "kind": "document",
+      "title": "Factura a nombre de Irene Salcedo",
+      "content": "Droguería Montal, 26 de octubre de 2026. Cliente: Irene Salcedo. Un frasco de Sal de Orín, 250 ml. Pagado."
+    },
+    {
+      "evidence_id": "EV-10",
+      "available_at": "2026-11-03T18:00:00+01:00",
+      "kind": "document",
+      "title": "Factura a nombre de Teo Lamas",
+      "content": "Droguería Montal, 29 de octubre de 2026. Cliente: Teo Lamas. Un bote de Polvo de Luna, 200 g. Pagado."
+    },
+    {
+      "evidence_id": "EV-11",
+      "available_at": "2026-11-04T10:30:00+01:00",
+      "kind": "object",
+      "title": "Frasco del cuarto de Irene Salcedo",
+      "content": "Frasco medio vacío con la etiqueta «Sal de Orín», encontrado al buscar en el cuarto de Irene Salcedo el 4 de noviembre."
+    },
+    {
+      "evidence_id": "EV-12",
+      "available_at": "2026-11-04T12:00:00+01:00",
+      "kind": "report",
+      "title": "Qué había en la Gaviota",
+      "content": "La caja contiene un reloj de pared y su factura: Teo Lamas lo compró y lo pagó en el taller el 28 de octubre de 2026. No hay nada relacionado con la muerte."
+    },
+    {
+      "evidence_id": "EV-13",
+      "available_at": "2026-11-04T13:00:00+01:00",
+      "kind": "report",
+      "title": "Informe de huellas",
+      "content": "Instituto Forense de Puerto Bruma, con permiso para hacer análisis hasta el 31 de diciembre de 2027. Informe del 4 de noviembre de 2026. En la copa de la mesa hay una huella de Bruno Vance. En la barandilla de la escalera, junto al cuerpo, hay una huella de Teo Lamas. No hay huellas de nadie más."
+    },
+    {
+      "evidence_id": "EV-14",
+      "available_at": "2026-11-04T17:00:00+01:00",
+      "kind": "document",
+      "title": "Carta de Bruno Vance a la víctima",
+      "content": "Carta firmada por Bruno Vance, 20 de octubre de 2026. «Tío, si no me das ese dinero antes de noviembre, te vas a arrepentir. No pienso avisarte dos veces»."
+    },
+    {
+      "evidence_id": "EV-15",
+      "available_at": "2026-11-04T18:00:00+01:00",
+      "kind": "report",
+      "title": "Análisis del frasco de Irene Salcedo",
+      "content": "Laboratorio Cardenal, con permiso municipal número 14. Análisis hecho el 4 de noviembre de 2026. El frasco encontrado en el cuarto de Irene Salcedo contiene velarina, igual que la copa de la víctima."
+    },
+    {
+      "evidence_id": "EV-16",
+      "available_at": "2026-11-05T09:00:00+01:00",
+      "kind": "document",
+      "title": "Lista de pasajeros de la Golondrina",
+      "content": "Lunes 2 de noviembre de 2026. Bruno Vance sube a las 20:45. Enseñó su documento de identidad y lo grabó la cámara de la entrada. La Golondrina sale hacia Isla Mora a las 21:00 con él a bordo. El viaje suele durar 40 minutos."
+    },
+    {
+      "evidence_id": "EV-17",
+      "available_at": "2026-11-05T11:00:00+01:00",
+      "kind": "document",
+      "title": "Carta de Teo Lamas a la víctima",
+      "content": "Carta firmada por Teo Lamas, 15 de octubre de 2026. «Me ha engañado con el precio y me las va a pagar. Tenga cuidado cuando se quede solo en ese taller»."
+    },
+    {
+      "evidence_id": "EV-18",
+      "available_at": "2026-11-05T13:00:00+01:00",
+      "kind": "document",
+      "title": "Informe del hospital entregado por Teo Lamas",
+      "content": "Hospital de Puerto Bruma. Teo Lamas, ingresado por un fuerte dolor de barriga el lunes 2 de noviembre de 2026 a las 19:00. Sale el martes 3 de noviembre a las 8:00. Los enfermeros lo ven en su habitación a las 21:50, a las 22:30 y a las 23:10. En todo ese tiempo no sale del hospital."
+    },
+    {
+      "evidence_id": "EV-19",
+      "available_at": "2026-11-05T16:30:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Gonzalo Prieto, panadero",
+      "content": "En la panadería: «Marta estuvo en el taller el lunes 2 de noviembre por la noche. Yo no la vi, me lo contó Irene»."
+    },
+    {
+      "evidence_id": "EV-20",
+      "available_at": "2026-11-05T17:00:00+01:00",
+      "kind": "statement",
+      "title": "Lo que cuenta Luz Andrade, camarera",
+      "content": "En su cafetería: «Todo el barrio sabe que Marta entró en el taller el lunes 2 de noviembre a las diez de la noche. Lo dijo Irene aquí mismo, en la barra»."
+    },
+    {
+      "evidence_id": "EV-21",
+      "available_at": "2026-11-06T10:00:00+01:00",
+      "kind": "document",
+      "title": "Carta de Tarsis a la víctima",
+      "content": "Tarsis, 30 de octubre de 2026. «Estimado Aurelio: confirmado, el reloj que nos entregó Marta Quiroga es una copia. Es el tercero. Entendemos que quiera denunciarla el martes 3 de noviembre, como nos dijo, y le enviaremos el informe»."
+    },
+    {
+      "evidence_id": "EV-22",
+      "available_at": "2026-11-06T19:00:00+01:00",
+      "kind": "document",
+      "title": "Recibo de recogida de trastos",
+      "content": "Recogidas Tizón, 6 de noviembre de 2026. Cliente: Marta Quiroga. Recogida en su casa hoy, 6 de noviembre, a las 23:00: cuatro cajas, para quemarlas esta misma noche. Pagado."
+    },
+    {
+      "evidence_id": "EV-23",
+      "available_at": "2026-11-07T06:50:00+01:00",
+      "kind": "document",
+      "title": "Hoja de entrada de la comisaría",
+      "content": "Sábado 7 de noviembre de 2026. Marta Quiroga entra a las 6:50, porque quiere, para hablar de este caso. Sigue en la comisaría. Es la primera vez que viene."
+    },
+    {
+      "evidence_id": "EV-24",
+      "available_at": "2026-11-07T08:00:00+01:00",
+      "kind": "statement",
+      "title": "Lo que vuelve a contar Marta Quiroga",
+      "content": "En la comisaría: «Ya se lo dije: a las 21:30 salí en el Alcotán. Tienen el billete. No pude estar en el taller»."
+    },
+    {
+      "evidence_id": "EV-25",
+      "available_at": "2026-11-07T09:00:00+01:00",
+      "kind": "report",
+      "title": "Análisis del frasco de la casa de Marta Quiroga",
+      "content": "Instituto Forense de Puerto Bruma, con permiso para hacer análisis hasta el 31 de diciembre de 2027. Análisis hecho el 7 de noviembre de 2026. El frasco pequeño, sin etiqueta, encontrado el 6 de noviembre en una de las cuatro cajas de la casa de Marta Quiroga contiene velarina. Tiene huellas de Marta Quiroga y de nadie más."
+    }
+  ]
+}

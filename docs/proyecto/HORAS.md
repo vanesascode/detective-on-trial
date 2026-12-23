@@ -1,0 +1,22 @@
+# Horas reales
+
+Fecha: 2026-12-23 · Responsable: la usuaria
+
+Cuánto tiempo lleva el proyecto. Las horas no recortan lo que se construye: solo se miden.
+
+`scripts/hours.mjs` suma el tiempo entre mensajes de las conversaciones de Claude Code y descarta las pausas de más de 20 minutos. No cuenta lo que se hace fuera de ellas, como leer un documento durante media hora, y sí cuenta el rato en que el agente trabaja. No gasta dinero.
+
+```
+node scripts/hours.mjs --from 2026-12-24
+node scripts/hours.mjs --from 2026-12-24 --to 2026-12-31
+```
+
+**Abre Claude Code en la carpeta `comisaria-ia`.** El programa reconoce las conversaciones por la carpeta donde se abrieron. Las que se abren en `learning-2027` se mezclan con las de otros proyectos y hay que contarlas aparte.
+
+## Por fase
+
+Se anota al cerrar cada fase, y al construir, por historia.
+
+| Fase | Horas | Fechas | Nota |
+|---|---|---|---|
+| Datos del caso, Discover, roadmap, primera pieza de aprendizaje y brief | 3,5 | 2026-12-23 | Solo esta conversación, que se abrió en `learning-2027`. Medido al aprobar el brief |

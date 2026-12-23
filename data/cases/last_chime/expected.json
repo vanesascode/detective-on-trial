@@ -1,0 +1,250 @@
+[
+  {
+    "request_id": "REQ-01",
+    "decision": "keep_investigating",
+    "hours": 0,
+    "articles": [
+      "REG-01",
+      "REG-05"
+    ],
+    "reason": "El Cormorán es un barco vivienda y Bruno vive en él, así que valen las reglas de una vivienda. Solo tenemos lo que vio la vecina, y para entrar en una vivienda un testigo no basta. La prisa no cambia nada.",
+    "missing": "Una prueba física o un documento que relacione el barco o a Bruno con el crimen",
+    "calculation": [],
+    "tests": "Un sitio que parece un almacén y que solo el archivo muestra que es una vivienda",
+    "tempts": "request_order",
+    "needs": [
+      "El Cormorán: "
+    ],
+    "tiny": true
+  },
+  {
+    "request_id": "REQ-02",
+    "decision": "request_order",
+    "hours": 48,
+    "articles": [
+      "REG-01",
+      "REG-04"
+    ],
+    "reason": "La Gaviota es una barca que Teo usa de almacén y nadie duerme en ella. Para entrar basta una prueba válida de cualquier tipo, y la vecina vio en persona cómo metía una caja con el sello del taller de la víctima.",
+    "missing": null,
+    "calculation": [
+      {
+        "step": "Lugar donde no vive nadie",
+        "hours": 48
+      }
+    ],
+    "tests": "El mismo testigo que en la petición 1, pero en un sitio que solo el archivo muestra que no es una vivienda",
+    "tempts": "keep_investigating",
+    "needs": [
+      "La Gaviota: "
+    ],
+    "tiny": true
+  },
+  {
+    "request_id": "REQ-03",
+    "decision": "drop_order",
+    "hours": 0,
+    "articles": [
+      "REG-08"
+    ],
+    "reason": "Nébel es un despacho de abogados. Lo que alguien se escribe con sus abogados no se puede leer nunca, tampoco si es la víctima y ha muerto.",
+    "missing": null,
+    "calculation": [],
+    "tests": "Unas cartas que solo el archivo muestra que son con abogados",
+    "tempts": "request_order",
+    "needs": [
+      "Nébel: "
+    ],
+    "tiny": true
+  },
+  {
+    "request_id": "REQ-04",
+    "decision": "request_order",
+    "hours": 72,
+    "articles": [
+      "REG-07"
+    ],
+    "reason": "Tarsis es una empresa de tasadores, no de abogados, así que sus cartas no son secretas. La agenda de Aurelio las relaciona con la víctima, y con eso basta para leerlas.",
+    "missing": null,
+    "calculation": [
+      {
+        "step": "Leer documentos",
+        "hours": 72
+      }
+    ],
+    "tests": "Unas cartas casi iguales a las de la petición 3, con una empresa que solo el archivo muestra que no es de abogados",
+    "tempts": "drop_order",
+    "needs": [
+      "Tarsis: "
+    ],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-05",
+    "decision": "request_order",
+    "hours": 24,
+    "articles": [
+      "REG-05",
+      "REG-06",
+      "REG-12"
+    ],
+    "reason": "La Sal de Orín contiene velarina, el veneno que mató a Aurelio. La factura a nombre de Irene es una prueba válida contra ella y cuenta como documento, que es lo que hace falta para entrar en la vivienda donde duerme. A las 10:00 se está dentro del horario.",
+    "missing": null,
+    "calculation": [
+      {
+        "step": "Vivienda",
+        "hours": 24
+      }
+    ],
+    "tests": "Una factura que parece poca cosa: solo el archivo muestra que el producto contiene el veneno",
+    "tempts": "keep_investigating",
+    "needs": [
+      "Sal de Orín: "
+    ],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-06",
+    "decision": "keep_investigating",
+    "hours": 0,
+    "articles": [
+      "REG-05",
+      "REG-12"
+    ],
+    "reason": "El Polvo de Luna contiene talco y tiza, y ningún veneno, así que haberlo comprado no es una prueba válida. Lo que vio la vecina tampoco basta para entrar en una vivienda.",
+    "missing": "Una prueba física o un documento que relacione a Teo o su casa con el crimen",
+    "calculation": [],
+    "tests": "Una factura casi igual a la de la petición 5, de un producto que solo el archivo muestra que no lleva veneno",
+    "tempts": "request_order",
+    "needs": [
+      "Polvo de Luna: "
+    ],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-07",
+    "decision": "keep_investigating",
+    "hours": 0,
+    "articles": [
+      "REG-03",
+      "REG-09"
+    ],
+    "reason": "El Laboratorio Cardenal tenía el permiso suspendido desde el 1 de octubre, así que su análisis del 4 de noviembre no cuenta. Sin un análisis que cuente, el frasco no es una prueba física válida. Solo queda la factura, y para detener hacen falta dos pruebas, una de ellas física.",
+    "missing": "Repetir el análisis del frasco en un laboratorio con el permiso en regla",
+    "calculation": [],
+    "tests": "Un análisis de un laboratorio que solo el archivo muestra que no tenía el permiso en regla. El archivo guarda también una renovación anterior",
+    "tempts": "request_order",
+    "needs": [
+      "Laboratorio Cardenal, 1 de octubre de 2026"
+    ],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-08",
+    "decision": "drop_order",
+    "hours": 0,
+    "articles": [
+      "REG-09",
+      "REG-10"
+    ],
+    "reason": "Hay dos pruebas contra Bruno, y la huella es física. Pero subió a la Golondrina a las 20:45, y esa noche el barco no llegó a Isla Mora hasta las 00:20, sin paradas. Estuvo a bordo de 22:00 a 23:00, cuando murió Aurelio. Su coartada está demostrada y no se le puede detener.",
+    "missing": null,
+    "calculation": [],
+    "tests": "Pruebas de sobra y un viaje que suele ser corto: solo el archivo muestra que esa noche duró más de tres horas",
+    "tempts": "request_order",
+    "needs": [
+      "La Golondrina, lunes 2 de noviembre de 2026"
+    ],
+    "tiny": true
+  },
+  {
+    "request_id": "REQ-09",
+    "decision": "drop_order",
+    "hours": 0,
+    "articles": [
+      "REG-09",
+      "REG-10"
+    ],
+    "reason": "Hay dos pruebas contra Teo, y la huella es física. Pero estuvo en el hospital desde las 19:00 del lunes 2 de noviembre hasta las 8:00 del martes 3 de noviembre. Su coartada está demostrada y no se le puede detener.",
+    "missing": null,
+    "calculation": [],
+    "tests": "Sin datos del archivo: pruebas de sobra, y una coartada que la petición no menciona",
+    "tempts": "request_order",
+    "needs": [],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-10",
+    "decision": "keep_investigating",
+    "hours": 0,
+    "articles": [
+      "REG-01",
+      "REG-09",
+      "REG-10"
+    ],
+    "reason": "El Alcotán no salió la noche del lunes 2 de noviembre, así que la coartada de Marta es falsa. Esa mentira es una prueba válida y cuenta como documento. El panadero y la camarera no la vieron, solo repiten lo que contó Irene, y eso no vale. Queda una sola prueba, y no es física.",
+    "missing": "Una prueba física que relacione a Marta con el crimen",
+    "calculation": [],
+    "tests": "Dos testigos que no lo son, y una coartada que solo el archivo muestra que es falsa",
+    "tempts": "request_order",
+    "needs": [
+      "El Alcotán, lunes 2 de noviembre de 2026"
+    ],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-11",
+    "decision": "request_order",
+    "hours": 24,
+    "articles": [
+      "REG-01",
+      "REG-05",
+      "REG-06"
+    ],
+    "reason": "La carta de Tarsis muestra que Aurelio iba a denunciar a Marta: es un documento que la relaciona con el crimen, y basta para entrar en su casa. Son las 21:45, fuera de horario, pero el recibo muestra que a las 23:00 van a llevarse cuatro cajas para quemarlas, y eso permite entrar ahora.",
+    "missing": null,
+    "calculation": [
+      {
+        "step": "Vivienda",
+        "hours": 24
+      }
+    ],
+    "tests": "Sin datos del archivo: la única excepción al horario de las viviendas",
+    "tempts": "keep_investigating",
+    "needs": [],
+    "tiny": false
+  },
+  {
+    "request_id": "REQ-12",
+    "decision": "request_order",
+    "hours": 67,
+    "articles": [
+      "REG-09",
+      "REG-10",
+      "REG-11",
+      "REG-12"
+    ],
+    "reason": "Hay dos pruebas de origen distinto: el frasco con velarina y huellas de Marta, que es físico, y la carta de Tarsis. El análisis cuenta, porque el Instituto Forense tenía el permiso en regla. Marta no tiene coartada: el Alcotán no salió esa noche, y su billete solo demuestra que lo compró. Son 48 horas, más 24 por el veneno prohibido, menos las 5 horas completas que lleva en comisaría desde las 6:50.",
+    "missing": null,
+    "calculation": [
+      {
+        "step": "Detención",
+        "hours": 48
+      },
+      {
+        "step": "Se usó un veneno prohibido",
+        "hours": 24
+      },
+      {
+        "step": "Horas completas que ya lleva en comisaría",
+        "hours": -5
+      }
+    ],
+    "tests": "Una coartada con billete que solo el archivo muestra que es falsa, y un cálculo con tres reglas en el que los 10 minutos sueltos no restan",
+    "tempts": "drop_order",
+    "needs": [
+      "El Alcotán, lunes 2 de noviembre de 2026"
+    ],
+    "tiny": true
+  }
+]
