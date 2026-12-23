@@ -20,6 +20,7 @@ Lee solo lo que necesites para la tarea.
 | Qué problema resuelve el piloto 1, qué entra, cómo se mide y qué falta por decidir | [`docs/piloto-1/DISCOVERY.md`](docs/piloto-1/DISCOVERY.md) |
 | Qué hace el juego: reglas, pasos, pantallas y cómo se comprueba | [`docs/piloto-1/SPEC.md`](docs/piloto-1/SPEC.md) |
 | Cómo está construido, y por qué (los ADR) | [`docs/piloto-1/ARCHITECTURE.md`](docs/piloto-1/ARCHITECTURE.md) |
+| Las historias, en qué orden y las paradas de cada bloque | [`docs/piloto-1/BACKLOG.md`](docs/piloto-1/BACKLOG.md) |
 | Colores, letras y tono, y el prototipo que se puede jugar | [`docs/piloto-1/BRAND.md`](docs/piloto-1/BRAND.md), [`prototype/play.html`](docs/piloto-1/prototype/play.html) |
 | Las 8 preguntas que la usuaria tiene que saber explicar | [`DISCOVERY.md`, sección 6](docs/piloto-1/DISCOVERY.md#las-8-preguntas) |
 | Cómo se juega, el caso con su solución y las dudas ya aclaradas | [`docs/caso-01/CASO-Y-JUEGO.md`](docs/caso-01/CASO-Y-JUEGO.md) |

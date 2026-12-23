@@ -20,7 +20,7 @@ Un fichero por pieza del proyecto, al terminarla. El nombre empieza por un núme
 
 1. El agente escribe el fichero entero: los hechos y una **propuesta** de respuesta a cada pregunta de reflexión.
 2. Le resume a la usuaria lo que ha apuntado, y ella dice si falta o sobra algo.
-3. Cada propuesta queda marcada como **pendiente** hasta que ella la explique con sus palabras. Entonces se cambia por su versión.
+3. Cada propuesta queda marcada como **pendiente** hasta que ella la explique con sus palabras. Entonces se cambia por su versión. Se hace, como muy tarde, en la parada de cada bloque ([`BACKLOG.md`](../piloto-1/BACKLOG.md)).
 
 El tercer paso es donde se aprende: tiene que sonar a ella.
 
