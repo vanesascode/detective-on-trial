@@ -6,8 +6,8 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 ## Estado actual
 
 - **Funcionalidad en curso:** F1, piloto 1
-- **Fase:** Diseño terminado. La usuaria ha aprobado el prototipo, la spec, la arquitectura con sus ADR y la marca. Toca dividirlo en historias
-- **Siguiente skill:** `plan-backlog`, que crea `BACKLOG.md` en `docs/piloto-1/`
+- **Fase:** Backlog aprobado: 13 historias en tres bloques. Creadas las incidencias #2 a #14 y el [tablero](https://github.com/users/vanesascode/projects/7)
+- **Siguiente skill:** `build-implementation`, con la historia H1 de [`BACKLOG.md`](../piloto-1/BACKLOG.md). Antes de construir, la usuaria lee las otras 11 respuestas correctas
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
 - **Última actualización:** 2026-12-23
 
@@ -17,7 +17,7 @@ El orden lo aprobó la usuaria el 2026-12-23, y se revisa al terminar cada pilot
 
 | ID | Funcionalidad | Hipótesis o valor (una línea) | Depende de | Estado | Condición para empezar | Documentos |
 |---|---|---|---|---|---|---|
-| F1 | Piloto 1: un agente, un caso y el chat | Con datos que le importan, la usuaria entiende y sabe explicar el agente y su evaluación | — | Spec | Discover aprobado | [carpeta](../piloto-1/) |
+| F1 | Piloto 1: un agente, un caso y el chat | Con datos que le importan, la usuaria entiende y sabe explicar el agente y su evaluación | — | Backlog | Discover aprobado | [carpeta](../piloto-1/) |
 | F2 | Lo juegan 2 o 3 personas de confianza, en el ordenador de la usuaria | Se sabe si se entiende y engancha a quien no conoce la solución | F1 (Go) | Idea | F1 se juega entero sin fallos. No se guardan datos suyos | — |
 | F3 | Los errores tienen consecuencias: alcalde, prensa y presupuesto | Dejar pasar un error duele, y dan más ganas de comprobar | F2 | Idea | Visto en qué se atascan las personas de confianza | — |
 | F4 | Dos agentes con modelos distintos, a la vez en pantalla | Comparar modelos se convierte en el propio juego | F1 (Go) | Idea | Al menos dos modelos evaluados con el caso 1 | — |

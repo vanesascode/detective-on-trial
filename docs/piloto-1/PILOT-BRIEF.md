@@ -40,7 +40,7 @@ Sin fechas: la disponibilidad de la usuaria cambia cada semana `[Verificado]`. E
 
 | Prerrequisito | Responsable | Estado |
 |---|---|---|
-| Línea base medida: contestar las 8 preguntas en voz alta. El «0 de 8» de ahora es a ojo | Usuaria | Pendiente |
+| Línea base de las 8 preguntas | Usuaria | 0 de 8, sin medir: el 2026-12-23 decidió no contestarlas y darlas por no sabidas |
 | Datos del caso 1 | — | Listo |
 | Las 12 respuestas correctas, leídas por la usuaria y sin dudas | Usuaria | Pendiente: solo se ha analizado la petición 1 |
 | Claves de OpenRouter y LangSmith | Usuaria | Las tiene para el playbook `[Doc]`; falta ponerlas aquí |
