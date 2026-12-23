@@ -1,4 +1,4 @@
-# Discovery: piloto 1 de Comisaría IA
+# Discovery: piloto 1 de Detective on Trial
 
 Fecha: 2026-12-23 · Responsable: la usuaria · Estado: aprobado por la usuaria el 2026-12-23
 

@@ -35,3 +35,4 @@ Qué se ha decidido, cuándo y quién. Las nuevas se añaden al final. Si una ca
 | 2026-12-23 | El piloto no lleva fechas, porque la disponibilidad cambia cada semana. Se miden las horas reales, como en `ready-room` ([`HORAS.md`](HORAS.md)) | Usuaria |
 | 2026-12-23 | Aprobado el [`PILOT-BRIEF.md`](../piloto-1/PILOT-BRIEF.md) del piloto 1 (puerta 1) | Usuaria |
 | 2026-12-23 | Todo lo que se lee va en `docs/`: `proyecto/`, `piloto-1/`, `caso-01/` y `aprendizaje/`. En la raíz solo queda `CLAUDE.md`. Sustituye a «este fichero vive en la raíz» | Usuaria, sobre una propuesta del agente |
+| 2026-12-23 | El proyecto y el repositorio se llaman `detective-on-trial`: a quien se juzga es al detective, que es la IA. Sustituye a `comisaria-ia` (descartados: `trust-the-detective`, `ai-detective-eval` y `rookie-detective`) | Usuaria |

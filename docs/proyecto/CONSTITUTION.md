@@ -1,4 +1,4 @@
-# Constitución: Comisaría IA
+# Constitución: Detective on Trial
 
 Fecha: 2026-12-23 · Responsable: la usuaria · Estado: aprobada por la usuaria el 2026-12-23
 

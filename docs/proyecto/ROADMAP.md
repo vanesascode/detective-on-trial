@@ -1,4 +1,4 @@
-# Roadmap: Comisaría IA
+# Roadmap: Detective on Trial
 
 Fecha: 2026-12-23 · Responsable: la usuaria · Estado: aprobado por la usuaria el 2026-12-23
 Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)

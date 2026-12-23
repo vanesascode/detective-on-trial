@@ -1,4 +1,4 @@
-# Pilot Brief: piloto 1 de Comisaría IA
+# Pilot Brief: piloto 1 de Detective on Trial
 
 Fecha: 2026-12-23 · Responsable: la usuaria · Decide: la usuaria · Estado: aprobado
 Basado en: [`DISCOVERY.md`](DISCOVERY.md)

@@ -11,7 +11,7 @@ node scripts/hours.mjs --from 2026-12-24
 node scripts/hours.mjs --from 2026-12-24 --to 2026-12-31
 ```
 
-**Abre Claude Code en la carpeta `comisaria-ia`.** El programa reconoce las conversaciones por la carpeta donde se abrieron. Las que se abren en `learning-2027` se mezclan con las de otros proyectos y hay que contarlas aparte.
+**Abre Claude Code en la carpeta `detective-on-trial`.** El programa reconoce las conversaciones por la carpeta donde se abrieron. Las que se abren en `learning-2027` se mezclan con las de otros proyectos y hay que contarlas aparte.
 
 ## Por fase
 

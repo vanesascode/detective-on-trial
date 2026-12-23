@@ -1,4 +1,4 @@
-# Comisaría IA: guía para agentes
+# Detective on Trial: guía para agentes
 
 Juego en el que un agente de IA investiga un crimen ficticio y habla por chat con la comisaria, que es quien juega. Ella lo deja seguir o discrepa, y la evaluación dice si el agente lo hizo bien.
 
