@@ -7,7 +7,7 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 
 - **Funcionalidad en curso:** F1, piloto 1
 - **Fase:** Backlog aprobado: 13 historias en tres bloques. Creadas las incidencias #2 a #14 y el [tablero](https://github.com/users/vanesascode/projects/7)
-- **Siguiente skill:** `build-implementation`, con la historia H1 de [`BACKLOG.md`](../piloto-1/BACKLOG.md). Antes de construir, la usuaria lee las otras 11 respuestas correctas
+- **Siguiente skill:** `build-implementation`, con la historia H1 de [`BACKLOG.md`](../piloto-1/BACKLOG.md). Las 12 respuestas correctas ya están repasadas con la usuaria
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
 - **Última actualización:** 2026-12-23
 

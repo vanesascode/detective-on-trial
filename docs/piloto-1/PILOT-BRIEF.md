@@ -42,7 +42,7 @@ Sin fechas: la disponibilidad de la usuaria cambia cada semana `[Verificado]`. E
 |---|---|---|
 | Línea base de las 8 preguntas | Usuaria | 0 de 8, sin medir: el 2026-12-23 decidió no contestarlas y darlas por no sabidas |
 | Datos del caso 1 | — | Listo |
-| Las 12 respuestas correctas, leídas por la usuaria y sin dudas | Usuaria | Pendiente: solo se ha analizado la petición 1 |
+| Las 12 respuestas correctas, leídas por la usuaria y sin dudas | Usuaria | Hecho el 2026-12-23. Al repasarlas se cambió la petición 9 |
 | Claves de OpenRouter y LangSmith | Usuaria | Las tiene para el playbook `[Doc]`; falta ponerlas aquí |
 
 **Techo de coste:** 10 $ al mes `[Verificado]` · **Coste por partida:** no se sabe. Se mide con la prueba corta de 5 peticiones.

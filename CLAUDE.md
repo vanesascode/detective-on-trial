@@ -23,7 +23,7 @@ Lee solo lo que necesites para la tarea.
 | Las historias, en qué orden y las paradas de cada bloque | [`docs/piloto-1/BACKLOG.md`](docs/piloto-1/BACKLOG.md) |
 | Colores, letras y tono, y el prototipo que se puede jugar | [`docs/piloto-1/BRAND.md`](docs/piloto-1/BRAND.md), [`prototype/play.html`](docs/piloto-1/prototype/play.html) |
 | Las 8 preguntas que la usuaria tiene que saber explicar | [`DISCOVERY.md`, sección 6](docs/piloto-1/DISCOVERY.md#las-8-preguntas) |
-| Cómo se juega, el caso con su solución y las dudas ya aclaradas | [`docs/caso-01/CASO-Y-JUEGO.md`](docs/caso-01/CASO-Y-JUEGO.md) |
+| El caso con su solución, las 12 peticiones explicadas y las dudas ya aclaradas | [`docs/caso-01/CASO-Y-JUEGO.md`](docs/caso-01/CASO-Y-JUEGO.md) |
 | Decisiones, con fecha | [`docs/proyecto/DECISIONES.md`](docs/proyecto/DECISIONES.md) |
 | Horas reales, y cómo medirlas. Se anotan al cerrar cada fase o historia | [`docs/proyecto/HORAS.md`](docs/proyecto/HORAS.md) |
 | Ideas para más adelante. No es una spec aprobada | [`docs/proyecto/BRAINSTORMING.md`](docs/proyecto/BRAINSTORMING.md) |
