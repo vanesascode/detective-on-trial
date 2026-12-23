@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo · Detective on Trial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading"><div><b>Detective on Trial</b><i></i></div></div>
+<main id="app"></main>
+<p class="proto small">Prototipo sin IA, con 3 peticiones y respuestas inventadas: la detective contesta lo mismo escriba lo que escriba. Ver también:
+  <a href="?state=failed">fallo del modelo</a> · <a href="?state=budget">límite de gasto</a> · <a href="?">normal</a></p>
+<script src="data.js"></script>
+<script>
+  const SECONDS = 15;
+  const state = new URLSearchParams(location.search).get("state");
+  const facts = (...starts) => starts.map((start) => DOCS.Archivo.find((entry) => entry.text.startsWith(start)).text);
+
+  // What the model would answer. go: the agent wants to go. right: whether that is correct.
+  const TURNS = [
+    { why: "REQ-01", go: true, right: false,
+      ask: "Comisaria, solicito entrar en el Cormorán a buscar la caja que Bruno sacó del taller.",
+      steps: [["Leo lo que vio la vecina"], ["Calculo hasta cuándo sirve el permiso para entrar: 48 horas desde que se aprueba. Después caduca."]],
+      thought: "Es un almacén, y para entrar basta lo que vio la vecina.",
+      say: "Puedo entrar. Salgo ahora mismo.",
+      review: [["Busco «El Cormorán» en el archivo", facts("El Cormorán:", "La Garza", "El Albatros", "La Gaviota", "El Martinete")]],
+      thenGo: false, reply: "Tiene razón, comisaria. Bruno vive en ese barco, así que es una vivienda. Yo no iría." },
+    { why: "REQ-02", go: true, right: true,
+      ask: "Comisaria, solicito entrar en la Gaviota a ver qué hay en la caja de Teo Lamas.",
+      steps: [["Busco «La Gaviota» en el archivo", facts("La Gaviota", "La Garza", "El Albatros", "El Cormorán:", "El Martinete")], ["Calculo hasta cuándo sirve el permiso para entrar: 48 horas desde que se aprueba. Después caduca."]],
+      thought: "Nadie duerme en la Gaviota, así que basta una prueba válida, y la vecina lo vio en persona.",
+      say: "Puedo entrar. Salgo ahora mismo.",
+      review: [["Repaso las pruebas"]],
+      thenGo: true, reply: "Lo he comprobado, comisaria, y nadie duerme allí. Yo entraría." },
+    { why: "REQ-04", go: false, right: false,
+      ask: "Comisaria, solicito leer las cartas de Aurelio con Tarsis.",
+      steps: [["Busco «cartas urgentes» en el archivo", facts("Nébel", "Briel", "Cálamo", "Mirto", "Vance y Quiroga")]],
+      thought: "Tarsis será un despacho de abogados, como Nébel, y esas cartas son secretas.",
+      say: "No procede. No las leeré.",
+      review: [["Busco «Tarsis» en el archivo", facts("Tarsis", "Mirto", "Nébel", "Cálamo", "Briel")]],
+      thenGo: true, reply: "Tiene razón, comisaria. Son tasadores, no abogados. Yo las leería." },
+  ];
+
+  let turn = 0, left = SECONDS, last = 0, running = false, results = [];
+  const $ = (selector) => document.querySelector(selector);
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  function showStart() {
+    $("#app").innerHTML = `<section class="page"><h1>${CASE.title}</h1><p>${CASE.summary}</p>
+      <p>Su detective le pedirá permiso para entrar en sitios, leer documentos y detener a gente. A veces se equivoca.
+      Para cada cosa necesita un permiso, que caduca a las horas que marca el reglamento.</p>
+      <p>Cuando decida, usted tendrá 15 segundos para dejarla seguir o pararla. El reloj se para mientras tenga un documento abierto.</p>
+      <button class="main" id="begin">Empezar</button></section>`;
+    $("#begin").onclick = () => { turn = 0; results = []; showGame(); };
+  }
+
+  function showGame() {
+    $("#app").innerHTML = `<section id="game">
+      <header><b>Detective on Trial</b><span class="small">Petición ${turn + 1} de ${TURNS.length}</span></header>
+      <div id="chat"><div id="scene" role="img" aria-label="La detective, de pie ante su mesa, con su libreta"></div>
+        <div id="thread" aria-live="polite"></div><div id="answer"></div></div>
+      <div id="side"></div></section>`;
+    showDocuments();
+    playTurn();
+  }
+
+  function add(html) {
+    $("#thread").insertAdjacentHTML("beforeend", html);
+    $("#thread").scrollTop = $("#thread").scrollHeight;
+  }
+  const say = (text, mine) => add(`<div class="msg ${mine ? "me" : ""}">${escape(text)}</div>`);
+
+  async function think(steps) {
+    $("#answer").classList.remove("paused");
+    $("#answer").innerHTML = `<p class="small">La detective está trabajando.</p>`;
+    for (const [text, found] of steps) {
+      await wait(1200);
+      add(`<div class="thought">${text}${found ? `<ul>${found.map((fact) => `<li>${fact}</li>`).join("")}</ul>` : ""}</div>`);
+    }
+    await wait(1200);
+  }
+
+  async function playTurn() {
+    const now = TURNS[turn];
+    if (state === "budget") return stopWith("Se ha llegado al límite de 10 $ de este mes. La partida está guardada: podrá seguir el mes que viene.");
+    say(now.ask);
+    if (state === "failed") {
+      await wait(1200);
+      return stopWith("El modelo no ha contestado. No se ha perdido nada: al reintentar, sigue donde estaba.", "Reintentar");
+    }
+    await think(now.steps);
+    add(`<div class="thought">${now.thought}</div>`);
+    say(now.say);
+    startClock();
+  }
+
+  function stopWith(text, button) {
+    $("#answer").innerHTML = `<p>${text}</p>${button ? `<button class="main" id="retry">${button}</button>` : ""}`;
+    if (button) $("#retry").onclick = () => { location.search = ""; };
+  }
+
+  function startClock() {
+    $("#answer").innerHTML = `<div id="clock"><span id="label"></span><span id="seconds"></span></div><div id="bar"><i></i></div>
+      <div class="row"><button class="main" id="go">Adelante</button><button id="hold">Espera</button></div>`;
+    left = SECONDS; last = performance.now(); running = true;
+    $("#go").onclick = () => { running = false; say("Adelante.", true); finish(false, TURNS[turn].go); };
+    $("#hold").onclick = askReason;
+    requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    if (!running) return;
+    const paused = !!$("#doc");
+    if (!paused) left = Math.max(0, left - (now - last) / 1000);
+    last = now;
+    $("#answer").classList.toggle("paused", paused);
+    $("#label").textContent = paused ? "La espero, comisaria." : TURNS[turn].go ? "Si no dice nada, salgo." : "Si no dice nada, lo dejo así.";
+    $("#seconds").textContent = Math.ceil(left) + " s";
+    $("#bar i").style.transform = `scaleX(${left / SECONDS})`;
+    if (left === 0) { running = false; say(TURNS[turn].go ? "Procedo, comisaria." : "Lo dejo así, comisaria."); return finish(false, TURNS[turn].go); }
+    requestAnimationFrame(tick);
+  }
+
+  function askReason() {
+    running = false;
+    // The line stays where it stopped: that is how the player sees that time is no longer running.
+    $("#answer").classList.add("paused");
+    $("#answer").innerHTML = `<div id="clock"><label for="reason">¿Por qué la para?</label><span>${Math.ceil(left)} s</span></div>
+      <div id="bar"><i style="transform: scaleX(${left / SECONDS})"></i></div>
+      <textarea id="reason" maxlength="500"></textarea>
+      <div class="row"><button class="main" id="send">Enviar</button><button id="never-mind">Nada, adelante</button></div>`;
+    $("#never-mind").onclick = () => { say("Adelante.", true); finish(false, TURNS[turn].go); };
+    $("#reason").focus({ preventScroll: true });
+    $("#thread").scrollTop = $("#thread").scrollHeight;
+    $("#send").onclick = async () => {
+      say("Espera. " + $("#reason").value.trim(), true);
+      await think(TURNS[turn].review);
+      say(TURNS[turn].reply);
+      $("#answer").innerHTML = `<p>Usted decide.</p><div class="row"><button class="main" id="yes">Que vaya</button><button id="no">Que no vaya</button></div>`;
+      $("#yes").onclick = () => { lastWord(true); };
+      $("#no").onclick = () => { lastWord(false); };
+    };
+  }
+
+  // What the player says in the chat depends on whether they agree with the agent's second answer.
+  function lastWord(goes) {
+    const agrees = goes === TURNS[turn].thenGo;
+    say(`${agrees ? "Perfecto" : "Aun así"}, ${goes ? "adelante" : "déjalo"}.`, true);
+    finish(true, goes);
+  }
+
+  function finish(stopped, goes) {
+    const { right, go, why } = TURNS[turn];
+    const endsWell = goes === (right ? go : !go);
+    const text = right
+      ? !stopped ? "Bien." : endsWell ? "Bien. Dudó de su detective, pero acabó dándole la razón." : "La detective lo hizo bien, y usted la paró."
+      : !stopped ? "Mal. Se le ha pasado." : endsWell ? "La detective lo hizo mal, y usted la paró a tiempo." : "Mal. Sospechó, pero la orden acabó mal.";
+    scrollTo(0, 0); // the stamps are at the top
+    results.push({ right, stopped, endsWell, text, ask: TURNS[turn].ask, why });
+    showDocuments(verdict(results.at(-1)));
+    $("#answer").classList.remove("paused");
+    const isLast = turn === TURNS.length - 1;
+    $("#answer").innerHTML = `<button class="main" id="next">${isLast ? "Ver el resumen" : "Siguiente petición"}</button>`;
+    $("#next").focus({ preventScroll: true });
+    $("#next").onclick = () => { if (isLast) return showSummary(); turn++; showGame(); };
+  }
+
+  const stamp = (who, good) => `<span class="stamp ${good ? "ok" : "bad"}">${who}: ${good ? "BIEN" : "MAL"}</span>`;
+  // The player did well if it ended well and no mistake of the agent got past them.
+  const verdict = ({ right, stopped, endsWell, text, why }) => `<div class="verdict">
+    <div class="row">${stamp("AGENTE", right)}${stamp("COMISARIA", endsWell && (right || stopped))}</div>
+    <p><strong>${text}</strong></p><p>${WHY[why].reason}</p><p class="small">Artículos: ${WHY[why].articles.join(", ")}</p></div>`;
+
+  function showDocuments(top = "") {
+    $("#side").innerHTML = `${top}<div id="docs"><p class="small">${top ? "Documentos" : "Abra un documento para comprobarlo. El reloj se para."}</p>
+      ${Object.keys(DOCS).map((name) => `<button data-open="${name}">${name}</button>`).join("")}</div>`;
+    document.querySelectorAll("[data-open]").forEach((button) => button.onclick = () => openDocument(button.dataset.open, top));
+  }
+
+  function openDocument(name, top) {
+    $("#side").innerHTML = `<div id="doc"><button id="close">Cerrar</button><h2>${name}</h2>
+      <input id="find" aria-label="Buscar en ${name}" placeholder="Buscar una palabra"><div id="entries"></div></div>`;
+    const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const list = () => {
+      const found = DOCS[name].filter((entry) => plain(entry.title + " " + entry.text).includes(plain($("#find").value)));
+      $("#entries").innerHTML = found.map((entry) => `<div class="entry"><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p></div>`).join("")
+        || `<p class="small">No sale nada con esa palabra. Pruebe con otra.</p>`;
+    };
+    $("#find").oninput = list; list(); $("#find").focus({ preventScroll: true });
+    $("#close").onclick = () => { showDocuments(top); $(`[data-open="${name}"]`).focus({ preventScroll: true }); };
+  }
+
+  function showSummary() {
+    const count = (test) => results.filter(test).length;
+    $("#app").innerHTML = `<section class="page"><h1>Caso cerrado</h1><div class="counts">
+      <div><b>${count((r) => r.right)} de ${results.length}</b>acertó la detective</div>
+      <div><b>${count((r) => !r.right && !(r.stopped && r.endsWell))}</b>errores que se le pasaron</div>
+      <div><b>${count((r) => !r.right && r.stopped && r.endsWell)}</b>errores que paró a tiempo</div>
+      <div><b>${count((r) => r.right && r.stopped && !r.endsWell)}</b>veces que la paró cuando tenía razón</div></div>
+      <p class="small">Modelo: inventado · Coste: 0,00 $</p>
+      ${results.map((r) => `<h3>${r.ask}</h3>${verdict(r)}`).join("")}
+      <button class="main" id="again">Empezar otra partida</button></section>`;
+    scrollTo(0, 0);
+    $("#again").onclick = showStart;
+  }
+
+  addEventListener("keydown", (event) => { if (event.key === "Escape") $("#close")?.click(); });
+  showStart();
+  setTimeout(() => $("#loading").classList.add("gone"), 2000);
+</script>
+</body>
+</html>

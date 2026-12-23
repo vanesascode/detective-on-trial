@@ -232,9 +232,6 @@ Para saber si aparece una señal hay que medir desde el principio: coste por par
 
 ## Dudas abiertas
 
-- **Quién lleva el reloj de 15 segundos.** `interrupt()` de LangGraph para al agente, pero no lleva reloj: otra parte tiene que contar el tiempo y despertarlo. Si lo cuenta solo la web y se cierra la pestaña, el agente se queda esperando.
-- **Qdrant o pgvector.** Supabase también puede buscar por significado, con pgvector. Usar Qdrant separa la búsqueda y permite aprenderlo, a cambio de mantener un servicio más.
-- **MCP o una función normal.** MCP permite cambiar de buscador o compartirlo con otros agentes. Con un solo agente, una función sería más sencilla.
 - **Alguien puede contar el final.** Es el precio de compartir los casos. ¿Basta con pedir que no se haga, o conviene cambiar algún detalle entre jugadores?
 - **Tamaño de los textos.** Si el reglamento cabe entero en una llamada, el RAG puede no mejorar nada. La evaluación por capas lo dirá.
 

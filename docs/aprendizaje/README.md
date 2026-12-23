@@ -58,5 +58,6 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 | Paso | Pieza | Estado |
 |---|---|---|
 | 01 | [Crear los datos para evaluar a un agente](01-datos-para-evaluar.md) | Propuesta escrita; falta que la usuaria la explique con sus palabras |
+| 02 | [Diseñar el agente antes de programarlo](02-disenar-el-agente.md) | Propuesta escrita; falta que la usuaria la explique con sus palabras |
 
 Se añaden según se construyen.
