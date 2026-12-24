@@ -211,6 +211,7 @@ Se empieza con una sola aplicación, bien dividida por dentro (casos, órdenes, 
 | Varios agentes | Detective, forense y abogado, cada uno con lo suyo | Un solo agente empieza a fallar por tener demasiadas herramientas, y las notas lo muestran |
 | Microservicios | Separar una parte que crece o falla de forma distinta | Una parte necesita más máquinas, o se cae y arrastra a las demás |
 | Microfrontends | Que varios equipos publiquen su parte de la web por separado | Hay varios equipos y se bloquean unos a otros al publicar |
+| App de móvil | Jugar desde el teléfono. Se puede empaquetar la misma web de Vue con Capacitor, después de adaptar la pantalla; el servidor no cambia | El juego está abierto a cualquiera (F8) y la gente lo pide en el móvil |
 
 ### MLOps: mantener la IA funcionando una vez publicada
 
