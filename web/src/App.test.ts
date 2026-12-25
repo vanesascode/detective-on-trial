@@ -21,7 +21,10 @@ test("says that the database is connected", async () => {
 
 test("says there is no connection and what the server suggests checking", async () => {
   const status = await statusWhenServer(async () =>
-    Response.json({ detail: "Mire si Supabase está en pausa." }, { status: 503 }),
+    Response.json(
+      { detail: "Mire si Supabase está en pausa." },
+      { status: 503 },
+    ),
   );
   expect(status).toContain("Base de datos: sin conexión");
   expect(status).toContain("Mire si Supabase está en pausa.");

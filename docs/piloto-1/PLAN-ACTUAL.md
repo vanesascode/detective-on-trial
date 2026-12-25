@@ -92,7 +92,7 @@ Falta DATABASE_URL en .env. Mira .env.example.
     1. Entra en la PR y baja hasta las comprobaciones.
 
     ➜ «Check» y «Estado del proceso» salen en verde.
-- 📁 **Archivos:** `.github/workflows/check.yml`, `.gitattributes` y `estado-del-proceso.yml`
+- 📁 **Archivos:** `.github/workflows/check.yml` y `estado-del-proceso.yml`, `.gitattributes` y `web/eslint.config.js`
 - ☑️ **Hecho:** [ ]
 
 ### Paso 5: documentos y cierre
@@ -150,3 +150,4 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-24: escrito el paso 3, con 4 pruebas en verde. Comprobado en el navegador con conexión y con una dirección falsa; falta que lo pruebe la usuaria. `npm audit` da 5 avisos moderados en `@vue/test-utils`, que solo se usa en las pruebas; se deja, porque la solución que propone es volver a una versión anterior.
 - 2026-12-24: la usuaria descarta `scripts/dev.mjs`, que arrancaba los dos programas a la vez: no existirá en producción y es un fichero más que estudiar. Se arrancan en dos terminales. Quitado también el `package.json` de la raíz.
 - 2026-12-24: la usuaria quita del plan `scripts/check.mjs`, por el mismo motivo. GitHub ejecuta las comprobaciones directamente.
+- 2026-12-25: tramo 2 guardado en un commit. La usuaria descarta el contenedor por ahora. Escrito el paso 4. En su ordenador pasan todas las comprobaciones. Las de base de datos fallaron al principio porque la contraseña de `.env` seguía cambiada de la prueba del paso 3. En GitHub no se ha ejecutado todavía.
