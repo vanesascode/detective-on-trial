@@ -30,7 +30,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          cambios=$(git diff --name-only "$BASE" "$HEAD")
+          cambios=$(git diff --name-only "$BASE...$HEAD")
           tocadas=""
           for f in $SENALES; do
             echo "$cambios" | grep -qx "$f" && tocadas="$tocadas $f"
@@ -44,7 +44,7 @@ jobs:
             echo "Actualiza fase, siguiente paso y fecha en $ROADMAP, o etiqueta la PR 'sin-cambio-de-estado' si no cierra ningún hito."
             exit 1
           fi
-          if ! git diff -U0 "$BASE" "$HEAD" -- "$ROADMAP" | grep -q '^+.*Última actualización'; then
+          if ! git diff -U0 "$BASE...$HEAD" -- "$ROADMAP" | grep -q '^+.*Última actualización'; then
             echo "::error::$ROADMAP cambió, pero no la línea 'Última actualización' del bloque 'Estado actual'."
             exit 1
           fi

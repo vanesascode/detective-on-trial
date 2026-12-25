@@ -38,6 +38,8 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
 | Componente | Qué hace | Lo que NO hace |
 |---|---|---|
 | `api` | Recibe lo que pide la pantalla y le manda los pasos | No decide nada del juego |
+| `settings` | Lee las claves de `.env` y dice cuál falta | No enseña nunca su valor |
+| `database` | Abre la conexión con Postgres y crea el esquema | No sabe qué se guarda |
 | `games` | Lleva la partida y sus turnos: qué toca y qué se acepta | No llama a modelos ni pone notas |
 | `cases` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
 | `agent` | El grafo: piensa, usa herramientas, decide, se para y lleva a cabo la orden | No ve la solución ni sabe quién lo llama |

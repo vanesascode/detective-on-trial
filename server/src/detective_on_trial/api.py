@@ -20,7 +20,7 @@ def create_app(database_url: str, schema: str = SCHEMA) -> FastAPI:
         try:
             with open_database(database_url, schema):
                 return {"database": "connected"}
-        except psycopg.Error as error:
+        except (psycopg.Error, UnicodeError) as error:
             # Only the type: the message can contain part of the address, and with it the password.
             logger.warning("Database unavailable: %s", type(error).__name__)
             raise HTTPException(503, DATABASE_UNAVAILABLE) from None

@@ -55,7 +55,7 @@ npm test
 Las del servidor, desde la carpeta `server`:
 
 ```powershell
-uv run pytest -v --tb=short
+uv run pytest -v
 ```
 
 Si todo va bien, la última línea dice `passed` y ningún `failed`. No gastan dinero. Necesitan internet y el `.env` relleno: crean en Supabase un espacio aparte, `detective_on_trial_test`, y lo borran al terminar.

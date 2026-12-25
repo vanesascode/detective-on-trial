@@ -32,6 +32,8 @@ line-length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The default prints the arguments of a failed test, and one of them is the database password.
+addopts = "--tb=short"
 
 [tool.pyright]
 include = ["src", "tests"]

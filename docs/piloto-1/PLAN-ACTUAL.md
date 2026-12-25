@@ -129,8 +129,8 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h1-revision-critica.md` | pendiente |
-| Revisión de código | `docs/piloto-1/review/h1-revision-codigo.md` | pendiente |
+| Revisión crítica | `docs/piloto-1/review/h1-revision-critica.md` | hecha, 1 problema, resuelto |
+| Revisión de código | `docs/piloto-1/review/h1-revision-codigo.md` | hecha, 6 hallazgos, arreglados |
 | Revisión manual | `docs/piloto-1/review/h1-revision-manual.md` | pendiente |
 
 ### Qué podría hacerlo más grande de lo que parece
@@ -152,3 +152,4 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-24: la usuaria quita del plan `scripts/check.mjs`, por el mismo motivo. GitHub ejecuta las comprobaciones directamente.
 - 2026-12-25: tramo 2 guardado en un commit. La usuaria descarta el contenedor por ahora. Escrito el paso 4. En su ordenador pasan todas las comprobaciones. Las de base de datos fallaron al principio porque la contraseña de `.env` seguía cambiada de la prueba del paso 3. En GitHub no se ha ejecutado todavía.
 - 2026-12-25: paso 4 guardado en un commit. La usuaria confirma el paso 3: vio «sin conexión» con la contraseña cambiada. Escrito el paso 5. El paso 4 se marca como hecho cuando las comprobaciones salgan en verde en la PR.
+- 2026-12-25: hechas las revisiones crítica y de código, por dos agentes nuevos. Ningún fallo grave según ellos; la usuaria considera graves el 1, el 2 y el 4. Arreglados los seis hallazgos. H1 suma unas 600 líneas de código y configuración: se pasó de las 400 y se avisó tarde, con todo construido. Queda sin confirmar una sospecha: dos conexiones a la vez podrían chocar al crear el esquema por primera vez.

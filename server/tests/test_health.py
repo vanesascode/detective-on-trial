@@ -16,9 +16,10 @@ def test_says_that_the_database_is_connected(database_url: str) -> None:
     [
         "postgresql://someone:secret-word@127.0.0.1:1/nothing",
         "postgresql://someone:secret-word@127.0.0.1:secret-word/nothing",
+        "postgresql://someone:secret-word@a..b/nothing",
         "secret-word",
     ],
-    ids=["nobody answers", "wrong port", "not an address"],
+    ids=["nobody answers", "wrong port", "misspelled host", "not an address"],
 )
 def test_says_what_to_check_without_showing_the_password(
     url: str, caplog: pytest.LogCaptureFixture
