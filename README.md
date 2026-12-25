@@ -2,11 +2,11 @@
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
 
-**En construcción.** De momento solo hay un servidor que comprueba sus claves y la conexión con la base de datos.
+**En construcción.** De momento solo hay una página que dice si el juego está conectado con la base de datos.
 
 ## Preparar el proyecto (una sola vez)
 
-1. Instala [`uv`](https://docs.astral.sh/uv/getting-started/installation/). Él descarga Python 3.13 y las librerías la primera vez que lo uses.
+1. Instala [`uv`](https://docs.astral.sh/uv/getting-started/installation/) y [Node.js](https://nodejs.org) 24 o posterior. `uv` descarga Python 3.13 y las librerías del servidor la primera vez que lo uses.
 2. En la carpeta del proyecto, copia la plantilla de las claves. Si ya tienes un `.env`, sáltate este paso:
 
    ```powershell
@@ -14,27 +14,45 @@ Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria
    ```
 
 3. Abre `.env` y rellena las tres claves. El propio fichero dice de dónde sale cada una. `.env` no se sube nunca a GitHub.
+4. Instala las librerías de la página:
 
-## Arrancar el servidor
+   ```powershell
+   cd web
+   npm ci
+   cd ..
+   ```
 
-Desde la carpeta del proyecto:
+## Arrancar el juego
+
+Son dos programas, cada uno en su terminal. Las dos se abren en la carpeta del proyecto.
+
+Terminal 1, el servidor:
 
 ```powershell
 cd server
 uv run server
 ```
 
-Abre <http://127.0.0.1:8010/api/health>. Si todo va bien, sale:
+Terminal 2, la página:
 
-```json
-{"database":"connected"}
+```powershell
+cd web
+npm run dev
 ```
 
-Para cerrarlo, pulsa `Ctrl+C` en la terminal.
+Abre <http://127.0.0.1:5180>. Si todo va bien, dice «Base de datos: conectada».
+
+Para cerrarlo, pulsa `Ctrl+C` en cada terminal. Si cambias `.env`, cierra el servidor y vuelve a arrancarlo.
 
 ## Pasar las pruebas
 
-Desde la carpeta `server`:
+Las de la página, desde la carpeta `web`. No necesitan internet ni `.env`:
+
+```powershell
+npm test
+```
+
+Las del servidor, desde la carpeta `server`:
 
 ```powershell
 uv run pytest -v --tb=short
@@ -50,7 +68,7 @@ Para pasar solo una parte:
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 
-Para revisar el código sin cambiar nada:
+Para revisar el código del servidor sin cambiar nada:
 
 ```powershell
 uv run ruff check .
@@ -64,7 +82,8 @@ uv run pyright
 |---|---|
 | «Falta DATABASE_URL en .env», o el nombre de otra clave | Rellena esa clave en `.env` |
 | «No se puede conectar con la base de datos» | Si Supabase está en pausa, reactívalo en su web. Si no, revisa `DATABASE_URL` |
-| Al arrancar, un error dice que el puerto 8010 ya está en uso | El servidor ya está abierto en otra terminal. Ciérralo allí con `Ctrl+C` y vuelve a arrancar |
+| Al arrancar, un error dice que el puerto 8010 o el 5180 ya está en uso | El juego ya está abierto en otra terminal. Ciérralo allí con `Ctrl+C` y vuelve a arrancar |
+| «El servidor no contesta» | Mira si el servidor está arrancado y si hay un error en su terminal. Después, recarga la página |
 | Fallan las pruebas de la base de datos y las de las claves pasan | Lo mismo: Supabase, internet o `DATABASE_URL` |
 
 Antes de copiar un error en otro sitio, comprueba que no salga tu contraseña.

@@ -212,6 +212,7 @@ Se empieza con una sola aplicación, bien dividida por dentro (casos, órdenes, 
 | Microservicios | Separar una parte que crece o falla de forma distinta | Una parte necesita más máquinas, o se cae y arrastra a las demás |
 | Microfrontends | Que varios equipos publiquen su parte de la web por separado | Hay varios equipos y se bloquean unos a otros al publicar |
 | App de móvil | Jugar desde el teléfono. Se puede empaquetar la misma web de Vue con Capacitor, después de adaptar la pantalla; el servidor no cambia | El juego está abierto a cualquiera (F8) y la gente lo pide en el móvil |
+| CORS | Dejar que la página lea las respuestas de un servidor que está en otro dominio o puerto. Solo se da permiso a las direcciones propias, nunca a todas | La página y el servidor se publican en direcciones distintas, o la app de móvil llama al servidor. Si comparten dirección, no hace falta |
 
 ### MLOps: mantener la IA funcionando una vez publicada
 

@@ -64,7 +64,7 @@ Falta DATABASE_URL en .env. Mira .env.example.
 
 ### Paso 3: la página dice si hay conexión 🧪
 
-**Qué pasa:** un solo comando arranca el servidor y la página.
+**Qué pasa:** con el servidor y la página arrancados, cada uno en su terminal, la página dice si hay conexión.
 
 ```
 ┌──────────────────────────────────────┐
@@ -75,29 +75,29 @@ Falta DATABASE_URL en .env. Mira .env.example.
 
 - **Reglas:** colores y letras de `BRAND.md`, sección 2, «Sistema visual». El estado se dice con palabras, no solo con color.
 - 🧪 **Lo pruebas tú:** con tu `.env` relleno
-    1. Ejecuta `npm run dev` y abre la dirección que salga.
-    2. Para el programa, cambia una letra de la contraseña en `DATABASE_URL` y vuelve a arrancar.
+    1. En una terminal, `cd server` y `uv run server`. En otra, `cd web` y `npm run dev`. Abre la dirección que salga en la segunda.
+    2. Para el programa, cambia una letra de la contraseña en `DATABASE_URL` y vuelve a arrancar el servidor.
     3. Deja la contraseña como estaba.
 
     ➜ Primero dice «conectada». Después, que no hay conexión y qué mirar.
-- 📁 **Archivos:** `web/`, `package.json` y `scripts/dev.mjs`
+- 📁 **Archivos:** `web/`
 - ☑️ **Hecho:** [ ]
 
-### Paso 4: todo se comprueba con un comando, y solo en cada PR 🧪
+### Paso 4: GitHub lo comprueba todo en cada PR 🧪
 
-**Qué pasa:** `npm run check` revisa el formato, los tipos y las pruebas del servidor y de la página, varias cosas a la vez para tardar menos. GitHub ejecuta lo mismo en cada PR.
+**Qué pasa:** en cada PR, GitHub revisa el formato, los tipos y las pruebas del servidor y de la página, a la vez para tardar menos. Ejecuta directamente los comandos de cada herramienta, los mismos que explica el `README.md`.
 
 - **Reglas:** sin claves de verdad y sin gastar. En GitHub se usa una base de datos temporal que se borra al terminar.
 - 🧪 **Lo pruebas tú:** con la PR abierta
     1. Entra en la PR y baja hasta las comprobaciones.
 
     ➜ «Check» y «Estado del proceso» salen en verde.
-- 📁 **Archivos:** `scripts/check.mjs`, `.github/workflows/check.yml`, `.gitattributes` y `estado-del-proceso.yml`
+- 📁 **Archivos:** `.github/workflows/check.yml`, `.gitattributes` y `estado-del-proceso.yml`
 - ☑️ **Hecho:** [ ]
 
 ### Paso 5: documentos y cierre
 
-**Qué pasa:** `README.md` corto, la ruta nueva en `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas, y el fichero de aprendizaje `03-` con mi propuesta para que digas si falta algo.
+**Qué pasa:** `README.md` corto, la ruta nueva en `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas, y el fichero de aprendizaje `03-` con mi propuesta para que digas si falta algo. Incluye las dudas que la usuaria aclaró en el tramo 2: qué llega a producción, proxy, origen y CORS, y la diferencia entre 500, 502 y 503.
 
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `README.md` y `docs/`
@@ -146,3 +146,7 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-23: plan escrito, pendiente de aprobación. La comprobación del roadmap deja de ser una decisión.
 - 2026-12-23: aprobado el plan. Creada la rama `h1-walking-skeleton`. Escrito el paso 1, con sus pruebas en verde; falta que lo pruebe la usuaria.
 - 2026-12-23: la usuaria prueba el paso 1: bien. Escrito el paso 2. Se usa `httpx2` en lugar de `httpx` para las pruebas, porque la versión actual de FastAPI avisa de que `httpx` ya no es la recomendada.
+- 2026-12-24: 13 pruebas del servidor en verde y tramo 1 guardado en un commit. Adelantado el `README.md`, que era del paso 5, a petición de la usuaria.
+- 2026-12-24: escrito el paso 3, con 4 pruebas en verde. Comprobado en el navegador con conexión y con una dirección falsa; falta que lo pruebe la usuaria. `npm audit` da 5 avisos moderados en `@vue/test-utils`, que solo se usa en las pruebas; se deja, porque la solución que propone es volver a una versión anterior.
+- 2026-12-24: la usuaria descarta `scripts/dev.mjs`, que arrancaba los dos programas a la vez: no existirá en producción y es un fichero más que estudiar. Se arrancan en dos terminales. Quitado también el `package.json` de la raíz.
+- 2026-12-24: la usuaria quita del plan `scripts/check.mjs`, por el mismo motivo. GitHub ejecuta las comprobaciones directamente.
