@@ -68,3 +68,4 @@ Qué se ha decidido, cuándo y quién. Las nuevas se añaden al final. Si una ca
 | 2026-12-24 | Sin script para arrancar el servidor y la página a la vez: cada uno en su terminal. La usuaria estudia cada fichero, y ese no existiría en producción (descartado: `scripts/dev.mjs`) | Usuaria |
 | 2026-12-24 | Las comprobaciones no tienen script propio: GitHub ejecuta en cada PR los comandos de cada herramienta (descartado: `scripts/check.mjs`) | Usuaria |
 | 2026-12-25 | Sin contenedor por ahora: el servidor y la página se arrancan por separado (descartado por ahora: un contenedor de Docker con la página y el servidor juntos) | Usuaria |
+| 2026-12-25 | Los ficheros de aprendizaje no llevan avisos de «pendiente» ni marcan las respuestas como propuesta: la usuaria los lee y reflexiona por su cuenta (descartado: cambiar cada propuesta por su versión en la parada del bloque) | Usuaria |

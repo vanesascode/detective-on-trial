@@ -49,19 +49,17 @@ Decidir cómo funciona el juego y con qué piezas se construye, sin escribir tod
 
 ## Reflexión
 
-> **Pendiente:** las respuestas son una propuesta del agente. La usuaria tiene que explicarlas con sus palabras.
-
 ### ¿Cómo se lo explicarías a alguien que no lo conoce?
 
-**Propuesta:** Antes de programar decidí qué hace la IA, qué hace el código y cuándo manda la persona. La IA piensa y propone. El código se encarga de lo que no puede fallar: esperar a la persona, no repetir una orden y no enseñarle la solución a la IA. Y lo probé con una maqueta sin IA, que es donde más barato sale equivocarse.
+Antes de programar decidí qué hace la IA, qué hace el código y cuándo manda la persona. La IA piensa y propone. El código se encarga de lo que no puede fallar: esperar a la persona, no repetir una orden y no enseñarle la solución a la IA. Y lo probé con una maqueta sin IA, que es donde más barato sale equivocarse.
 
 ### ¿Cuál ha sido el mayor reto, y cómo se ha resuelto?
 
-**Propuesta:** Que una pausa no haga que algo ocurra dos veces. Cuando el agente se para y luego sigue, LangGraph repite desde el principio el paso en el que estaba. Por eso esperar y llevar a cabo la orden son dos pasos distintos, y además la base de datos solo admite una orden por petición.
+Que una pausa no haga que algo ocurra dos veces. Cuando el agente se para y luego sigue, LangGraph repite desde el principio el paso en el que estaba. Por eso esperar y llevar a cabo la orden son dos pasos distintos, y además la base de datos solo admite una orden por petición.
 
 ### ¿En qué otro negocio serviría, y qué cambiaría?
 
-**Propuesta:** En cualquiera donde una IA propone y una persona aprueba:
+En cualquiera donde una IA propone y una persona aprueba:
 
 - **Facturas:** la IA prepara el pago, alguien lo aprueba, y nunca se paga dos veces.
 - **Correos a clientes:** la IA redacta, una persona pulsa «Enviar», y no sale dos veces.
@@ -71,11 +69,9 @@ Cambiaría una cosa importante: aquí, si nadie contesta, la orden sigue adelant
 
 ### ¿Qué harías distinto la próxima vez?
 
-**Propuesta:** Hacer antes el prototipo. Dos de los cinco problemas salieron al jugar, y otros dos al ver o comentar la pantalla. Ninguno salió leyendo documentos.
+Hacer antes el prototipo. Dos de los cinco problemas salieron al jugar, y otros dos al ver o comentar la pantalla. Ninguno salió leyendo documentos.
 
 ## En resumen
-
-> **Pendiente:** la respuesta es una propuesta del agente. La usuaria tiene que explicarla con sus palabras.
 
 **Me pueden preguntar:** «¿Cómo evitas que un agente de IA haga algo que no debe?»
 

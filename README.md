@@ -68,7 +68,15 @@ Para pasar solo una parte:
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 
-Para revisar el código del servidor sin cambiar nada:
+Para revisar el código sin cambiar nada, desde `web`:
+
+```powershell
+npm run format:check
+npm run lint
+npm run build
+```
+
+Y desde `server`:
 
 ```powershell
 uv run ruff check .

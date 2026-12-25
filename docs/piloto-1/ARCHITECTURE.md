@@ -134,6 +134,7 @@ Reintentos:        SSE se vuelve a conectar solo. Los botones los repite la comi
 
 | Ruta | Para qué |
 |---|---|
+| `GET /api/health` | Decir si hay conexión con la base de datos. Si no la hay, 503 y qué mirar |
 | `GET /api/games/current` | La partida abierta, con su conversación. Sirve para volver tras un corte |
 | `POST /api/games` | Empezar otra. Abandona la abierta |
 | `POST /api/turns/next` | Pasar a la siguiente petición. Aquí se empieza a gastar |
@@ -215,7 +216,7 @@ Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, 
 
 ## 8. Stack y entorno
 
-Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. Que funcionen juntas se comprueba en la primera historia.
+Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En H1 se ha comprobado que funcionan juntas las del servidor, la base de datos y la pantalla; las del agente, la búsqueda y la evaluación se comprueban en sus historias.
 
 | Aspecto | Elección | Por qué | Origen |
 |---|---|---|---|

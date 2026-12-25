@@ -81,7 +81,7 @@ Falta DATABASE_URL en .env. Mira .env.example.
 
     ➜ Primero dice «conectada». Después, que no hay conexión y qué mirar.
 - 📁 **Archivos:** `web/`
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ### Paso 4: GitHub lo comprueba todo en cada PR 🧪
 
@@ -97,11 +97,11 @@ Falta DATABASE_URL en .env. Mira .env.example.
 
 ### Paso 5: documentos y cierre
 
-**Qué pasa:** `README.md` corto, la ruta nueva en `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas, y el fichero de aprendizaje `03-` con mi propuesta para que digas si falta algo. Incluye las dudas que la usuaria aclaró en el tramo 2: qué llega a producción, proxy, origen y CORS, y la diferencia entre 500, 502 y 503.
+**Qué pasa:** `README.md` corto, la ruta nueva en `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas, y el fichero de aprendizaje `03-`, para que digas si falta algo. Incluye las dudas que la usuaria aclaró en el tramo 2: qué llega a producción, proxy, origen y CORS, y la diferencia entre 500, 502 y 503.
 
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `README.md` y `docs/`
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ## 3️⃣ Más información y cosas a tener en cuenta
 
@@ -121,8 +121,8 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| La página dice si hay conexión con la base de datos | Prueba automática con y sin conexión, y punto de control del paso 3 | [ ] |
-| Si falta una variable, no arranca y dice cuál | Prueba automática con cada una de las tres, y punto de control del paso 1 | [ ] |
+| La página dice si hay conexión con la base de datos | Prueba automática con y sin conexión, y punto de control del paso 3 | [x] |
+| Si falta una variable, no arranca y dice cuál | Prueba automática con cada una de las tres, y punto de control del paso 1 | [x] |
 | Las pruebas corren en cada PR, sin claves y sin gastar | La propia PR de H1 | [ ] |
 
 ### Documentos de revisión de la historia
@@ -151,3 +151,4 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-24: la usuaria descarta `scripts/dev.mjs`, que arrancaba los dos programas a la vez: no existirá en producción y es un fichero más que estudiar. Se arrancan en dos terminales. Quitado también el `package.json` de la raíz.
 - 2026-12-24: la usuaria quita del plan `scripts/check.mjs`, por el mismo motivo. GitHub ejecuta las comprobaciones directamente.
 - 2026-12-25: tramo 2 guardado en un commit. La usuaria descarta el contenedor por ahora. Escrito el paso 4. En su ordenador pasan todas las comprobaciones. Las de base de datos fallaron al principio porque la contraseña de `.env` seguía cambiada de la prueba del paso 3. En GitHub no se ha ejecutado todavía.
+- 2026-12-25: paso 4 guardado en un commit. La usuaria confirma el paso 3: vio «sin conexión» con la contraseña cambiada. Escrito el paso 5. El paso 4 se marca como hecho cuando las comprobaciones salgan en verde en la PR.

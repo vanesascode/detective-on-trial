@@ -38,7 +38,7 @@ Lee solo lo que necesites para la tarea.
 
 - **Decisiones:** son de la usuaria. De una en una, con opciones, costes y una recomendación.
 - **Código:** en tramos pequeños. Tras cada uno, para, explícalo en llano, di qué pieza del playbook practica y a cuál de las 8 preguntas de `DISCOVERY.md` (sección 6) ayuda a responder, y haz una pregunta para comprobar que se entiende. No sigas hasta que ella lo diga.
-- **Aprendizaje:** al terminar una pieza, escribe su fichero numerado en `docs/aprendizaje/`, con una propuesta de reflexión, y resúmeselo para que diga si falta algo. Déjalo como pendiente hasta que ella lo explique con sus palabras.
+- **Aprendizaje:** al terminar una pieza, escribe su fichero como dice [`docs/aprendizaje/README.md`](docs/aprendizaje/README.md), y resúmeselo para que diga si falta algo.
 - **Idioma:** conversación y documentos en español llano; código, ficheros y campos en inglés.
 - **Dinero:** no lances nada que llame a una API de pago o cree datos en LangSmith sin que lo pida. Escribe el código y dale el comando.
 - **Secretos:** no abras nunca un `.env`; usa `.env.example`.

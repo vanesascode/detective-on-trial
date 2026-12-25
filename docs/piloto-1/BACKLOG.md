@@ -14,7 +14,7 @@ Condiciones del brief, a cargo de la usuaria:
 
 - [x] Línea base de las 8 preguntas: 0 de 8. La usuaria decidió el 2026-12-23 no contestarlas ahora y darlas por no sabidas.
 - [x] Leer las otras 11 respuestas correctas y resolver sus dudas. Hecho el 2026-12-23. Después de la primera evaluación (H5) ya no se tocan.
-- [ ] Antes de H1, poner sus claves en `.env`. La lista estará en `.env.example`.
+- [x] Antes de H1, poner sus claves en `.env`. La lista está en `.env.example`. Hecho: el servidor arranca con ellas.
 
 ## Capacidad
 
@@ -44,7 +44,7 @@ Los tamaños comparan unas historias con otras: **S** pequeña, **M** media, **L
 **Parada al final de cada bloque:**
 
 1. **Revisión:** se prueba lo construido contra sus criterios.
-2. **Aprendizaje:** la usuaria explica con sus palabras las piezas pendientes del bloque, y el agente cambia su propuesta por la versión de ella. Después practica las preguntas del bloque. Lo que no salga queda en «Lo que todavía no sé explicar». En la primera parada entran también las piezas 01 y 02.
+2. **Aprendizaje:** la usuaria repasa por su cuenta las piezas del bloque, y después practica las preguntas del bloque. Lo que no salga queda en «Lo que todavía no sé explicar». En la primera parada entran también las piezas 01 y 02.
 3. **Retrospectiva:** qué funcionó, qué no, qué cambiar y cuántas horas van.
 
 No se empieza el bloque siguiente hasta que ella lo diga. Esto es práctica: las 8 preguntas que deciden el piloto (A17) se hacen al final, en `run-pilot`.
