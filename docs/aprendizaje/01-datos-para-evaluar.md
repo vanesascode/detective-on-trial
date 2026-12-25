@@ -50,21 +50,19 @@ Los tres últimos están en `data/cases/last_chime/`, y los dos primeros, en `da
 
 ## Reflexión
 
-> **Pendiente:** las respuestas son una propuesta del agente. La usuaria tiene que explicarlas con sus palabras.
-
 ### ¿Cómo se lo explicarías a alguien que no lo conoce?
 
 **Lo que dijo la usuaria:** «Hemos preparado un dataset para ayudarnos a definir cómo funcionará el programa y para saber qué tendremos que evaluar una vez tengamos el agente de IA funcionando.»
 
-**Propuesta:** Hemos preparado un examen para la IA: doce preguntas sobre un crimen inventado, las reglas que tiene que aplicar y las respuestas correctas ya escritas. Lo hicimos antes de programar por dos motivos. Al escribirlo tuvimos que decidir cómo iba a funcionar el juego. Y con las soluciones decididas de antemano, no podemos engañarnos dando por bueno lo que diga la IA.
+Hemos preparado un examen para la IA: doce preguntas sobre un crimen inventado, las reglas que tiene que aplicar y las respuestas correctas ya escritas. Lo hicimos antes de programar por dos motivos. Al escribirlo tuvimos que decidir cómo iba a funcionar el juego. Y con las soluciones decididas de antemano, no podemos engañarnos dando por bueno lo que diga la IA.
 
 ### ¿Cuál ha sido el mayor reto, y cómo se ha resuelto?
 
-**Propuesta:** Que cada pregunta tuviera una sola respuesta correcta. Una regla poco clara cambia la solución. Por ejemplo, si heredar contara como prueba, se podría entrar en el barco de Bruno, y nosotros decíamos que no. Lo resolvimos repasando cada pregunta con el reglamento delante y añadiendo reglas donde había dudas. El otro reto fue que se entendiera sin saber de policías: leí los textos como lo haría un jugador, y se cambió lo que me hacía parar.
+Que cada pregunta tuviera una sola respuesta correcta. Una regla poco clara cambia la solución. Por ejemplo, si heredar contara como prueba, se podría entrar en el barco de Bruno, y nosotros decíamos que no. Lo resolvimos repasando cada pregunta con el reglamento delante y añadiendo reglas donde había dudas. El otro reto fue que se entendiera sin saber de policías: leí los textos como lo haría un jugador, y se cambió lo que me hacía parar.
 
 ### ¿En qué otro negocio serviría, y qué cambiaría?
 
-**Propuesta:** En cualquiera donde una IA aplique normas y haya respuestas correctas. Por ejemplo:
+En cualquiera donde una IA aplique normas y haya respuestas correctas. Por ejemplo:
 
 - **Devoluciones de una tienda:** el reglamento sería la política de devoluciones; el archivo, las fichas de los productos; y el número exacto, el dinero que se devuelve.
 - **Gastos de empleados:** el reglamento sería la política de gastos, y las respuestas serían aprobar, rechazar o pedir el recibo que falta.
@@ -74,11 +72,9 @@ Lo que cambiaría es de dónde salen los datos. En una empresa ya hay casos real
 
 ### ¿Qué harías distinto la próxima vez?
 
-**Propuesta:** Decidir antes quién va a leer los textos, porque hubo que reescribirlos todos en palabras corrientes. Y pedir a alguien de fuera que resuelva las preguntas sin ver las soluciones: si contesta otra cosa y tiene razón, la regla no está clara.
+Decidir antes quién va a leer los textos, porque hubo que reescribirlos todos en palabras corrientes. Y pedir a alguien de fuera que resuelva las preguntas sin ver las soluciones: si contesta otra cosa y tiene razón, la regla no está clara.
 
 ## En resumen
-
-> **Pendiente:** la respuesta es una propuesta del agente. La usuaria tiene que explicarla con sus palabras.
 
 **Me pueden preguntar:** «¿Cómo sabes que tu agente funciona?»
 

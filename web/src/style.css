@@ -1,0 +1,37 @@
+:root {
+  --night: #0e0f0c;
+  --paper: #e6dfd0;
+  --smoke: #a39c8d;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --type: "Courier New", Courier, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font: 16px/1.55 var(--text);
+}
+
+main {
+  padding: 56px 32px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font: 700 26px var(--type);
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+.small {
+  max-width: 60ch;
+  color: var(--smoke);
+  font-size: 14px;
+}

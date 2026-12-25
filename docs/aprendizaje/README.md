@@ -18,11 +18,11 @@ Antes de publicar el repositorio hay que decidir si las piezas se publican tambi
 
 Un fichero por pieza del proyecto, al terminarla. El nombre empieza por un número que dice el orden en que se hizo: `01-datos-para-evaluar.md`, `02-…`.
 
-1. El agente escribe el fichero entero: los hechos y una **propuesta** de respuesta a cada pregunta de reflexión.
+1. El agente escribe el fichero entero: los hechos y una respuesta a cada pregunta de reflexión.
 2. Le resume a la usuaria lo que ha apuntado, y ella dice si falta o sobra algo.
-3. Cada propuesta queda marcada como **pendiente** hasta que ella la explique con sus palabras. Entonces se cambia por su versión. Se hace, como muy tarde, en la parada de cada bloque ([`BACKLOG.md`](../piloto-1/BACKLOG.md)).
+3. Ella lo lee y reflexiona por su cuenta. El fichero no lleva avisos de «pendiente» ni marca las respuestas como propuesta.
 
-El tercer paso es donde se aprende: tiene que sonar a ella.
+Las reflexiones tienen que sonar a ella.
 
 ## Plantilla
 
@@ -39,8 +39,6 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 
 ## Reflexión
 
-> **Pendiente:** las respuestas son una propuesta del agente. La usuaria tiene que explicarlas con sus palabras.
-
 - **¿Cómo se lo explicarías a alguien que no lo conoce?**
 - **¿Cuál ha sido el mayor reto, y cómo se ha resuelto?**
 - **¿En qué otro negocio serviría, y qué cambiaría?**
@@ -49,7 +47,7 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 ## En resumen
 
 - **Me pueden preguntar:** <pregunta>
-- **En resumen:** <propuesta, y luego la versión de la usuaria>
+- **En resumen:** <respuesta>
 - **Lo que todavía no sé explicar:** <dudas>
 ```
 
@@ -57,7 +55,8 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 
 | Paso | Pieza | Estado |
 |---|---|---|
-| 01 | [Crear los datos para evaluar a un agente](01-datos-para-evaluar.md) | Propuesta escrita; falta que la usuaria la explique con sus palabras |
-| 02 | [Diseñar el agente antes de programarlo](02-disenar-el-agente.md) | Propuesta escrita; falta que la usuaria la explique con sus palabras |
+| 01 | [Crear los datos para evaluar a un agente](01-datos-para-evaluar.md) | Escrita |
+| 02 | [Diseñar el agente antes de programarlo](02-disenar-el-agente.md) | Escrita |
+| 03 | [Conectar las piezas: página, servidor y base de datos](03-conectar-las-piezas.md) | Escrita |
 
 Se añaden según se construyen.

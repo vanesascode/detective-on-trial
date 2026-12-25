@@ -38,6 +38,8 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
 | Componente | Qué hace | Lo que NO hace |
 |---|---|---|
 | `api` | Recibe lo que pide la pantalla y le manda los pasos | No decide nada del juego |
+| `settings` | Lee las claves de `.env` y dice cuál falta | No enseña nunca su valor |
+| `database` | Abre la conexión con Postgres y crea el esquema | No sabe qué se guarda |
 | `games` | Lleva la partida y sus turnos: qué toca y qué se acepta | No llama a modelos ni pone notas |
 | `cases` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
 | `agent` | El grafo: piensa, usa herramientas, decide, se para y lleva a cabo la orden | No ve la solución ni sabe quién lo llama |
@@ -134,6 +136,7 @@ Reintentos:        SSE se vuelve a conectar solo. Los botones los repite la comi
 
 | Ruta | Para qué |
 |---|---|
+| `GET /api/health` | Decir si hay conexión con la base de datos. Si no la hay, 503 y qué mirar |
 | `GET /api/games/current` | La partida abierta, con su conversación. Sirve para volver tras un corte |
 | `POST /api/games` | Empezar otra. Abandona la abierta |
 | `POST /api/turns/next` | Pasar a la siguiente petición. Aquí se empieza a gastar |
@@ -215,7 +218,7 @@ Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, 
 
 ## 8. Stack y entorno
 
-Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. Que funcionen juntas se comprueba en la primera historia.
+Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En H1 se ha comprobado que funcionan juntas las del servidor, la base de datos y la pantalla; las del agente, la búsqueda y la evaluación se comprueban en sus historias.
 
 | Aspecto | Elección | Por qué | Origen |
 |---|---|---|---|
