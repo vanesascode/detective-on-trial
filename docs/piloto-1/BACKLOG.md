@@ -44,7 +44,7 @@ Los tamaños comparan unas historias con otras: **S** pequeña, **M** media, **L
 **Parada al final de cada bloque:**
 
 1. **Revisión:** se prueba lo construido contra sus criterios.
-2. **Aprendizaje:** la usuaria repasa por su cuenta las piezas del bloque, y después practica las preguntas del bloque. Lo que no salga queda en «Lo que todavía no sé explicar». En la primera parada entran también las piezas 01 y 02.
+2. **Aprendizaje:** la usuaria repasa por su cuenta las piezas del bloque, y después practica las preguntas del bloque. Lo que no salga se vuelve a repasar. En la primera parada entran también las piezas 01 y 02.
 3. **Retrospectiva:** qué funcionó, qué no, qué cambiar y cuántas horas van.
 
 No se empieza el bloque siguiente hasta que ella lo diga. Esto es práctica: las 8 preguntas que deciden el piloto (A17) se hacen al final, en `run-pilot`.
