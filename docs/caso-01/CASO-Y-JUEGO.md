@@ -410,9 +410,8 @@ Entrar en un sitio y buscar pruebas, aunque el dueño no quiera. No tiene que ve
 
 ### Las horas (`hours`)
 
-Es cuánto tiempo vale la orden. Hace el papel del dinero en los claims: además de decidir bien, hay que dar con el número exacto.
+Es cuánto tiempo vale la orden. Hace el papel del dinero en los claims: además de decidir bien, hay que dar con el número exacto. Cuántas son y qué significan en cada orden está en [`SPEC.md`, «Cómo se explican las horas»](../piloto-1/SPEC.md#cómo-se-explican-las-horas), porque vale para todos los casos.
 
-- Entrar donde no vive nadie: 48. Entrar en una vivienda: 24. Leer documentos: 72.
 - Si no hay orden: 0, igual que un claim rechazado paga 0 $.
 - Detener a Marta: 48, más 24 porque se usó un veneno prohibido, menos las 5 horas completas que ya lleva en comisaría. Total, **67**. Si el agente dice 72, olvidó restar, y la petición cuenta como fallada.
 

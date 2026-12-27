@@ -6,12 +6,14 @@ from pydantic import AwareDatetime, BaseModel, TypeAdapter
 DATA = Path(__file__).parents[3] / "data"
 CASE = DATA / "cases" / "last_chime"
 
+OrderType = Literal["search", "read_documents", "detention"]
+
 
 class Request(BaseModel):
     request_id: str
     requested_at: AwareDatetime
     planned_for: AwareDatetime
-    order_type: Literal["search", "read_documents", "detention"]
+    order_type: OrderType
     target: str
     story: str
 

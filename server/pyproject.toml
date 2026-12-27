@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 server = "detective_on_trial.main:main"
 show-request = "detective_on_trial.terminal:show_request"
+show-hours = "detective_on_trial.terminal:show_hours"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

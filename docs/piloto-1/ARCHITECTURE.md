@@ -195,8 +195,8 @@ Origen:            [Verificado] en el playbook; QDRANT_SEARCH_LIMIT, [Doc]
 ### `calculate_hours`
 
 ```
-Petición:   { "order_type": "detention", "someone_lives_there": null, "banned_poison": true, "full_hours_in_station": 5 }
-Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, {"step": "Veneno prohibido", "hours": 24}, {"step": "Horas ya pasadas en comisaría", "hours": -5}] }
+Petición:   { "order_type": "detention", "vehicle": false, "someone_lives_there": null, "minor": false, "banned_poison": true, "full_hours_in_station": 5 }
+Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, {"step": "Se usó un veneno prohibido", "hours": 24}, {"step": "Horas completas que ya lleva en comisaría", "hours": -5}] }
 ```
 
 ## 7. Permisos, límites y trazabilidad

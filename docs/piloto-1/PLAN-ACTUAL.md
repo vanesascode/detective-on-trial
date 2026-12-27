@@ -1,85 +1,103 @@
-# Plan actual: H2, «Lo que ve la detective»
+# Plan actual: H3, «Sus herramientas»
 
-Historia H2 ([incidencia #3](https://github.com/vanesascode/detective-on-trial/issues/3)) · Estado: aprobado (la usuaria, 2026-12-26), en curso
+Historia H3 ([incidencia #4](https://github.com/vanesascode/detective-on-trial/issues/4)) · Estado: aprobado (la usuaria, 2026-12-27), en curso
 
-**Qué se quiere:** escribir un comando con el número de una petición y leer lo mismo que recibirá la detective, para comprobar que no ve la solución ni pruebas futuras.
+**Qué se quiere:** probar desde la terminal las dos herramientas que usará la detective: buscar un dato en el archivo municipal y calcular las horas de una orden.
 
 **Qué entra y qué no:**
 
-- **Entra:** A1 y A2 (`SPEC.md`, sección 6, «Criterios de aceptación»), que vigilan la regla P1 de `CONSTITUTION.md`: el agente nunca ve la solución.
-- **No entra:** buscar en el archivo y calcular horas (H3), ni llamar al modelo (H4). No gasta y no usa la base de datos.
+- **Entra:** cada búsqueda devuelve 5 datos (`SPEC.md`, sección 4, «Reglas de negocio», R12), y el ejemplo de Marta da 67 horas con sus pasos (`ARCHITECTURE.md`, sección 6, «Contratos», `calculate_hours`).
+- **No entra:** llamar al modelo ni que la detective elija la herramienta (H4). Aquí las usas tú a mano. No gasta dinero.
 
-**Qué tienes que revisar y decidir:** la decisión de 1️⃣, los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md` (sección 4, «El agente») y `CONSTITUTION.md`: el plan no debe contradecirlos. `BRAND.md` no afecta, porque no hay pantalla.
+**Qué tienes que revisar y decidir:** la decisión de 1️⃣, los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md` (sección 6, «Contratos»), el [ADR-002](adr/ADR-002-archive-search.md) y `CONSTITUTION.md`: el plan no debe contradecirlos. `BRAND.md` no afecta, porque no hay pantalla.
 
-**Dónde:** `server/`. Rama nueva `h2-what-the-detective-sees`, desde `main` actualizada, y una sola PR, con un commit por tramo.
+**Dónde:** `server/`. Rama nueva `h3-her-tools`, desde `main` actualizada, y una sola PR, con un commit por tramo.
 
 ## 1️⃣ Decisiones que son tuyas
 
-### Decisión 1: ¿quieres un comando para ver lo que recibe la detective?
+### Decisión 1: ¿GitHub prueba también la búsqueda de verdad en cada PR?
 
-**En llano:** las pruebas automáticas ya vigilan que no vea la solución. El comando sirve para que lo veas tú. El juego en el navegador no lo usa.
+**En llano:** para buscar hace falta un programa aparte, Qdrant, y un modelo pequeño que compara significados. Los dos son gratis y funcionan en el propio ordenador, pero hay que descargarlos la primera vez. GitHub empieza cada PR con una máquina vacía, así que los descargaría siempre.
 
-- **A. Sí, en `terminal.py`.** ✅ Lo ves con tus ojos, y en H4 el mismo fichero servirá para pedirle que decida · ⚠️ Es un fichero más que estudiar
-- **B. No, solo pruebas automáticas.** ✅ Un fichero menos · ⚠️ La historia pide verlo en la terminal: habría que cambiarla
+- **A. Sí, de verdad.** ✅ Si un cambio rompe la búsqueda, la PR sale en rojo · ⚠️ Las comprobaciones tardan más, y pueden fallar si falla la descarga
+- **B. No, con un buscador inventado; el de verdad, solo en tu ordenador.** ✅ Rápido, y no depende de nadie · ⚠️ GitHub puede salir en verde con la búsqueda rota
 
-👉 **Recomiendo A:** es lo que pide la historia, y H4 lo va a necesitar.
+👉 **Recomiendo A:** aquí lo que puede fallar es justo la conexión con Qdrant, y un buscador inventado no la prueba. Si molesta, se cambia.
 
-**Elegido:** A (la usuaria, 2026-12-26)
+**Elegido:** A (la usuaria, 2026-12-27)
 
-**Instalaciones que necesitaré:** ninguna.
+**Instalaciones que necesitaré** (gratis):
+
+- **`langchain-mcp-adapters` 0.3.2,** dentro del proyecto. Es la pieza que habla con Qdrant, la misma del playbook. Es la última versión (PyPI, 2026-12-27).
+- **`mcp-server-qdrant` 0.8.1,** el buscador, con Python 3.12.12. Lo descarga `uv` aparte. Es la versión del playbook, así que seguramente ya la tienes.
 
 ## 2️⃣ Pasos
 
 Dos tramos, cada uno con su commit. Tras cada uno paro, te lo explico, te hago una pregunta y espero.
 
-- **Tramo 1, lo que recibe:** pasos 1 y 2.
-- **Tramo 2, la demostración de que no ve la solución:** pasos 3 y 4.
+- **Tramo 1, la calculadora:** paso 1.
+- **Tramo 2, el buscador:** pasos 2, 3 y 4.
 
-### Paso 1: leer el caso y filtrar las pruebas por fecha
+### Paso 1: calcular las horas 🧪
 
-**Qué pasa:** el programa lee una petición y se queda solo con las pruebas que ya existían en ese momento.
-
-- **Reglas:** cuenta `requested_at`, cuando la detective lo pide, y no `planned_for`, cuando quiere ir. En la petición 9 se nota: pide a las 16:00 para ir a las 16:30, y a las 16:30 llega lo que cuenta el panadero. No debe verlo.
-- 🧪 **Lo pruebas tú:** no; se ve en el paso 2
-- 📁 **Archivos:** `server/src/detective_on_trial/case_reader.py`, y sus pruebas
-- ☑️ **Hecho:** [x]
-
-### Paso 2: preparar lo que recibe y enseñarlo 🧪
-
-**Qué pasa:** junta en un texto el reglamento entero, el resumen del caso, la petición, los sospechosos y las pruebas de ese momento, y lo enseña en la terminal.
+**Qué pasa:** le das los datos de una orden y contesta cuántas horas dura, con la cuenta paso a paso.
 
 ```
-Petición 1 · martes 3 de noviembre, 12:00
-Quiere entrar en El Cormorán a las 12:30
-Sospechosos: Bruno Vance, Irene Salcedo, Teo Lamas, Marta Quiroga
-Pruebas (5): Cómo estaba el taller, Lo que cuenta Irene Salcedo...
+> uv run show-hours detention --banned-poison --hours-in-station 5
+
+Detención                                  48
+Se usó un veneno prohibido                +24
+Horas completas que ya lleva en comisaría  -5
+Total: 67 horas
 ```
 
-- **Reglas:** el archivo no va en el texto. La detective tendrá que buscar en él.
-- 🧪 **Lo pruebas tú:** si eliges la opción A
-    1. En una terminal, `cd server` y `uv run show-request 1`.
-    2. Después, `uv run show-request 9`.
+- **Reglas:** las del reglamento (`data/regulations.md`, REG-04, REG-05, REG-07 y REG-11). Sitio donde no vive nadie, 48. Vivienda, 24. Leer documentos, 72. Detener, 48, más 24 si hubo veneno prohibido, menos las horas que ya lleva en comisaría.
+- **No sabe si los datos son ciertos.** Si le dicen que en El Cormorán no vive nadie, dará 48, aunque sea mentira. Eso le toca a la detective.
+- 🧪 **Lo pruebas tú:**
+    1. En una terminal, `cd server` y `uv run show-hours detention --banned-poison --hours-in-station 5`.
+    2. Después, `uv run show-hours search --someone-lives-there`.
 
-    ➜ En la 1 salen 5 pruebas y no está el informe de huellas. En la 9 salen 18 y no está lo que cuenta el panadero.
-- 📁 **Archivos:** `server/src/detective_on_trial/agent/context.py` y `terminal.py`, `server/pyproject.toml`, y sus pruebas
+    ➜ La primera da 67 horas, con los tres pasos. La segunda, 24.
+- 📁 **Archivos:** `server/src/detective_on_trial/hours_calculator.py`, `terminal.py` y `server/pyproject.toml`, y sus pruebas
 - ☑️ **Hecho:** [x]
 
-### Paso 3: leer la solución aparte y vigilar que no se cuele
+### Paso 2: preparar el buscador
 
-**Qué pasa:** un fichero, y solo ese, lee `expected.json`. Dos pruebas automáticas vigilan que nada de ahí llegue a la detective.
+**Qué pasa:** guarda en Qdrant los 30 datos del archivo municipal. La primera vez tarda; después, solo se repite si cambia `archive.json`.
 
-- **Reglas:** la prueba de A2 falla si el código de `agent` usa `solutions`, directamente o a través de otro fichero. La hago fallar una vez a propósito, para ver que vigila de verdad.
-- 🧪 **Lo pruebas tú:** no
-- 📁 **Archivos:** `server/src/detective_on_trial/solutions.py`, y sus pruebas
-- ☑️ **Hecho:** [x]
+- **Reglas:** se guardan los 30, palabra por palabra. Si se corta a mitad, la siguiente vez empieza de cero.
+- 🧪 **Lo pruebas tú:** no; se ve en el paso 3
+- 📁 **Archivos:** `server/src/detective_on_trial/archive_search.py`, `case_reader.py` y `.gitignore`, y sus pruebas
+- ☑️ **Hecho:** [ ]
+
+### Paso 3: buscar 🧪
+
+**Qué pasa:** escribes unas palabras y salen los 5 datos más parecidos **por significado**. No hace falta que las palabras coincidan.
+
+```
+> uv run show-search "El Cormorán"
+
+1. El Cormorán: barco vivienda amarrado en el Muelle Viejo. Bruno Vance vive en él...
+2. ...
+```
+
+- **Reglas:** siempre salen 5, aunque ninguno sirva. El buscador no dice «no lo sé»: quien lee tiene que darse cuenta.
+- 🧪 **Lo pruebas tú:**
+    1. `uv run show-search "El Cormorán"`.
+    2. `uv run show-search "¿dónde vive el sobrino?"`, para ver una búsqueda sin el nombre.
+    3. `uv run show-search "pizza"`, para ver qué pasa si se busca mal.
+
+    ➜ En la 1 sale el barco vivienda. En la 2 no sé qué saldrá: es lo que queremos ver. En la 3 salen 5 datos que no tienen nada que ver.
+- 📁 **Archivos:** `server/src/detective_on_trial/archive_search.py` y `terminal.py`, y sus pruebas
+- ☑️ **Hecho:** [ ]
 
 ### Paso 4: documentos y cierre
 
-**Qué pasa:** `README.md` con el comando, `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas y el fichero de aprendizaje `04-`, para que digas si falta algo.
+**Qué pasa:** `README.md` con los dos comandos, `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas y el fichero de aprendizaje `05-`, para que digas si falta algo.
 
 - 🧪 **Lo pruebas tú:** no
-- 📁 **Archivos:** `README.md` y `docs/`
-- ☑️ **Hecho:** [x]
+- 📁 **Archivos:** `README.md`, `docs/` y, si eliges A, `.github/workflows/check.yml`
+- ☑️ **Hecho:** [ ]
 
 ## 3️⃣ Más información y cosas a tener en cuenta
 
@@ -87,39 +105,41 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 ### Suposiciones que quiero que veas antes de aprobar
 
-1. Las instrucciones para el modelo se escriben en H4. Entonces, la prueba de A1 las revisará también.
-2. A1 busca las explicaciones de la solución, pero no códigos como «REG-05» ni números como «48»: también están en el reglamento, que la detective sí debe leer.
-3. El comando funciona sin `.env`, porque no usa ninguna clave.
-4. Como revisión manual vale tu prueba del paso 2, sin otro guion.
+1. Los comandos van en `terminal.py`, junto a `show-request`. Son para probar las herramientas a mano: la detective usará directamente las funciones.
+2. Si falta un dato, la calculadora no se lo inventa: dice cuál falta. Por ejemplo, para entrar en un sitio hay que decir si vive alguien.
+3. La cuenta usa las mismas frases que `expected.json`, y una prueba la compara con las 5 órdenes que hay que pedir. Para eso, `solutions.py` leerá también las horas y la cuenta.
+4. Lo que se guarda para buscar va en una carpeta que no se sube a GitHub. Se puede borrar: se crea sola otra vez.
+5. Si Qdrant falla, el comando lo dice y se para. Los 3 intentos de `ARCHITECTURE.md`, sección 6, se hacen en H4, cuando haya un turno que marcar como fallido.
+6. La calculadora incluye también los vehículos (12 horas, REG-17) y los menores de edad (24, REG-16), aunque ninguna de las 12 peticiones los usa. A un menor se le restan las horas que ya lleva en comisaría, como a un adulto: REG-16 solo quita la suma del veneno.
 
 ### Criterios de aceptación y cómo se comprueba cada uno
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| A1: lo que recibe no contiene textos de la solución ni pruebas posteriores | Prueba automática con las 12 peticiones, y punto de control del paso 2 | [x] |
-| A2: el código del agente no usa el módulo que lee la solución | Prueba automática | [x] |
+| R12: cada búsqueda devuelve 5 datos | Prueba automática, y punto de control del paso 3 | [ ] |
+| El ejemplo de Marta da 67 horas, con sus pasos | Prueba automática, y punto de control del paso 1 | [x] |
+| Se encuentra el dato que decide cada petición (de `BACKLOG.md`, «Pasos de cada historia») | Prueba automática con las 10 peticiones que dependen del archivo | [ ] |
 
 ### Documentos de revisión de la historia
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h2-revision-critica.md` | hecha, 1 problema, resuelto |
-| Revisión de código | `docs/piloto-1/review/h2-revision-codigo.md` | hecha, 1 hallazgo, arreglado |
-| Revisión manual | — | tu prueba del paso 2, hecha (2026-12-26) |
+| Revisión crítica | `docs/piloto-1/review/h3-revision-critica.md` | pendiente |
+| Revisión de código | `docs/piloto-1/review/h3-revision-codigo.md` | pendiente. Toca siempre, porque arranca un programa externo |
+| Revisión manual | — | tus pruebas de los pasos 1 y 3 |
 
 ### Qué podría hacerlo más grande de lo que parece
 
-- **Tamaño:** pequeño, por debajo de 400 líneas. Si se acerca, te aviso antes de seguir.
-- **Que se cuele por un camino indirecto:** `agent` podría usar un fichero que a su vez use la solución. Por eso la prueba de A2 mira también eso.
+- **Tamaño:** mediano, entre 300 y 400 líneas. Si se acerca a 400, te aviso antes de seguir.
+- **Qdrant en Windows y en GitHub:** es un programa aparte que puede tardar en arrancar o fallar. El ADR-002 probó la comparación de significados, pero no el programa entero. Es lo que esta historia tiene que descubrir.
+- **Que no encuentre algún dato:** en la prueba del ADR-002 salieron todos, pero con búsquedas preparadas. Si alguno falla, te lo enseño antes de cambiar nada.
 
-**Qué practica del playbook:** separar lo que hace el código de lo que hace el modelo. Ayuda con la pregunta 4 de `DISCOVERY.md`, sección 6: «¿Qué decide el modelo, qué decide el código, y por qué?».
+**Qué practica del playbook:** la calculadora y la búsqueda del experimento `4-agent_calculator_rag`. Ayuda con la pregunta 5 de `DISCOVERY.md`, sección 6: «¿Cómo busca el agente un dato que no tiene, y qué pasa si busca mal?».
 
 ### Registro
 
-- 2026-12-26: H1 cerrada con la PR #17, con todas las comprobaciones del proyecto en verde. Plan de H2 escrito, pendiente de aprobación.
-- 2026-12-26: aprobado el plan, con la opción A. Creada la rama `h2-what-the-detective-sees`. Escritos los pasos 1 y 2, con 10 pruebas nuevas en verde; falta que la usuaria pruebe el paso 2.
-- 2026-12-26: la usuaria decide añadir el resumen del caso a lo que recibe la detective. Sin él, en las cuatro primeras peticiones nada decía claramente quién es la víctima.
-- 2026-12-26: `cases.py` pasa a llamarse `case_reader.py`, a petición de la usuaria: el plural hacía pensar que había varios casos.
-- 2026-12-26: tramo 1 guardado en un commit. La usuaria prueba el paso 2: bien. Escrito el paso 3, con 26 pruebas nuevas en verde. En una copia aparte se coló la solución o una prueba futura de seis formas, y las seis hicieron fallar alguna prueba. Límite: la prueba de A1 busca frases copiadas; no reconocería la solución contada con otras palabras.
-- 2026-12-27: escrito el paso 4. El fichero de aprendizaje `04-` lleva también las dudas de la usuaria: la memoria del modelo, system y user, y las herramientas. Faltan las revisiones.
-- 2026-12-27: hechas las revisiones crítica y de código, por dos agentes nuevos. Los dos vieron que las pruebas no buscaban la decisión correcta. La usuaria pide cerrar tres huecos: la decisión, los títulos de las pruebas futuras y el archivo municipal. Ahora, al colar cada uno a propósito, las pruebas fallan. Son 74 en total.
+- 2026-12-27: H2 cerrada con la PR #18, con todas las comprobaciones en verde. Plan de H3 escrito, pendiente de aprobación. Visto en el código de `mcp-server-qdrant` 0.8.1 que admite el límite de 5 resultados; falta probarlo.
+- 2026-12-27: aprobado el plan, con la opción A. Creada la rama `h3-her-tools`. Escrito el paso 1, con 10 pruebas nuevas en verde; falta que lo pruebe la usuaria. Los pasos de la cuenta usan las frases de `expected.json`, y se han corregido en `ARCHITECTURE.md`. Empezado el fichero de aprendizaje `05-`, a petición suya.
+- 2026-12-27: los comandos pasan a llamarse `show-hours` y `show-search`, a petición de la usuaria: así empiezan todos igual, y cada función de `terminal.py` se llama como su comando.
+- 2026-12-27: la usuaria prueba el paso 1: bien. Las horas y su significado pasan de `CASO-Y-JUEGO.md` a `SPEC.md`: son normas del juego, no del caso 1.
+- 2026-12-27: la calculadora admite vehículos y menores, a petición de la usuaria, para que el modelo tenga más datos que elegir bien. 3 pruebas nuevas.

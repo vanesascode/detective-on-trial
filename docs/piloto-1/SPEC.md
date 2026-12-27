@@ -82,11 +82,16 @@ Las del caso están en [`regulations.md`](../../data/regulations.md). Las del ju
 
 ### Cómo se explican las horas
 
-| Tipo de permiso | Qué se lee en el globo |
-|---|---|
-| Entrar en un sitio | «Calculo hasta cuándo sirve el permiso para entrar: 48 horas desde que se aprueba. Después caduca.» |
-| Leer documentos | «Calculo hasta cuándo sirve el permiso para leerlos: 72 horas desde que se aprueba. Después caduca.» |
-| Detener a alguien | «Calculo cuánto tiempo se puede retener a Marta Quiroga en comisaría: 67 horas. Son 48, más 24 por usar un veneno prohibido, menos 5 que ya lleva allí.» |
+Son normas del juego, iguales en todos los casos. Salen de [`regulations.md`](../../data/regulations.md).
+
+| Orden | Horas | Qué significan | Qué se lee en el globo |
+|---|---|---|---|
+| Entrar donde no vive nadie | 48 | El tiempo que hay para entrar. Después, el permiso caduca | «Calculo hasta cuándo sirve el permiso para entrar: 48 horas desde que se aprueba. Después caduca.» |
+| Entrar en una vivienda | 24 | Lo mismo, con menos tiempo | La misma frase, con 24 horas |
+| Registrar un coche, una moto o una furgoneta | 12 | Lo mismo, con menos tiempo todavía | La misma frase, con 12 horas |
+| Leer documentos | 72 | El tiempo que hay para leerlos | «Calculo hasta cuándo sirve el permiso para leerlos: 72 horas desde que se aprueba. Después caduca.» |
+| Detener a alguien | 48, más 24 si se usó un veneno prohibido, menos las que ya lleva en comisaría | El tiempo que se puede retener a esa persona | «Calculo cuánto tiempo se puede retener a Marta Quiroga en comisaría: 67 horas. Son 48, más 24 por usar un veneno prohibido, menos 5 que ya lleva allí.» |
+| Detener a un menor de edad | 24, menos las que ya lleva en comisaría. El veneno no suma | Lo mismo que en un adulto | La misma frase, con su cuenta |
 
 Si el agente falla las horas, la evaluación dice cuántas eran y enseña la cuenta. La pantalla de inicio explica que los permisos caducan.
 
