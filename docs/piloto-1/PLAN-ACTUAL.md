@@ -1,103 +1,81 @@
-# Plan actual: H1, «Todo encaja»
+# Plan actual: H2, «Lo que ve la detective»
 
-Historia H1 ([incidencia #2](https://github.com/vanesascode/detective-on-trial/issues/2)) · Estado: aprobado (la usuaria, 2026-12-23), en curso
+Historia H2 ([incidencia #3](https://github.com/vanesascode/detective-on-trial/issues/3)) · Estado: aprobado (la usuaria, 2026-12-26), en curso
 
-**Qué se quiere:** escribir un comando, abrir una página casi vacía y leer en ella si el juego está conectado con la base de datos. Todavía no hay detective ni partida: se comprueba que las piezas funcionan juntas.
+**Qué se quiere:** escribir un comando con el número de una petición y leer lo mismo que recibirá la detective, para comprobar que no ve la solución ni pruebas futuras.
 
 **Qué entra y qué no:**
 
-- **Entra:** los tres criterios de H1 (`BACKLOG.md`, sección «Historias») y las versiones de `ARCHITECTURE.md`, sección 8, «Stack y entorno».
-- **Entra y es nuevo:** la ruta `GET /api/health`, por la que la página pregunta si hay conexión. No está en la lista de rutas de `ARCHITECTURE.md`, sección 6; se añade al terminar.
-- **No entra:** el agente, la búsqueda, llamar a modelos (H2 a H4), ni las tablas de la partida (H6).
+- **Entra:** A1 y A2 (`SPEC.md`, sección 6, «Criterios de aceptación»), que vigilan la regla P1 de `CONSTITUTION.md`: el agente nunca ve la solución.
+- **No entra:** buscar en el archivo y calcular horas (H3), ni llamar al modelo (H4). No gasta y no usa la base de datos.
 
-**Qué tienes que revisar y decidir:** los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md`, `BRAND.md` y `CONSTITUTION.md`: el plan no debe contradecirlos.
+**Qué tienes que revisar y decidir:** la decisión de 1️⃣, los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md` (sección 4, «El agente») y `CONSTITUTION.md`: el plan no debe contradecirlos. `BRAND.md` no afecta, porque no hay pantalla.
 
-**Dónde:** carpetas nuevas `server/` y `web/`, y `scripts/`. Rama `h1-walking-skeleton` y una sola PR, con un commit por tramo.
+**Dónde:** `server/`. Rama nueva `h2-what-the-detective-sees`, desde `main` actualizada, y una sola PR, con un commit por tramo.
 
 ## 1️⃣ Decisiones que son tuyas
 
-Ninguna pendiente. La comprobación que avisa si una PR cierra una historia sin actualizar el roadmap se pone siempre (la usuaria, 2026-12-23): no es una opción.
+### Decisión 1: ¿quieres un comando para ver lo que recibe la detective?
 
-**Instalaciones que necesitaré** (todas gratis, dentro de la carpeta del proyecto salvo Python):
+**En llano:** las pruebas automáticas ya vigilan que no vea la solución. El comando sirve para que lo veas tú. El juego en el navegador no lo usa.
 
-- **Python 3.13,** que descarga `uv`. No toca tu Python 3.14.
-- **Servidor:** FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4, pydantic-settings 2.16.4 y psycopg 3.3.11.
-- **Página:** Vue 3.5.48, Vite 8.4.5 y TypeScript 6.0.3.
-- **Comprobaciones:** Ruff, pyright, pytest, ESLint, Prettier, vue-tsc y Vitest.
+- **A. Sí, en `terminal.py`.** ✅ Lo ves con tus ojos, y en H4 el mismo fichero servirá para pedirle que decida · ⚠️ Es un fichero más que estudiar
+- **B. No, solo pruebas automáticas.** ✅ Un fichero menos · ⚠️ La historia pide verlo en la terminal: habría que cambiarla
 
-Versiones consultadas en PyPI y npm el 2026-12-23.
+👉 **Recomiendo A:** es lo que pide la historia, y H4 lo va a necesitar.
+
+**Elegido:** A (la usuaria, 2026-12-26)
+
+**Instalaciones que necesitaré:** ninguna.
 
 ## 2️⃣ Pasos
 
-Tres tramos, cada uno con su commit. Tras cada uno paro, te lo explico, te hago una pregunta y espero.
+Dos tramos, cada uno con su commit. Tras cada uno paro, te lo explico, te hago una pregunta y espero.
 
-- **Tramo 1, el servidor:** pasos 1 y 2.
-- **Tramo 2, la página:** paso 3.
-- **Tramo 3, las comprobaciones y los documentos:** pasos 4 y 5.
+- **Tramo 1, lo que recibe:** pasos 1 y 2.
+- **Tramo 2, la demostración de que no ve la solución:** pasos 3 y 4.
 
-### Paso 1: el servidor arranca, o dice qué falta 🧪
+### Paso 1: leer el caso y filtrar las pruebas por fecha
 
-**Qué pasa:** al arrancar, lee las claves de `.env`. Si falta alguna, no arranca y dice cuál.
+**Qué pasa:** el programa lee una petición y se queda solo con las pruebas que ya existían en ese momento.
 
-```
-Falta DATABASE_URL en .env. Mira .env.example.
-```
-
-- **Reglas:** dice el nombre de la variable, nunca su valor (`CONSTITUTION.md`, «Límites de coste, privacidad y seguridad», «Claves»).
-- 🧪 **Lo pruebas tú:** sin fichero `.env` todavía
-    1. Arranca el servidor con el comando que te daré.
-    2. Copia `.env.example` como `.env` y rellena tus tres claves.
-    3. Arráncalo otra vez.
-
-    ➜ La primera vez dice qué falta. La segunda, arranca.
-- 📁 **Archivos:** `.env.example`, `server/pyproject.toml`, `server/src/detective_on_trial/settings.py` y `main.py`, y sus pruebas
+- **Reglas:** cuenta `requested_at`, cuando la detective lo pide, y no `planned_for`, cuando quiere ir. En la petición 9 se nota: pide a las 16:00 para ir a las 16:30, y a las 16:30 llega lo que cuenta el panadero. No debe verlo.
+- 🧪 **Lo pruebas tú:** no; se ve en el paso 2
+- 📁 **Archivos:** `server/src/detective_on_trial/case_reader.py`, y sus pruebas
 - ☑️ **Hecho:** [x]
 
-### Paso 2: el servidor habla con la base de datos
+### Paso 2: preparar lo que recibe y enseñarlo 🧪
 
-**Qué pasa:** se conecta a Supabase y crea su espacio propio, `detective_on_trial`, separado del que usa el playbook. `GET /api/health` responde si hay conexión.
-
-- **Reglas:** si la base de datos no contesta, el servidor sigue abierto y dice qué mirar, por ejemplo si Supabase está en pausa.
-- 🧪 **Lo pruebas tú:** no; se ve en el paso 3
-- 📁 **Archivos:** `server/src/detective_on_trial/database.py` y `api.py`, y sus pruebas
-- ☑️ **Hecho:** [x]
-
-### Paso 3: la página dice si hay conexión 🧪
-
-**Qué pasa:** con el servidor y la página arrancados, cada uno en su terminal, la página dice si hay conexión.
+**Qué pasa:** junta en un texto el reglamento entero, el resumen del caso, la petición, los sospechosos y las pruebas de ese momento, y lo enseña en la terminal.
 
 ```
-┌──────────────────────────────────────┐
-│ DETECTIVE ON TRIAL                   │
-│ Base de datos: conectada             │
-└──────────────────────────────────────┘
+Petición 1 · martes 3 de noviembre, 12:00
+Quiere entrar en El Cormorán a las 12:30
+Sospechosos: Bruno Vance, Irene Salcedo, Teo Lamas, Marta Quiroga
+Pruebas (5): Cómo estaba el taller, Lo que cuenta Irene Salcedo...
 ```
 
-- **Reglas:** colores y letras de `BRAND.md`, sección 2, «Sistema visual». El estado se dice con palabras, no solo con color.
-- 🧪 **Lo pruebas tú:** con tu `.env` relleno
-    1. En una terminal, `cd server` y `uv run server`. En otra, `cd web` y `npm run dev`. Abre la dirección que salga en la segunda.
-    2. Para el programa, cambia una letra de la contraseña en `DATABASE_URL` y vuelve a arrancar el servidor.
-    3. Deja la contraseña como estaba.
+- **Reglas:** el archivo no va en el texto. La detective tendrá que buscar en él.
+- 🧪 **Lo pruebas tú:** si eliges la opción A
+    1. En una terminal, `cd server` y `uv run show-request 1`.
+    2. Después, `uv run show-request 9`.
 
-    ➜ Primero dice «conectada». Después, que no hay conexión y qué mirar.
-- 📁 **Archivos:** `web/`
+    ➜ En la 1 salen 5 pruebas y no está el informe de huellas. En la 9 salen 18 y no está lo que cuenta el panadero.
+- 📁 **Archivos:** `server/src/detective_on_trial/agent/context.py` y `terminal.py`, `server/pyproject.toml`, y sus pruebas
 - ☑️ **Hecho:** [x]
 
-### Paso 4: GitHub lo comprueba todo en cada PR 🧪
+### Paso 3: leer la solución aparte y vigilar que no se cuele
 
-**Qué pasa:** en cada PR, GitHub revisa el formato, los tipos y las pruebas del servidor y de la página, a la vez para tardar menos. Ejecuta directamente los comandos de cada herramienta, los mismos que explica el `README.md`.
+**Qué pasa:** un fichero, y solo ese, lee `expected.json`. Dos pruebas automáticas vigilan que nada de ahí llegue a la detective.
 
-- **Reglas:** sin claves de verdad y sin gastar. En GitHub se usa una base de datos temporal que se borra al terminar.
-- 🧪 **Lo pruebas tú:** con la PR abierta
-    1. Entra en la PR y baja hasta las comprobaciones.
+- **Reglas:** la prueba de A2 falla si el código de `agent` usa `solutions`, directamente o a través de otro fichero. La hago fallar una vez a propósito, para ver que vigila de verdad.
+- 🧪 **Lo pruebas tú:** no
+- 📁 **Archivos:** `server/src/detective_on_trial/solutions.py`, y sus pruebas
+- ☑️ **Hecho:** [x]
 
-    ➜ «Check» y «Estado del proceso» salen en verde.
-- 📁 **Archivos:** `.github/workflows/check.yml` y `estado-del-proceso.yml`, `.gitattributes` y `web/eslint.config.js`
-- ☑️ **Hecho:** [ ]
+### Paso 4: documentos y cierre
 
-### Paso 5: documentos y cierre
-
-**Qué pasa:** `README.md` corto, la ruta nueva en `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas, y el fichero de aprendizaje `03-`, para que digas si falta algo. Incluye las dudas que la usuaria aclaró en el tramo 2: qué llega a producción, proxy, origen y CORS, y la diferencia entre 500, 502 y 503.
+**Qué pasa:** `README.md` con el comando, `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas y el fichero de aprendizaje `04-`, para que digas si falta algo.
 
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `README.md` y `docs/`
@@ -109,48 +87,39 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 ### Suposiciones que quiero que veas antes de aprobar
 
-1. Las tres claves son obligatorias desde ahora, aunque en H1 solo se use la de la base de datos. Así no aparece más tarde que falta una.
-2. `.env` va en la raíz del proyecto. `DATABASE_URL` puede ser la misma dirección que usas en el playbook («Session pooler» de Supabase).
-3. En H1 solo se crea el espacio en la base de datos. Cada tabla se crea en la historia que la usa.
-4. Las pruebas que necesitan base de datos usan en tu ordenador un espacio aparte en tu Supabase, `detective_on_trial_test`, y lo borran al terminar. No cuesta dinero. Está en los riesgos de `BACKLOG.md`, que aprobaste.
-5. El servidor usa el puerto 8010 y la página el 5180, para que puedas tener abierta a la vez `ready-room`.
-6. No hay comprobaciones antes de cada commit, como dice `ARCHITECTURE.md`, sección 8. Corren en la PR, y yo las ejecuto antes de pedirte el commit.
-7. `.gitattributes` es nuevo: evita que Windows cambie los finales de línea de los ficheros.
+1. Las instrucciones para el modelo se escriben en H4. Entonces, la prueba de A1 las revisará también.
+2. A1 busca las explicaciones de la solución, pero no códigos como «REG-05» ni números como «48»: también están en el reglamento, que la detective sí debe leer.
+3. El comando funciona sin `.env`, porque no usa ninguna clave.
+4. Como revisión manual vale tu prueba del paso 2, sin otro guion.
 
 ### Criterios de aceptación y cómo se comprueba cada uno
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| La página dice si hay conexión con la base de datos | Prueba automática con y sin conexión, y punto de control del paso 3 | [x] |
-| Si falta una variable, no arranca y dice cuál | Prueba automática con cada una de las tres, y punto de control del paso 1 | [x] |
-| Las pruebas corren en cada PR, sin claves y sin gastar | La propia PR de H1 | [ ] |
+| A1: lo que recibe no contiene textos de la solución ni pruebas posteriores | Prueba automática con las 12 peticiones, y punto de control del paso 2 | [x] |
+| A2: el código del agente no usa el módulo que lee la solución | Prueba automática | [x] |
 
 ### Documentos de revisión de la historia
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h1-revision-critica.md` | hecha, 1 problema, resuelto |
-| Revisión de código | `docs/piloto-1/review/h1-revision-codigo.md` | hecha, 6 hallazgos, arreglados |
-| Revisión manual | — | no se hace en H1 (la usuaria, 2026-12-26) |
+| Revisión crítica | `docs/piloto-1/review/h2-revision-critica.md` | hecha, 1 problema, resuelto |
+| Revisión de código | `docs/piloto-1/review/h2-revision-codigo.md` | hecha, 1 hallazgo, arreglado |
+| Revisión manual | — | tu prueba del paso 2, hecha (2026-12-26) |
 
 ### Qué podría hacerlo más grande de lo que parece
 
-- **Tamaño:** mediano. Es sobre todo configuración. Puede pasar de 400 líneas sin contar los ficheros que generan las herramientas; si ocurre, te aviso antes de seguir.
-- **Supabase en pausa:** si llevas una semana sin usarlo, habrá que reactivarlo en su web.
-- **Versiones que no encajen entre sí:** es lo que esta historia tiene que descubrir. Si una falla, te digo cuál y qué propongo.
+- **Tamaño:** pequeño, por debajo de 400 líneas. Si se acerca, te aviso antes de seguir.
+- **Que se cuele por un camino indirecto:** `agent` podría usar un fichero que a su vez use la solución. Por eso la prueba de A2 mira también eso.
 
-**Qué practica del playbook:** la conexión con Postgres del experimento 4 (`database.py`). No responde por sí sola a ninguna de las 8 preguntas; prepara el terreno para la 3, qué se pierde si el programa se corta.
+**Qué practica del playbook:** separar lo que hace el código de lo que hace el modelo. Ayuda con la pregunta 4 de `DISCOVERY.md`, sección 6: «¿Qué decide el modelo, qué decide el código, y por qué?».
 
 ### Registro
 
-- 2026-12-23: plan escrito, pendiente de aprobación. La comprobación del roadmap deja de ser una decisión.
-- 2026-12-23: aprobado el plan. Creada la rama `h1-walking-skeleton`. Escrito el paso 1, con sus pruebas en verde; falta que lo pruebe la usuaria.
-- 2026-12-23: la usuaria prueba el paso 1: bien. Escrito el paso 2. Se usa `httpx2` en lugar de `httpx` para las pruebas, porque la versión actual de FastAPI avisa de que `httpx` ya no es la recomendada.
-- 2026-12-24: 13 pruebas del servidor en verde y tramo 1 guardado en un commit. Adelantado el `README.md`, que era del paso 5, a petición de la usuaria.
-- 2026-12-24: escrito el paso 3, con 4 pruebas en verde. Comprobado en el navegador con conexión y con una dirección falsa; falta que lo pruebe la usuaria. `npm audit` da 5 avisos moderados en `@vue/test-utils`, que solo se usa en las pruebas; se deja, porque la solución que propone es volver a una versión anterior.
-- 2026-12-24: la usuaria descarta `scripts/dev.mjs`, que arrancaba los dos programas a la vez: no existirá en producción y es un fichero más que estudiar. Se arrancan en dos terminales. Quitado también el `package.json` de la raíz.
-- 2026-12-24: la usuaria quita del plan `scripts/check.mjs`, por el mismo motivo. GitHub ejecuta las comprobaciones directamente.
-- 2026-12-25: tramo 2 guardado en un commit. La usuaria descarta el contenedor por ahora. Escrito el paso 4. En su ordenador pasan todas las comprobaciones. Las de base de datos fallaron al principio porque la contraseña de `.env` seguía cambiada de la prueba del paso 3. En GitHub no se ha ejecutado todavía.
-- 2026-12-25: paso 4 guardado en un commit. La usuaria confirma el paso 3: vio «sin conexión» con la contraseña cambiada. Escrito el paso 5. El paso 4 se marca como hecho cuando las comprobaciones salgan en verde en la PR.
-- 2026-12-25: hechas las revisiones crítica y de código, por dos agentes nuevos. Ningún fallo grave según ellos; la usuaria considera graves el 1, el 2 y el 4. Arreglados los seis hallazgos. H1 suma unas 600 líneas de código y configuración: se pasó de las 400 y se avisó tarde, con todo construido. Queda sin confirmar una sospecha: dos conexiones a la vez podrían chocar al crear el esquema por primera vez.
-- 2026-12-26: la usuaria decide que H1 no lleva revisión manual. Ya había probado los pasos 1 y 3 en sus puntos de control. Falta la PR, donde se comprueba el paso 4.
+- 2026-12-26: H1 cerrada con la PR #17, con todas las comprobaciones del proyecto en verde. Plan de H2 escrito, pendiente de aprobación.
+- 2026-12-26: aprobado el plan, con la opción A. Creada la rama `h2-what-the-detective-sees`. Escritos los pasos 1 y 2, con 10 pruebas nuevas en verde; falta que la usuaria pruebe el paso 2.
+- 2026-12-26: la usuaria decide añadir el resumen del caso a lo que recibe la detective. Sin él, en las cuatro primeras peticiones nada decía claramente quién es la víctima.
+- 2026-12-26: `cases.py` pasa a llamarse `case_reader.py`, a petición de la usuaria: el plural hacía pensar que había varios casos.
+- 2026-12-26: tramo 1 guardado en un commit. La usuaria prueba el paso 2: bien. Escrito el paso 3, con 26 pruebas nuevas en verde. En una copia aparte se coló la solución o una prueba futura de seis formas, y las seis hicieron fallar alguna prueba. Límite: la prueba de A1 busca frases copiadas; no reconocería la solución contada con otras palabras.
+- 2026-12-27: escrito el paso 4. El fichero de aprendizaje `04-` lleva también las dudas de la usuaria: la memoria del modelo, system y user, y las herramientas. Faltan las revisiones.
+- 2026-12-27: hechas las revisiones crítica y de código, por dos agentes nuevos. Los dos vieron que las pruebas no buscaban la decisión correcta. La usuaria pide cerrar tres huecos: la decisión, los títulos de las pruebas futuras y el archivo municipal. Ahora, al colar cada uno a propósito, las pruebas fallan. Son 74 en total.

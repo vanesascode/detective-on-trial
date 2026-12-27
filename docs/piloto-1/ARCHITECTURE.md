@@ -41,8 +41,9 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
 | `settings` | Lee las claves de `.env` y dice cuál falta | No enseña nunca su valor |
 | `database` | Abre la conexión con Postgres y crea el esquema | No sabe qué se guarda |
 | `games` | Lleva la partida y sus turnos: qué toca y qué se acepta | No llama a modelos ni pone notas |
-| `cases` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
+| `case_reader` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
 | `agent` | El grafo: piensa, usa herramientas, decide, se para y lleva a cabo la orden | No ve la solución ni sabe quién lo llama |
+| `terminal` | Los comandos. `show-request` enseña lo que recibe el agente en una petición | No prepara ese texto: lo pide a `agent` |
 | `archive_search` | La única puerta a Qdrant: arranca el servidor MCP y ofrece la búsqueda | No interpreta lo que encuentra |
 | `hours_calculator` | Calcula las horas a partir de los datos que le da el agente | No sabe si esos datos son ciertos |
 | `model_client` | La única puerta a OpenRouter: llama, reintenta y apunta lo que cuesta | No sabe del caso |
@@ -84,7 +85,7 @@ announce → agent ⇄ tools → decide → wait ─ adelante o tiempo ───
 | `last_word` | Comisaria | Se para otra vez, después del repaso |
 | `carry_out` | Código | Guarda la orden. Si ya existe, no hace nada |
 
-**Qué recibe el modelo:** las instrucciones, el reglamento entero, la petición, los sospechosos y las pruebas que existían en `requested_at`. El archivo no lo recibe: tiene que buscar.
+**Qué recibe el modelo:** las instrucciones, el reglamento entero, el resumen del caso, la petición, los sospechosos y las pruebas que existían en `requested_at`. El archivo no lo recibe: tiene que buscar.
 
 **Cada petición empieza de cero.** El agente no recuerda las anteriores, para que un fallo no arrastre a otro y la nota sea la misma jugando que evaluando.
 
@@ -94,7 +95,7 @@ announce → agent ⇄ tools → decide → wait ─ adelante o tiempo ───
 
 | Entidad | Dueño único | Dónde se guarda | Quién la lee |
 |---|---|---|---|
-| Caso, reglamento y archivo | `cases` | Ficheros de `data/` | `agent`, `api` |
+| Caso, reglamento y archivo | `case_reader` | Ficheros de `data/` | `agent`, `api` |
 | Solución | `solutions` | `expected.json` | `scoring`, `games` |
 | Partida y turno | `games` | `games`, `turns` | `api` |
 | Conversación | `games` | `turn_events`, solo se añade | `api` |
@@ -262,7 +263,7 @@ Todo `[Propuesta]`.
 
 | Principio SOLID | Cómo se sigue | Dónde se queda corto |
 |---|---|---|
-| **S:** una responsabilidad | `solutions` separado de `cases`, y `carry_out` separado de `wait` | `games` lleva partida, turnos y arreglos tras un corte |
+| **S:** una responsabilidad | `solutions` separado de `case_reader`, y `carry_out` separado de `wait` | `games` lleva partida, turnos y arreglos tras un corte |
 | **O:** ampliar sin cambiar | Otro modelo es una línea de configuración, y otro caso, otra carpeta en `data/` | Otro tipo de orden obliga a tocar la calculadora |
 | **L:** sustituir | El modelo y el buscador inventados hacen lo mismo que los de verdad | Tardan cero segundos: no prueban las esperas |
 | **I:** interfaces pequeñas | `agent` recibe solo sus herramientas y cómo llamar al modelo | — |

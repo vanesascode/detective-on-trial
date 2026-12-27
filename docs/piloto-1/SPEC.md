@@ -154,7 +154,7 @@ Disparador: «Empezar» o «Siguiente petición».
 | Paso | Componente | Acción | Si falla |
 |---|---|---|---|
 | 1 | `spending` | Comprueba que queda dinero de verdad para llamar al modelo: 10 $ al mes (R15) | No se llama al modelo, y se dice (R15) |
-| 2 | `cases` | Prepara la petición, el reglamento y las pruebas de ese momento | Se para: es un fallo de datos |
+| 2 | `case_reader` | Prepara la petición, el reglamento y las pruebas de ese momento | Se para: es un fallo de datos |
 | 3 | `agent` | Dice qué quiere hacer, busca, calcula y decide. Cada paso se guarda y se manda a la pantalla | 3 intentos por llamada. Después, turno con fallo |
 | 4 | `games` | Guarda la primera decisión y a qué hora se paró | No se enseña la decisión hasta que está guardada |
 | 5 | `Clock` | Cuenta 15 segundos | Si se cierra el juego, empieza de nuevo |

@@ -12,7 +12,7 @@ La construyen entre los dos: la usuaria y el agente que programa.
 - **Las piezas numeradas** (`01-`, `02-`…): lo aprendido en cada paso. Son para la usuaria.
 - **[`JUEGO-Y-EMPRESA.md`](JUEGO-Y-EMPRESA.md):** compara el juego con una aplicación de empresa. Se completa al final del piloto con lo mejor de las piezas, sobre todo con las respuestas a «¿en qué otro negocio serviría?».
 
-Antes de publicar el repositorio hay que decidir si las piezas se publican también: llevan apuntado lo que todavía no sabe explicar.
+Antes de publicar el repositorio hay que decidir si las piezas se publican también.
 
 ## Cómo se hace
 
@@ -37,18 +37,13 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 - **Dónde está:** <ficheros>
 - **Qué otras opciones había y por qué esta:** <opciones>
 
-## Reflexión
+## Reflexiones
 
 - **¿Cómo se lo explicarías a alguien que no lo conoce?**
 - **¿Cuál ha sido el mayor reto, y cómo se ha resuelto?**
 - **¿En qué otro negocio serviría, y qué cambiaría?**
 - **¿Qué harías distinto la próxima vez?**
-
-## En resumen
-
-- **Me pueden preguntar:** <pregunta>
-- **En resumen:** <respuesta>
-- **Lo que todavía no sé explicar:** <dudas>
+- **<Una pregunta sobre la pieza>:** <la respuesta, en resumen>
 ```
 
 ## Piezas
@@ -58,5 +53,6 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 | 01 | [Crear los datos para evaluar a un agente](01-datos-para-evaluar.md) | Escrita |
 | 02 | [Diseñar el agente antes de programarlo](02-disenar-el-agente.md) | Escrita |
 | 03 | [Conectar las piezas: página, servidor y base de datos](03-conectar-las-piezas.md) | Escrita |
+| 04 | [De los datos al agente: JSON, objetos y texto](04-de-los-datos-al-agente.md) | Escrita |
 
 Se añaden según se construyen.

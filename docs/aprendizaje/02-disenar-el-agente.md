@@ -47,7 +47,7 @@ Decidir cómo funciona el juego y con qué piezas se construye, sin escribir tod
 - No se sabe si 4 o 5 llamadas al modelo caben en unos 15 segundos. Se mide con la prueba corta.
 - El prototipo solo lo ha probado la usuaria, que conoce la solución.
 
-## Reflexión
+## Reflexiones
 
 ### ¿Cómo se lo explicarías a alguien que no lo conoce?
 
@@ -71,12 +71,8 @@ Cambiaría una cosa importante: aquí, si nadie contesta, la orden sigue adelant
 
 Hacer antes el prototipo. Dos de los cinco problemas salieron al jugar, y otros dos al ver o comentar la pantalla. Ninguno salió leyendo documentos.
 
-## En resumen
-
-**Me pueden preguntar:** «¿Cómo evitas que un agente de IA haga algo que no debe?»
+### ¿Cómo evitas que un agente de IA haga algo que no debe?
 
 **En resumen:** No confío en que la IA se porte bien: lo que no puede fallar lo hace el código. En mi juego, la IA decide si pide una orden, pero no puede llevarla a cabo sola. El programa se para, guarda dónde estaba y espera a la persona, que contesta con un botón y no con una frase que la IA pueda entender mal. La orden se guarda en un paso aparte, y la base de datos no admite dos. Así, si el programa se corta a mitad, sigue donde estaba sin repetir nada. Y una prueba automática vigila que la IA nunca reciba la solución.
 
 **Quién lo hizo:** el diseño lo propuso una IA, con opciones y costes. Yo tomé las decisiones, a veces en contra de lo que recomendaba, probé el prototipo y pedí los cambios.
-
-**Lo que todavía no sé explicar:** pendiente. Lo dice la usuaria.

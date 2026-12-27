@@ -135,10 +135,9 @@ Si se cortaban a mitad, dejaban una tabla en la base de datos, y la siguiente ve
 
 ### Límites
 
-- Las comprobaciones de GitHub no se han ejecutado todavía: lo harán al abrir la PR.
 - Supabase en pausa no se ha probado de verdad. Se imita con una dirección en la que no contesta nadie.
 
-## Reflexión
+## Reflexiones
 
 ### ¿Cómo se lo explicarías a alguien que no lo conoce?
 
@@ -156,9 +155,7 @@ En cualquier aplicación. Una tienda, por ejemplo, tendría una dirección como 
 
 Antes de crear un fichero, preguntar si existirá en producción o si lo exige una herramienta. Y comprobar los códigos de error en el navegador antes de escribirlos en una prueba.
 
-## En resumen
-
-**Me pueden preguntar:** «¿Cómo empiezas un proyecto con varias piezas?»
+### ¿Cómo empiezas un proyecto con varias piezas?
 
 **En resumen:** Empiezo por lo más pequeño que las atraviesa todas. En mi juego fue una página que dice si hay conexión con la base de datos: pasa por la pantalla en Vue, el servidor en FastAPI y Postgres. Así vi desde el primer día que encajaban. A la vez puse las comprobaciones: en cada PR, GitHub pasa el formato, los tipos y las pruebas en una máquina limpia, con un Postgres temporal y sin claves reales. Lo que venga después ya nace vigilado.
 
@@ -172,5 +169,3 @@ Antes de crear un fichero, preguntar si existirá en producción o si lo exige u
 | ¿Para qué sirve `sslmode=require`? | «Por defecto, Postgres intenta cifrar, pero si no puede, se conecta igual. Con `require` obligo a cifrar: si no se puede, no se conecta y la contraseña no llega a salir» |
 | ¿Por qué pytest? | «Las pruebas se leen casi como frases, y con *fixtures* y *parametrize* cubro muchos casos sin repetir código» |
 | ¿Y para probar a la detective? | «Pytest sirve cuando la respuesta correcta es siempre la misma. La detective puede contestar distinto cada vez, así que su acierto se mide aparte, con evaluaciones» |
-
-**Lo que todavía no sé explicar:** pendiente. Lo dice la usuaria.

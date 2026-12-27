@@ -2,7 +2,7 @@
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
 
-**En construcción.** De momento solo hay una página que dice si el juego está conectado con la base de datos.
+**En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y un comando que enseña lo que recibirá la detective en cada petición.
 
 ## Preparar el proyecto (una sola vez)
 
@@ -44,6 +44,16 @@ Abre <http://127.0.0.1:5180>. Si todo va bien, dice «Base de datos: conectada»
 
 Para cerrarlo, pulsa `Ctrl+C` en cada terminal. Si cambias `.env`, cierra el servidor y vuelve a arrancarlo.
 
+## Ver lo que recibe la detective
+
+Desde la carpeta `server`, con el número de una petición, del 1 al 12:
+
+```powershell
+uv run show-request 1
+```
+
+Enseña el texto que leerá el modelo: el reglamento, el resumen del caso, la petición, los sospechosos y las pruebas que ya existían. No llama a ningún modelo, no gasta y no necesita `.env`.
+
 ## Pasar las pruebas
 
 Las de la página, desde la carpeta `web`. No necesitan internet ni `.env`:
@@ -65,6 +75,7 @@ Para pasar solo una parte:
 | Qué se prueba | Comando |
 |---|---|
 | Las claves, sin tocar Supabase | `uv run pytest -v tests/test_settings.py` |
+| Que la detective no ve la solución ni pruebas futuras, sin tocar Supabase | `uv run pytest -v tests/test_agent_never_sees_the_solution.py` |
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 

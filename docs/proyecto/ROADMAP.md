@@ -6,10 +6,10 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 ## Estado actual
 
 - **Funcionalidad en curso:** F1, piloto 1
-- **Fase:** Build, bloque 1. H1, «Todo encaja», construida: la página dice si hay conexión con la base de datos. Revisada, y se cierra al fusionar su PR. Las historias están en el [tablero](https://github.com/users/vanesascode/projects/7)
-- **Siguiente skill:** `build-implementation`, para cerrar H1 y seguir con H2, «Lo que ve la detective», de [`BACKLOG.md`](../piloto-1/BACKLOG.md)
+- **Fase:** Build, bloque 1. H1, «Todo encaja», terminada. H2, «Lo que ve la detective», construida: un comando enseña lo que recibe, y las pruebas vigilan que no vea la solución ni pruebas futuras. Revisada, y se cierra al fusionar su PR. Las historias están en el [tablero](https://github.com/users/vanesascode/projects/7)
+- **Siguiente skill:** `build-implementation`, con H3, «Sus herramientas», de [`BACKLOG.md`](../piloto-1/BACKLOG.md)
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
-- **Última actualización:** 2026-12-26
+- **Última actualización:** 2026-12-27
 
 ## Funcionalidades
 

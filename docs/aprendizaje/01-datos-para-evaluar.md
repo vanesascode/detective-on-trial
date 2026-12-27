@@ -48,7 +48,7 @@ Los tres últimos están en `data/cases/last_chime/`, y los dos primeros, en `da
 - 12 preguntas de un solo caso son pocas para asegurar que un agente funciona en general.
 - Las reglas y las soluciones las redactó el agente, y la usuaria las revisó. Falta que las lea alguien de fuera.
 
-## Reflexión
+## Reflexiones
 
 ### ¿Cómo se lo explicarías a alguien que no lo conoce?
 
@@ -74,12 +74,8 @@ Lo que cambiaría es de dónde salen los datos. En una empresa ya hay casos real
 
 Decidir antes quién va a leer los textos, porque hubo que reescribirlos todos en palabras corrientes. Y pedir a alguien de fuera que resuelva las preguntas sin ver las soluciones: si contesta otra cosa y tiene razón, la regla no está clara.
 
-## En resumen
-
-**Me pueden preguntar:** «¿Cómo sabes que tu agente funciona?»
+### ¿Cómo sabes que tu agente funciona?
 
 **En resumen:** Antes de programarlo preparé un examen con las respuestas correctas ya decididas: doce casos en los que el agente tiene que aplicar un reglamento. Son difíciles a propósito: en diez de los doce, el dato que decide no está a la vista y hay que buscarlo, y hay parejas casi iguales con respuesta distinta, para que no acierte por casualidad. No miro solo cuántas acierta, también en qué falla, porque no todos los errores son igual de graves: detener a un inocente es peor que tardar más. Y sé qué límite tiene: con doce casos veo fallos y comparo versiones, pero no puedo asegurar que funcione siempre.
 
 **Quién lo escribió:** los textos los redactó una IA. Yo decidí el enfoque, la dificultad y cómo se juega, los revisé y corregí lo que no se entendía.
-
-**Lo que todavía no sé explicar:** pendiente. Lo dice la usuaria.

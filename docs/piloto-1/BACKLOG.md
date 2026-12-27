@@ -44,7 +44,7 @@ Los tamaños comparan unas historias con otras: **S** pequeña, **M** media, **L
 **Parada al final de cada bloque:**
 
 1. **Revisión:** se prueba lo construido contra sus criterios.
-2. **Aprendizaje:** la usuaria repasa por su cuenta las piezas del bloque, y después practica las preguntas del bloque. Lo que no salga queda en «Lo que todavía no sé explicar». En la primera parada entran también las piezas 01 y 02.
+2. **Aprendizaje:** la usuaria repasa por su cuenta las piezas del bloque, y después practica las preguntas del bloque. Lo que no salga se vuelve a repasar. En la primera parada entran también las piezas 01 y 02.
 3. **Retrospectiva:** qué funcionó, qué no, qué cambiar y cuántas horas van.
 
 No se empieza el bloque siguiente hasta que ella lo diga. Esto es práctica: las 8 preguntas que deciden el piloto (A17) se hacen al final, en `run-pilot`.
@@ -78,7 +78,7 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 | H1 | 1. Servidor que contesta y lee la configuración. 2. Conexión y esquema en Postgres. 3. Página que pregunta al servidor. 4. Comprobaciones en GitHub Actions | 1. Falta una variable y no arranca. 2. Escribe y lee. 3. Se ve en el navegador. 4. Se ejecutan en la PR |
 | H2 | 1. Leer el caso y filtrar las pruebas por fecha. 2. Preparar lo que recibe el agente y enseñarlo. 3. Leer la solución aparte, con la prueba que impide usarla desde `agent` | 1. En la petición 1 no sale el informe de huellas. 2. Se leen las 12. 3. A1 y A2 |
 | H3 | 1. Calculadora. 2. Crear la base de datos de búsqueda desde `archive.json`. 3. Buscar a través de MCP | 1. Un ejemplo por tipo de orden. 2. Hay 30 datos. 3. «El Cormorán» encuentra el barco |
-| H4 | 1. Llamar al modelo, reintentar y apuntar el coste. 2. Tope de 10 $. 3. Grafo con `announce`, `agent`, `tools` y `decide`. 4. Comando para una petición | 1 a 3. Con un modelo inventado. 4. Lo lanza la usuaria: es la primera vez que se gasta |
+| H4 | 1. Llamar al modelo, reintentar y apuntar el coste. 2. Tope de 10 $. 3. Grafo con `announce`, `agent`, `tools` y `decide`. 4. Comando para una petición | 1 a 3. Con un modelo inventado. 4. Lo lanza la usuaria: es la primera vez que se gasta. Además, A1 se comprueba en todo lo que recibe el modelo: también en las instrucciones y en lo que devuelven las herramientas |
 | H5 | 1. Notas. 2. Peticiones en LangSmith. 3. Comando con coste previsto y confirmación. 4. Tabla que compara modelos | 1. A9 y A15. 2 y 3. Con servicios inventados. 4. La usuaria lanza 5 peticiones, y después las 12, tres veces por modelo |
 | H6 | 1. Guardar partida, turno y pasos. 2. Mandar los pasos en directo. 3. Inicio y chat, con el rótulo de la fecha y las novedades antes de cada petición: hay que escribir una frase por prueba, y las revisa la usuaria. 4. Globo, con las horas explicadas y los avisos de tardanza | 1. Se leen de la base de datos. 2. Llegan en orden y sin repetirse. 3 y 4. En el navegador, con respuestas inventadas |
 | H7 | 1. Parar el grafo y llevar a cabo la orden. 2. Aceptar una sola respuesta. 3. Reloj y botones | 1. A3. 2. A4 y A7. 3. En el navegador |
