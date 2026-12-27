@@ -173,6 +173,92 @@ Las cuatro funciones que empiezan por `_` son ayudantes: cada una escribe un tro
 
 **¿Y por qué no darle los objetos al modelo?** Porque un modelo solo recibe texto. Se le podría mandar el JSON tal cual, que también es texto, pero lleva llaves, comillas y códigos en inglés como `"search"`, que no ayudan a decidir.
 
+### Cómo se vigila que no vea la solución
+
+La solución está en `expected.json`, y solo la lee `solutions.py`. Es la hoja de respuestas del examen: la necesita quien corrige, y no la puede ver quien se examina.
+
+```
+case_file.json, requests.json ──► case_reader.py ──► la detective
+
+expected.json ──► solutions.py ──► las pruebas, la nota (H5) y la explicación (H8)
+                       ✗
+                  la detective, nunca
+```
+
+**Por qué va en un fichero aparte:** la detective usa `case_reader.py`. Si la solución se leyera ahí, la tendría a mano, y bastaría un descuido para que se colara.
+
+Hoy no se cuela. Las pruebas automáticas están para que tampoco ocurra mañana, al cambiar el código:
+
+| Qué vigila la prueba | Cómo |
+|---|---|
+| Que no esté la respuesta (`request_order`, `keep_investigating` o `drop_order`) ni las explicaciones | Las busca en el texto de cada petición |
+| Que no haya pruebas futuras | Busca el título y el contenido de las que llegaron después |
+| Que no esté el archivo municipal | Busca cada uno de sus datos. Si estuviera, la detective no tendría que buscar, y las notas saldrían mejores de lo que son |
+| Que `agent` no use `solutions.py` | Sigue sus `import`, y los de los ficheros que usa |
+| Que nadie más lea `expected.json` | Busca ese nombre en todo el código |
+
+**Por qué también a través de otro fichero:** si la detective llama a `helper.py`, y este lee la solución para contestarle, la respuesta le llega igual. En un examen, da lo mismo mirar la hoja que pedirle a un compañero que te la lea.
+
+**Una prueba que nunca ha fallado no demuestra nada.** Por eso se coló la solución, o una prueba futura, de seis formas en una copia aparte. Las seis hicieron fallar alguna prueba.
+
+**Y aun así había un hueco.** Lo encontraron dos agentes revisores: se vigilaban las explicaciones de la solución, pero no la respuesta. Este error habría pasado sin avisar:
+
+```
+expected.json (la respuesta)
+     │ alguien la copia a mano, por comodidad
+     ▼
+requests.json ──► case_reader.py ──► context.py ──► «Respuesta: keep_investigating»
+```
+
+Los otros vigilantes tampoco lo veían, porque nadie importa `solutions.py` ni lee `expected.json`. Por eso lo importante es **mirar el texto final**, venga de donde venga, como el control de un aeropuerto: no pregunta por dónde has venido, mira la maleta.
+
+**Es un fallo que no da error:** se vería una nota muy buena, pero falsa.
+
+### El modelo no tiene memoria
+
+En cada llamada, el modelo solo sabe lo que va en ese mensaje. Si parece que se acuerda, es porque el programa se lo ha vuelto a mandar. Dentro de una petición, en H4, será más o menos así:
+
+```
+Llamada 1:  carpeta                                → «Busco El Cormorán»
+Llamada 2:  carpeta + lo que encontró              → «Ya puedo decidir»
+Llamada 3:  carpeta + lo que encontró + sus pasos  → «No procede entrar»
+```
+
+**Supabase es la memoria del programa, no la del modelo.** El modelo nunca entra ahí. Es como un médico sin memoria con un buen historial: no recuerda al paciente, pero antes de cada visita le ponen el historial delante. Hoy todavía no guarda nada.
+
+**Guardar algo y enseñárselo al modelo son dos decisiones distintas.** Las peticiones anteriores estarán guardadas, pero no se le mandan: así, un fallo no arrastra a otro, y cada petición se puede evaluar por separado.
+
+### System y user
+
+Lo que se manda a un modelo se reparte en mensajes. En H4, la carpeta se partirá así:
+
+| Mensaje | Qué llevará | ¿Cambia? |
+|---|---|---|
+| **System** | Quién es, cómo debe trabajar y el reglamento | Igual en las 12 peticiones |
+| **User** | El resumen del caso, la petición, los sospechosos y las pruebas | La petición y las pruebas, sí |
+
+Los dos se mandan en cada llamada: que algo vaya en el system no hace que el modelo lo recuerde. Lo que no cambia va primero porque muchos proveedores cobran menos cuando el principio se repite. Se llama **caché de prompts**, y falta comprobarla con nuestros modelos.
+
+### Lo que recibe siempre, y lo que tiene que buscar
+
+| | Reglamento | Archivo municipal |
+|---|---|---|
+| Qué tiene | Las normas | Datos sueltos: «El Cormorán es un barco vivienda» |
+| Cómo le llega | Entero, siempre | Solo si lo busca, con una herramienta (H3) |
+| Por qué | Hace falta en todas las peticiones y es corto. Si tuviera que buscarlo, podría no saber que le falta una norma | Darse cuenta de que falta un dato es parte de lo que se evalúa |
+
+Buscar en documentos y darle al modelo lo encontrado se llama **RAG**. Con un reglamento de 500 páginas, también habría que buscar en él.
+
+**Usar una herramienta son dos momentos:**
+
+```
+1. El modelo, con toda la carpeta:  «¿Vive alguien ahí?»  → pide buscar "El Cormorán"
+2. El código, solo con esas palabras:                       busca y devuelve 5 datos
+3. El modelo, con la carpeta y los 5 datos:               → ya puede decidir
+```
+
+El modelo necesita todo el contexto para saber **qué** buscar. El código no lo necesita para buscarlo. El modelo nunca ejecuta la herramienta: escribe qué quiere usar, y lo hace nuestro programa.
+
 ### Lo que se decidió, y qué otras opciones había
 
 | Decisión | Se descartó | Por qué |
@@ -187,7 +273,7 @@ Las cuatro funciones que empiezan por `_` son ayudantes: cada una escribe un tro
 
 - Ningún modelo ha leído todavía este texto. Se verá en H4 si lo entiende bien.
 - La rama de la pantalla está pensada, pero no construida.
-- En H4, este texto se partirá en dos mensajes: el reglamento, con las instrucciones, y lo que cambia en cada petición.
+- Las pruebas buscan textos copiados. Si alguien contara la solución con otras palabras en las instrucciones, no saltarían.
 
 ## Reflexiones
 
@@ -205,7 +291,7 @@ En una aseguradora, para que un agente revise un parte. Los datos saldrían de u
 
 ### ¿Qué harías distinto la próxima vez?
 
-Leer antes el texto final como si fuera la detective, sin saber nada del caso. Así se habría visto desde el principio que faltaba decir quién es la víctima.
+Al escribir una prueba que vigila, empezar por lo peor que podría colarse: aquí, la propia respuesta. Y leer antes el texto final como si fuera la detective, sin saber nada del caso. Así se habría visto desde el principio que faltaba decir quién es la víctima.
 
 ### ¿Cómo le das los datos a un agente?
 
@@ -219,3 +305,6 @@ Leer antes el texto final como si fuera la detective, sin saber nada del caso. A
 | ¿Para qué sirve Pydantic? | «Para describir qué forma deben tener los datos y que se compruebe al leerlos. Si algo está mal, falla ahí y dice qué campo es» |
 | ¿Por qué no le dices al modelo que ignore las pruebas futuras? | «Porque podría no hacer caso. Lo que tiene que cumplirse siempre lo hace el código» |
 | ¿Cómo compruebas qué recibe el modelo? | «Con un comando que enseña el texto exacto, y con pruebas automáticas que lo revisan» |
+| ¿Cómo sabes que tu agente no hace trampa? | «La solución la lee un solo fichero, y una prueba falla si el agente lo usa, también a través de otro. La hice fallar a propósito para comprobarlo» |
+| ¿Cómo recuerda un agente la conversación? | «No la recuerda. El programa la guarda y se la vuelve a mandar en cada llamada» |
+| ¿Qué le das siempre y qué tiene que buscar? | «Lo corto que hace falta siempre va en el texto. Lo largo, o lo que hace falta a veces, se busca con una herramienta» |

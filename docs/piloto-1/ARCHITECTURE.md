@@ -43,6 +43,7 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
 | `games` | Lleva la partida y sus turnos: qué toca y qué se acepta | No llama a modelos ni pone notas |
 | `case_reader` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
 | `agent` | El grafo: piensa, usa herramientas, decide, se para y lleva a cabo la orden | No ve la solución ni sabe quién lo llama |
+| `terminal` | Los comandos. `show-request` enseña lo que recibe el agente en una petición | No prepara ese texto: lo pide a `agent` |
 | `archive_search` | La única puerta a Qdrant: arranca el servidor MCP y ofrece la búsqueda | No interpreta lo que encuentra |
 | `hours_calculator` | Calcula las horas a partir de los datos que le da el agente | No sabe si esos datos son ciertos |
 | `model_client` | La única puerta a OpenRouter: llama, reintenta y apunta lo que cuesta | No sabe del caso |

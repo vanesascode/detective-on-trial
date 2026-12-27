@@ -135,7 +135,6 @@ Si se cortaban a mitad, dejaban una tabla en la base de datos, y la siguiente ve
 
 ### Límites
 
-- Las comprobaciones de GitHub no se han ejecutado todavía: lo harán al abrir la PR.
 - Supabase en pausa no se ha probado de verdad. Se imita con una dirección en la que no contesta nadie.
 
 ## Reflexiones

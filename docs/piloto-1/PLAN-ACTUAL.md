@@ -62,7 +62,7 @@ Pruebas (5): Cómo estaba el taller, Lo que cuenta Irene Salcedo...
 
     ➜ En la 1 salen 5 pruebas y no está el informe de huellas. En la 9 salen 18 y no está lo que cuenta el panadero.
 - 📁 **Archivos:** `server/src/detective_on_trial/agent/context.py` y `terminal.py`, `server/pyproject.toml`, y sus pruebas
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ### Paso 3: leer la solución aparte y vigilar que no se cuele
 
@@ -71,7 +71,7 @@ Pruebas (5): Cómo estaba el taller, Lo que cuenta Irene Salcedo...
 - **Reglas:** la prueba de A2 falla si el código de `agent` usa `solutions`, directamente o a través de otro fichero. La hago fallar una vez a propósito, para ver que vigila de verdad.
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `server/src/detective_on_trial/solutions.py`, y sus pruebas
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ### Paso 4: documentos y cierre
 
@@ -79,7 +79,7 @@ Pruebas (5): Cómo estaba el taller, Lo que cuenta Irene Salcedo...
 
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `README.md` y `docs/`
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ## 3️⃣ Más información y cosas a tener en cuenta
 
@@ -96,16 +96,16 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| A1: lo que recibe no contiene textos de la solución ni pruebas posteriores | Prueba automática con las 12 peticiones, y punto de control del paso 2 | [ ] |
-| A2: el código del agente no usa el módulo que lee la solución | Prueba automática | [ ] |
+| A1: lo que recibe no contiene textos de la solución ni pruebas posteriores | Prueba automática con las 12 peticiones, y punto de control del paso 2 | [x] |
+| A2: el código del agente no usa el módulo que lee la solución | Prueba automática | [x] |
 
 ### Documentos de revisión de la historia
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h2-revision-critica.md` | pendiente |
-| Revisión de código | `docs/piloto-1/review/h2-revision-codigo.md` | si el cambio pasa de unas 200 líneas; si no, decides tú |
-| Revisión manual | — | tu prueba del paso 2 |
+| Revisión crítica | `docs/piloto-1/review/h2-revision-critica.md` | hecha, 1 problema, resuelto |
+| Revisión de código | `docs/piloto-1/review/h2-revision-codigo.md` | hecha, 1 hallazgo, arreglado |
+| Revisión manual | — | tu prueba del paso 2, hecha (2026-12-26) |
 
 ### Qué podría hacerlo más grande de lo que parece
 
@@ -120,3 +120,6 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-26: aprobado el plan, con la opción A. Creada la rama `h2-what-the-detective-sees`. Escritos los pasos 1 y 2, con 10 pruebas nuevas en verde; falta que la usuaria pruebe el paso 2.
 - 2026-12-26: la usuaria decide añadir el resumen del caso a lo que recibe la detective. Sin él, en las cuatro primeras peticiones nada decía claramente quién es la víctima.
 - 2026-12-26: `cases.py` pasa a llamarse `case_reader.py`, a petición de la usuaria: el plural hacía pensar que había varios casos.
+- 2026-12-26: tramo 1 guardado en un commit. La usuaria prueba el paso 2: bien. Escrito el paso 3, con 26 pruebas nuevas en verde. En una copia aparte se coló la solución o una prueba futura de seis formas, y las seis hicieron fallar alguna prueba. Límite: la prueba de A1 busca frases copiadas; no reconocería la solución contada con otras palabras.
+- 2026-12-27: escrito el paso 4. El fichero de aprendizaje `04-` lleva también las dudas de la usuaria: la memoria del modelo, system y user, y las herramientas. Faltan las revisiones.
+- 2026-12-27: hechas las revisiones crítica y de código, por dos agentes nuevos. Los dos vieron que las pruebas no buscaban la decisión correcta. La usuaria pide cerrar tres huecos: la decisión, los títulos de las pruebas futuras y el archivo municipal. Ahora, al colar cada uno a propósito, las pruebas fallan. Son 74 en total.

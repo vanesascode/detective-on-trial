@@ -23,3 +23,4 @@ Se anota al cerrar cada fase, y al construir, por historia.
 | Diseño: spec, arquitectura, marca y prototipo | 1,8 | 2026-12-23 | Medido al aprobar la marca. Incluye el rato en que el agente trabajaba |
 | Backlog: historias, incidencias y tablero | 1,0 | 2026-12-23 | Medido al decidir cómo se protege `main`. Solo esta conversación |
 | H1, «Todo encaja» | 3,5 | 2026-12-24 a 2026-12-26 | Medido antes de abrir la PR, con las revisiones y sus arreglos. No incluye el plan ni los pasos 1 y 2, que son del 2026-12-23. Incluye las explicaciones y dudas |
+| H2, «Lo que ve la detective» | 1,7 | 2026-12-26 a 2026-12-27 | Medido antes de abrir la PR, con las revisiones y sus arreglos. Incluye el plan, las explicaciones, y el cierre de H1 en GitHub |
