@@ -54,6 +54,6 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 | 02   | [Diseñar el agente antes de programarlo](02-disenar-el-agente.md)                  | Escrita                              |
 | 03   | [Conectar las piezas: página, servidor y base de datos](03-conectar-las-piezas.md) | Escrita                              |
 | 04   | [De los datos al agente: JSON, objetos y texto](04-de-los-datos-al-agente.md)      | Escrita                              |
-| 05   | [Buscar por significado: Qdrant](05-buscar-por-significado.md)                     | Empezada. Se completa al terminar H3 |
+| 05   | [Buscar por significado: Qdrant](05-buscar-por-significado.md)                     | Escrita                              |
 
 Se añaden según se construyen.

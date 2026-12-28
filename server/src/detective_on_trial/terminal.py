@@ -1,7 +1,9 @@
+import asyncio
 from argparse import ArgumentParser, BooleanOptionalAction
 from typing import get_args
 
 from detective_on_trial.agent.context import build_context
+from detective_on_trial.archive_search import open_archive, search_archive
 from detective_on_trial.case_reader import OrderType, load_requests, load_situation
 from detective_on_trial.hours_calculator import calculate_hours
 
@@ -45,3 +47,26 @@ def show_hours() -> None:
     for step in result.calculation:
         print(f"{step.step:<42}{step.hours:>3}")
     print(f"Total: {result.hours} horas")
+
+
+def show_search() -> None:
+    parser = ArgumentParser(description="Busca en el archivo municipal.")
+    parser.add_argument("query", help="lo que se quiere buscar, entre comillas")
+    query: str = parser.parse_args().query
+    try:
+        facts = asyncio.run(_search(query))
+    except (OSError, RuntimeError, ExceptionGroup) as error:
+        parser.exit(
+            1,
+            "No se ha podido buscar. Puede que el buscador esté abierto en otro programa, "
+            "o que falte internet la primera vez, cuando se descarga.\n"
+            f"Error recibido: {error!r}\n"
+            "Si dice «Connection closed», la causa está más arriba, en lo que escribió el buscador.\n",
+        )
+    for number, fact in enumerate(facts, start=1):
+        print(f"{number}. {fact}")
+
+
+async def _search(query: str) -> list[str]:
+    async with open_archive() as session:
+        return await search_archive(session, query)

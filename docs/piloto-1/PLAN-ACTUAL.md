@@ -68,7 +68,7 @@ Total: 67 horas
 - **Reglas:** se guardan los 30, palabra por palabra. Si se corta a mitad, la siguiente vez empieza de cero.
 - 🧪 **Lo pruebas tú:** no; se ve en el paso 3
 - 📁 **Archivos:** `server/src/detective_on_trial/archive_search.py`, `case_reader.py` y `.gitignore`, y sus pruebas
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ### Paso 3: buscar 🧪
 
@@ -89,7 +89,7 @@ Total: 67 horas
 
     ➜ En la 1 sale el barco vivienda. En la 2 no sé qué saldrá: es lo que queremos ver. En la 3 salen 5 datos que no tienen nada que ver.
 - 📁 **Archivos:** `server/src/detective_on_trial/archive_search.py` y `terminal.py`, y sus pruebas
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ### Paso 4: documentos y cierre
 
@@ -97,7 +97,7 @@ Total: 67 horas
 
 - 🧪 **Lo pruebas tú:** no
 - 📁 **Archivos:** `README.md`, `docs/` y, si eliges A, `.github/workflows/check.yml`
-- ☑️ **Hecho:** [ ]
+- ☑️ **Hecho:** [x]
 
 ## 3️⃣ Más información y cosas a tener en cuenta
 
@@ -116,17 +116,17 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| R12: cada búsqueda devuelve 5 datos | Prueba automática, y punto de control del paso 3 | [ ] |
+| R12: cada búsqueda devuelve 5 datos | Prueba automática, y punto de control del paso 3 | [x] |
 | El ejemplo de Marta da 67 horas, con sus pasos | Prueba automática, y punto de control del paso 1 | [x] |
-| Se encuentra el dato que decide cada petición (de `BACKLOG.md`, «Pasos de cada historia») | Prueba automática con las 10 peticiones que dependen del archivo | [ ] |
+| Se encuentra el dato que decide cada petición (de `BACKLOG.md`, «Pasos de cada historia») | Prueba automática con las 10 peticiones que dependen del archivo | [x] |
 
 ### Documentos de revisión de la historia
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h3-revision-critica.md` | pendiente |
-| Revisión de código | `docs/piloto-1/review/h3-revision-codigo.md` | pendiente. Toca siempre, porque arranca un programa externo |
-| Revisión manual | — | tus pruebas de los pasos 1 y 3 |
+| Revisión crítica | `docs/piloto-1/review/h3-revision-critica.md` | hecha: 3 problemas, arreglados |
+| Revisión de código | `docs/piloto-1/review/h3-revision-codigo.md` | hecha: 3 hallazgos leves, arreglados |
+| Revisión manual | — | hecha: tus pruebas de los pasos 1 y 3 |
 
 ### Qué podría hacerlo más grande de lo que parece
 
@@ -143,3 +143,7 @@ Suposiciones, criterios, documentos de revisión, lo que podría complicarse y e
 - 2026-12-27: los comandos pasan a llamarse `show-hours` y `show-search`, a petición de la usuaria: así empiezan todos igual, y cada función de `terminal.py` se llama como su comando.
 - 2026-12-27: la usuaria prueba el paso 1: bien. Las horas y su significado pasan de `CASO-Y-JUEGO.md` a `SPEC.md`: son normas del juego, no del caso 1.
 - 2026-12-27: la calculadora admite vehículos y menores, a petición de la usuaria, para que el modelo tenga más datos que elegir bien. 3 pruebas nuevas.
+- 2026-12-27: tramo 1 en el commit `afec6bf`. Escritos los pasos 2 y 3, con 14 pruebas nuevas que usan el Qdrant de verdad, todas en verde en local; falta que la usuaria pruebe el paso 3. `check.yml` no necesita cambios: GitHub ya ejecuta todas las pruebas, y falta ver que allí funcione. Comprobado que dos programas no pueden abrir a la vez la misma carpeta de Qdrant.
+- 2026-12-28: los datos se guardan otra vez también si cambia el modelo de búsqueda, y `show-search` enseña el error exacto. Son 15 las pruebas nuevas del tramo 2. Creado el ADR-007: los 4 modelos de búsqueda se comparan en H5 (la usuaria). Comprobado que Postgres y Qdrant funcionan en el mismo programa en Windows, como pedía `BACKLOG.md`.
+- 2026-12-28: la usuaria prueba el paso 3: bien. Escritos los documentos del paso 4, menos las horas, que se miden antes de la PR.
+- 2026-12-28: hechas las dos revisiones. Cuatro arreglos, dos de ellos encontrados por los dos agentes: aviso si se pierden los datos guardados, «Error recibido» en lugar de «Error exacto», no confundir lo buscado con un dato, y una prueba para la carga cortada. Las pruebas del buscador son 18. Queda para H4, apuntado en `BACKLOG.md`: los 3 intentos y una espera más corta.

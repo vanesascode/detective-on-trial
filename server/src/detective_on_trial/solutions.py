@@ -11,6 +11,7 @@ class Solution(BaseModel):
     calculation: list[Step]
     reason: str
     missing: str | None
+    needs: list[str]
     tests: str
 
 

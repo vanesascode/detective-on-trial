@@ -38,6 +38,11 @@ class CaseFile(BaseModel):
     evidence: list[Evidence]
 
 
+class ArchiveEntry(BaseModel):
+    topic: str
+    fact: str
+
+
 class Situation(BaseModel):
     """What is known at the moment of a request."""
 
@@ -50,6 +55,11 @@ class Situation(BaseModel):
 
 def load_requests() -> list[Request]:
     return TypeAdapter(list[Request]).validate_json((CASE / "requests.json").read_bytes())
+
+
+def load_archive() -> list[str]:
+    entries = TypeAdapter(list[ArchiveEntry]).validate_json((DATA / "archive.json").read_bytes())
+    return [entry.fact for entry in entries]
 
 
 def load_situation(request: Request) -> Situation:

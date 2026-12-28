@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.168.4",
+    "langchain-mcp-adapters>=0.3.2",
     "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -16,6 +17,7 @@ dependencies = [
 server = "detective_on_trial.main:main"
 show-request = "detective_on_trial.terminal:show_request"
 show-hours = "detective_on_trial.terminal:show_hours"
+show-search = "detective_on_trial.terminal:show_search"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
