@@ -23,7 +23,7 @@ La 2. El agente que programa recomendó la 1 para empezar.
 | `all-MiniLM-L6-v2`, el del playbook y el que trae el servidor | **19 de 19** | 19 de 19 |
 | `paraphrase-multilingual-MiniLM-L12-v2`, para varios idiomas | 18 de 19 | 18 de 19 |
 
-Se usa el primero, con 5 resultados por búsqueda en lugar de 10. La versión del servidor es la 0.8.1, la del playbook: la 0.9.0 se publicó el 2026-12-22.
+Qué modelo se queda se decide, con más candidatos y búsquedas reales, en el [ADR-007](ADR-007-embedding-model.md). Mientras tanto se usa el primero, con 5 resultados por búsqueda en lugar de 10. La versión del servidor es la 0.8.1, la del playbook: la 0.9.0 se publicó el 2026-12-22.
 
 ## Consecuencias
 

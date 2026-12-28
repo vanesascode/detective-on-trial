@@ -195,8 +195,8 @@ Origen:            [Verificado] en el playbook; QDRANT_SEARCH_LIMIT, [Doc]
 ### `calculate_hours`
 
 ```
-Petición:   { "order_type": "detention", "someone_lives_there": null, "banned_poison": true, "full_hours_in_station": 5 }
-Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, {"step": "Veneno prohibido", "hours": 24}, {"step": "Horas ya pasadas en comisaría", "hours": -5}] }
+Petición:   { "order_type": "detention", "vehicle": false, "someone_lives_there": null, "minor": false, "banned_poison": true, "full_hours_in_station": 5 }
+Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, {"step": "Se usó un veneno prohibido", "hours": 24}, {"step": "Horas completas que ya lleva en comisaría", "hours": -5}] }
 ```
 
 ## 7. Permisos, límites y trazabilidad
@@ -226,6 +226,7 @@ Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En
 | Servidor | Python 3.13, FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4 | Lo usa `ready-room` | FastAPI, [Verificado]; lo demás, [Propuesta] |
 | Agente | langgraph 1.3.6, langchain-openai 1.8.11, langchain-mcp-adapters 0.3.2 | Lo usa el playbook | [Propuesta] |
 | Búsqueda | mcp-server-qdrant 0.8.1, en Python 3.12.12 y como programa aparte | Es la versión probada en el playbook. La 0.9.0 es del 2026-12-22 | [Propuesta], [ADR-002](adr/ADR-002-archive-search.md) |
+| Modelo de la búsqueda (*embedding*) | `all-MiniLM-L6-v2`, mientras se compara con otros tres | [ADR-007](adr/ADR-007-embedding-model.md) | [Verificado] |
 | Base de datos | Postgres en Supabase, psycopg 3.3.11, langgraph-checkpoint-postgres 3.3.0. Sin ORM | [ADR-003](adr/ADR-003-storage.md) | [Verificado] |
 | Pantalla | Vue 3.5.48, Vite 8.4.5, TypeScript 6.0.3 | La 7 de TypeScript ya existe; se usa la de `ready-room`, donde ya funciona con Vue | Vue y TypeScript, [Verificado]; versiones, [Propuesta] |
 | Evaluación | langsmith 0.18.2 | Lo usa el playbook | [Verificado] |
@@ -279,11 +280,12 @@ Todo `[Propuesta]`.
 | [004](adr/ADR-004-clock.md) | El reloj lo lleva la pantalla, y el servidor lo vigila | Decidido por la usuaria |
 | [005](adr/ADR-005-web.md) | Vue con TypeScript, y FastAPI | Decidido por la usuaria |
 | [006](adr/ADR-006-models.md) | Tres modelos candidatos | Candidatos decididos. El que juega, pendiente de medir |
+| [007](adr/ADR-007-embedding-model.md) | El modelo que convierte los textos en números, para buscar | Candidatos decididos. El que se queda, pendiente de medir en H5 |
 
 ## 11. Pendientes
 
 | Tema | Detalle | Responsable |
 |---|---|---|
 | ¿Da tiempo en 15 segundos? | Entre anunciar, buscar, calcular y decidir hay unas 4 o 5 llamadas al modelo. Se mide con la prueba corta. Si no da, lo primero que se quita es la llamada de `announce` | Agente que programa |
-| Qdrant con dos programas a la vez | Que cada uno tenga su carpeta debería bastar. Se prueba al construirlo | Agente que programa |
+| Qdrant con dos programas a la vez | Comprobado en H3: la misma carpeta no se puede abrir dos veces. Falta probar el juego y la evaluación a la vez, cada uno con la suya | Agente que programa |
 | Supabase se pausa tras una semana sin uso | El error dirá cómo reactivarlo | Agente que programa |

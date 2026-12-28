@@ -2,7 +2,7 @@
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
 
-**En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y un comando que enseña lo que recibirá la detective en cada petición.
+**En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y tres comandos para ver lo que recibirá la detective y probar sus dos herramientas.
 
 ## Preparar el proyecto (una sola vez)
 
@@ -54,6 +54,26 @@ uv run show-request 1
 
 Enseña el texto que leerá el modelo: el reglamento, el resumen del caso, la petición, los sospechosos y las pruebas que ya existían. No llama a ningún modelo, no gasta y no necesita `.env`.
 
+## Probar las herramientas de la detective
+
+Desde la carpeta `server`. No gastan y no necesitan `.env`.
+
+**Calcular las horas de una orden:**
+
+```powershell
+uv run show-hours detention --banned-poison --hours-in-station 5
+```
+
+Da 67 horas, con la cuenta. `uv run show-hours --help` enseña las demás opciones.
+
+**Buscar en el archivo municipal:**
+
+```powershell
+uv run show-search "El Cormorán"
+```
+
+Enseña los 5 datos más parecidos por significado, aunque ninguno sirva. La primera vez descarga el buscador y su modelo, necesita internet y tarda más. Los datos se guardan en `server/qdrant_data`, que se puede borrar: se crea sola otra vez.
+
 ## Pasar las pruebas
 
 Las de la página, desde la carpeta `web`. No necesitan internet ni `.env`:
@@ -76,6 +96,8 @@ Para pasar solo una parte:
 |---|---|
 | Las claves, sin tocar Supabase | `uv run pytest -v tests/test_settings.py` |
 | Que la detective no ve la solución ni pruebas futuras, sin tocar Supabase | `uv run pytest -v tests/test_agent_never_sees_the_solution.py` |
+| La calculadora de horas, sin tocar Supabase | `uv run pytest -v tests/test_hours_calculator.py` |
+| La búsqueda, con el Qdrant de verdad y sin tocar Supabase | `uv run pytest -v tests/test_archive_search.py` |
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 
@@ -103,6 +125,7 @@ uv run pyright
 | «No se puede conectar con la base de datos» | Si Supabase está en pausa, reactívalo en su web. Si no, revisa `DATABASE_URL` |
 | Al arrancar, un error dice que el puerto 8010 o el 5180 ya está en uso | El juego ya está abierto en otra terminal. Ciérralo allí con `Ctrl+C` y vuelve a arrancar |
 | «El servidor no contesta» | Mira si el servidor está arrancado y si hay un error en su terminal. Después, recarga la página |
+| «No se ha podido buscar» | Si el buscador está abierto en otra terminal, ciérralo. La primera vez hace falta internet. Debajo sale el error recibido. Si dice «Connection closed», la causa está más arriba |
 | Fallan las pruebas de la base de datos y las de las claves pasan | Lo mismo: Supabase, internet o `DATABASE_URL` |
 
 Antes de copiar un error en otro sitio, comprueba que no salga tu contraseña.

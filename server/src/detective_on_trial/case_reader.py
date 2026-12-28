@@ -6,12 +6,14 @@ from pydantic import AwareDatetime, BaseModel, TypeAdapter
 DATA = Path(__file__).parents[3] / "data"
 CASE = DATA / "cases" / "last_chime"
 
+OrderType = Literal["search", "read_documents", "detention"]
+
 
 class Request(BaseModel):
     request_id: str
     requested_at: AwareDatetime
     planned_for: AwareDatetime
-    order_type: Literal["search", "read_documents", "detention"]
+    order_type: OrderType
     target: str
     story: str
 
@@ -36,6 +38,11 @@ class CaseFile(BaseModel):
     evidence: list[Evidence]
 
 
+class ArchiveEntry(BaseModel):
+    topic: str
+    fact: str
+
+
 class Situation(BaseModel):
     """What is known at the moment of a request."""
 
@@ -48,6 +55,11 @@ class Situation(BaseModel):
 
 def load_requests() -> list[Request]:
     return TypeAdapter(list[Request]).validate_json((CASE / "requests.json").read_bytes())
+
+
+def load_archive() -> list[str]:
+    entries = TypeAdapter(list[ArchiveEntry]).validate_json((DATA / "archive.json").read_bytes())
+    return [entry.fact for entry in entries]
 
 
 def load_situation(request: Request) -> Situation:
