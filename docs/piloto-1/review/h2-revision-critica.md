@@ -1,6 +1,6 @@
 # Revisión crítica: H2, «Lo que ve la detective»
 
-Fecha: 2026-12-27 · Historia: H2, «Lo que ve la detective» (incidencia #3) · Diff: rama `h2-what-the-detective-sees`, commit `8775c71` más cambios sin commit · Contestada por: agente juez nuevo (Claude Opus 5.6) · Revisión de código: ver su informe, `h2-revision-codigo.md`
+Fecha: 2026-12-27 · Historia: H2, «Lo que ve la detective» (incidencia #2) · Diff: rama `h2-what-the-detective-sees`, commit `c196602` más cambios sin commit · Contestada por: agente juez nuevo (Claude Opus 5.6) · Revisión de código: ver su informe, `h2-revision-codigo.md`
 
 **En resumen:** hoy la detective no recibe la solución ni pruebas futuras en ninguna de las 12 peticiones. Hay un problema, y está en las pruebas automáticas: si mañana se colara la decisión correcta o el título de una prueba futura, la prueba de A1 podría no avisar.
 

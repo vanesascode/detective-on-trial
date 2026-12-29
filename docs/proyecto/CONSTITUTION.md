@@ -30,7 +30,7 @@ Que la usuaria entienda y sepa explicar cómo se construye y se evalúa un agent
 
 ## Restricciones heredadas
 
-- Se define y se construye con las skills de la usuaria, en el orden de [`AGENT-PROCESS-GUIDE.md`](../../../ai-engineering-skills/AGENT-PROCESS-GUIDE.md).
+- Se define y se construye con las skills de la usuaria, en el orden de [`AGENT-PROCESS-GUIDE.md`](https://github.com/vanesascode/ai-engineering-skills/blob/main/AGENT-PROCESS-GUIDE.md).
 - Conversación y documentos en español; código, ficheros y campos en inglés.
 
 ## Cómo se cambia

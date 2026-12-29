@@ -1,6 +1,6 @@
 # Plan actual: H4, «La detective decide»
 
-Historia H4 ([incidencia #5](https://github.com/vanesascode/detective-on-trial/issues/5)) · Estado: aprobado (la usuaria, 2026-12-28), en curso
+Historia H4 ([incidencia #4](https://github.com/vanesascode/detective-on-trial/issues/4)) · Estado: aprobado (la usuaria, 2026-12-28), en curso
 
 **Qué se quiere:** escribir un comando con el número de una petición y ver en la terminal cómo la detective dice qué quiere hacer, busca, calcula y decide.
 
@@ -216,7 +216,7 @@ Propongo revisar también el código de la primera antes de su commit: es la que
 
 ### Registro
 
-- 2026-12-28: H3 cerrada con la PR #19, con todas las comprobaciones en verde. Creada la rama `h4-the-detective-decides`. Plan de H4 escrito, pendiente de aprobación.
+- 2026-12-28: H3 cerrada con su PR, con todas las comprobaciones en verde. Creada la rama `h4-the-detective-decides`. Plan de H4 escrito, pendiente de aprobación.
 - 2026-12-28: la usuaria elige dos PR (decisión 1) y deja la espera de R14 en 60 segundos hasta tener medidas. Elige también que las instrucciones le digan que busque lo que no sepa, sin pistas del caso (decisión 2).
 - 2026-12-28: la usuaria propone usar `RetryPolicy` además de `max_retries`. Quedan los dos, cada uno para un fallo distinto. Plan aprobado, y empezado el tramo 1.
 - 2026-12-28: escrito el tramo 1, con 20 pruebas nuevas y sin gastar. El formato lo comprueba nuestro código, y así una respuesta inservible también se apunta con su precio. Faltan la explicación a la usuaria, la revisión de código de este tramo y su commit.
@@ -238,4 +238,4 @@ Propongo revisar también el código de la primera antes de su commit: es la que
 - 2026-12-29: revisión crítica hecha por un agente juez: la historia cumple, con 2 problemas medios y 3 leves. Arreglados cuatro; el coste de las respuestas que LangChain no puede leer se acepta como límite conocido (la usuaria). Está en `review/h4-revision-critica.md`. Falta el paso 6.
 - 2026-12-29: paso 6, documentos repasados: `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DECISIONES.md`, `HORAS.md` (9 horas) y el fichero 06 de aprendizaje, con sus reflexiones. Falta que la usuaria diga si falta o sobra algo.
 - 2026-12-29: los ficheros del servidor, ordenados en `agent`, `case` y `services` (la usuaria). No cambia lo que hace el programa. Los informes de revisión y los pasos de arriba citan las rutas de antes.
-- 2026-12-29: la usuaria cambia la decisión 1: una sola PR, con un solo commit y `Closes #5`.
+- 2026-12-29: la usuaria cambia la decisión 1: una sola PR, con un solo commit y `Closes #4`.

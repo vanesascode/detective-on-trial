@@ -1,6 +1,6 @@
 # Revisión crítica: H3, «Sus herramientas»
 
-Fecha: 2026-12-28 · Historia: H3, «Sus herramientas» (incidencia #4) · Diff: rama `h3-her-tools`, commit `afec6bf` más cambios sin commit · Contestada por: agente juez nuevo, Claude Opus 5.6 · Revisión de código: ver su informe, `h3-revision-codigo.md`
+Fecha: 2026-12-28 · Historia: H3, «Sus herramientas» (incidencia #3) · Diff: rama `h3-her-tools`, commit `18a0fda` más cambios sin commit · Contestada por: agente juez nuevo, Claude Opus 5.6 · Revisión de código: ver su informe, `h3-revision-codigo.md`
 
 **Resumen:** los cuatro criterios se cumplen. Hay 3 problemas, y ninguno impide usar los comandos hoy. El que más conviene arreglar antes de H4 es el primero de la pregunta 4: si la base de datos de búsqueda pierde los datos, la búsqueda devuelve 0 datos sin avisar.
 

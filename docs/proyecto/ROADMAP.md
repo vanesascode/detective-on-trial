@@ -6,10 +6,10 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 ## Estado actual
 
 - **Funcionalidad en curso:** F1, piloto 1
-- **Fase:** Build, bloque 1. H1, «Todo encaja», terminada. H2, «Lo que ve la detective», terminada. H3, «Sus herramientas», terminada. H4, «La detective decide», terminada. Las historias están en el [tablero](https://github.com/users/vanesascode/projects/7)
+- **Fase:** Build, bloque 1. H1, «Todo encaja», terminada. H2, «Lo que ve la detective», terminada. H3, «Sus herramientas», terminada. H4, «La detective decide», terminada. Las historias están en las [incidencias de GitHub](https://github.com/vanesascode/detective-on-trial/issues?q=is%3Aissue)
 - **Siguiente skill:** `build-implementation`, con H5, «Comparar modelos», de [`BACKLOG.md`](../piloto-1/BACKLOG.md)
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
-- **Última actualización:** 2026-12-29
+- **Última actualización:** 2026-12-29, al publicar el repositorio
 
 ## Funcionalidades
 
