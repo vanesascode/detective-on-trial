@@ -1,3 +1,5 @@
+[English](README_EN.md) | Español
+
 # Detective on Trial
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
@@ -157,3 +159,7 @@ Antes de copiar un error en otro sitio, comprueba que no salga tu contraseña.
 - En qué punto está el proyecto: [`ROADMAP.md`](docs/proyecto/ROADMAP.md)
 - Qué hace el juego: [`SPEC.md`](docs/piloto-1/SPEC.md)
 - Cómo está construido: [`ARCHITECTURE.md`](docs/piloto-1/ARCHITECTURE.md)
+
+## Licencia
+
+Código disponible para uso no comercial, con la licencia [PolyForm Noncommercial 1.0.0](LICENSE). Puedes usarlo, copiarlo y modificarlo para estudiar, para proyectos personales o en entidades sin ánimo de lucro, conservando la licencia y el aviso de autoría. No puedes venderlo ni darle un uso comercial.

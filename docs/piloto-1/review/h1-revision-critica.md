@@ -1,6 +1,6 @@
 # Revisión crítica: H1, «Todo encaja»
 
-Fecha: 2026-12-25 · Historia: H1, «Todo encaja» · Diff: rama `h1-walking-skeleton`, commit `eb5f8a3`, contra `origin/main` · Contestada por: agente juez nuevo (Claude Opus 5.6) · Revisión de código: hecha, 6 hallazgos, en `h1-revision-codigo.md`
+Fecha: 2026-12-25 · Historia: H1, «Todo encaja» · Diff: rama `h1-walking-skeleton`, commit `518274a`, contra `origin/main` · Contestada por: agente juez nuevo (Claude Opus 5.6) · Revisión de código: hecha, 6 hallazgos, en `h1-revision-codigo.md`
 
 > La contesta un agente juez nuevo, no quien construyó. Describe el código del commit indicado. Los hallazgos de la revisión de código no se copian aquí: están en su informe.
 

@@ -31,8 +31,8 @@ Lee solo lo que necesites para la tarea.
 | Comparación con una aplicación de empresa | [`docs/aprendizaje/JUEGO-Y-EMPRESA.md`](docs/aprendizaje/JUEGO-Y-EMPRESA.md) |
 | Reglamento y archivo municipal | [`data/regulations.md`](data/regulations.md), [`data/archive.json`](data/archive.json) |
 | Expediente, peticiones y soluciones. El agente del juego nunca ve `expected.json` | `data/cases/last_chime/` |
-| Orden de las skills y qué crea cada una | [`AGENT-PROCESS-GUIDE.md`](../ai-engineering-skills/AGENT-PROCESS-GUIDE.md) |
-| Proyecto del que se aprende | [`agent-eval-playbook`](../agent-eval-playbook/README_ES.md) |
+| Orden de las skills y qué crea cada una | [`AGENT-PROCESS-GUIDE.md`](https://github.com/vanesascode/ai-engineering-skills/blob/main/AGENT-PROCESS-GUIDE.md) |
+| Proyecto del que se aprende | [`agent-eval-playbook`](https://github.com/vanesascode/agent-eval-playbook/blob/main/README_ES.md) |
 
 ## Cómo trabajar
 
