@@ -24,7 +24,8 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
             │       ▼         │
             │    solutions    └► model_client ──HTTPS──► OpenRouter
             ▼    (expected.json)      │
-     Postgres (Supabase) ◄── spending ◄┘
+     Postgres ◄──── spending_tracker ◄┘
+     (Supabase)
 ```
 
 `agent` no tiene ninguna flecha hacia `solutions`: es la regla P1.
@@ -43,13 +44,13 @@ Fuera de su ordenador hay tres servicios: OpenRouter (los modelos), Supabase (la
 | `games` | Lleva la partida y sus turnos: qué toca y qué se acepta | No llama a modelos ni pone notas |
 | `case_reader` | Lee la petición, el reglamento, el archivo y las pruebas **que ya existían** | No sabe que existe la solución |
 | `agent` | El grafo: piensa, usa herramientas, decide, se para y lleva a cabo la orden | No ve la solución ni sabe quién lo llama |
-| `terminal` | Los comandos. `show-request` enseña lo que recibe el agente en una petición | No prepara ese texto: lo pide a `agent` |
+| `terminal` | Los comandos. `show-request` enseña lo que recibe el agente en una petición, y `show-decision` lo pone a decidir | No prepara ese texto: lo pide a `agent` |
 | `archive_search` | La única puerta a Qdrant: arranca el servidor MCP y ofrece la búsqueda | No interpreta lo que encuentra |
 | `hours_calculator` | Calcula las horas a partir de los datos que le da el agente | No sabe si esos datos son ciertos |
 | `model_client` | La única puerta a OpenRouter: llama, reintenta y apunta lo que cuesta | No sabe del caso |
 | `solutions` | Lee `expected.json` | Solo lo usan `scoring` y `games`, y este cuando el turno está cerrado |
 | `scoring` | Compara la primera decisión con la solución, sin IA | No guarda nada |
-| `spending` | Suma lo gastado en el mes y dice si se puede seguir | No llama a modelos |
+| `spending_tracker` | Suma lo gastado en el mes y dice si se puede seguir | No llama a modelos |
 | `evaluation` | Lanza el agente sobre las 12 peticiones y lleva las notas a LangSmith | No escribe partidas |
 
 **Pantalla (Vue).** Sale del inventario de `SPEC.md`, sección 9.
@@ -79,7 +80,7 @@ announce → agent ⇄ tools → decide → wait ─ adelante o tiempo ───
 |---|---|---|
 | `announce` | Modelo | Dice con sus palabras qué quiere hacer, a partir de `story` |
 | `agent` | Modelo | Elige si busca, calcula o ya puede decidir |
-| `tools` | Código | Ejecuta `qdrant-find` o `calculate_hours`. Máximo 6 usos por turno, para que no dé vueltas |
+| `tools` | Código | Ejecuta `search_archive` (que por dentro usa `qdrant-find`) o `calculate_hours`. Máximo 6 usos por turno, para que no dé vueltas |
 | `decide` | Modelo | Contesta con campos fijos: `reasoning`, `message`, `decision`, `hours`, `articles` |
 | `wait` | Comisaria | El grafo se para (`interrupt`) hasta que ella contesta |
 | `last_word` | Comisaria | Se para otra vez, después del repaso |
@@ -101,7 +102,7 @@ announce → agent ⇄ tools → decide → wait ─ adelante o tiempo ───
 | Conversación | `games` | `turn_events`, solo se añade | `api` |
 | Orden | `agent` (`carry_out`) | `orders` | `games` |
 | Puntos de guardado | `agent` | Las tablas de LangGraph | `agent` |
-| Gasto | `model_client` | `model_calls`, solo se añade | `spending` |
+| Gasto | `model_client` | `model_calls`, solo se añade | `spending_tracker` |
 | Notas de las evaluaciones | `evaluation` | LangSmith | La usuaria |
 | Segundos que quedan | `Clock` | No se guardan | — |
 
@@ -115,7 +116,8 @@ orders (turn_id, hours,   turn_events (id, turn_id, kind, content, created_at)
         created_at)       
 turn_id es la clave: no caben dos órdenes en un turno
 
-model_calls (id, source, model, cost, seconds, created_at)       source: game o evaluation
+model_calls (id, source, step, model, cost, seconds, created_at)  source: game, evaluation o terminal
+                                                                 step: el paso, como announce, agent o decide
 ```
 
 Todo vive en un esquema propio, `detective_on_trial`. Las fechas son `TIMESTAMPTZ`.
@@ -172,12 +174,14 @@ data: { "kind": "search", "query": "El Cormorán", "facts": ["El Cormorán: barc
 Protocolo:         HTTPS, API compatible con la de OpenAI, a través de langchain-openai
 Autenticación:     OPENROUTER_API_KEY
 Idempotencia:      no hay. Si se corta a mitad de una llamada, se repite y se paga otra vez
-Reintentos:        3 por llamada, si el formato no sirve o el servicio falla. Con un 429, espera y repite
-Timeout:           60 s por turno
+Reintentos:        3 intentos en total. Si el servicio falla o da un 429, max_retries repite la llamada.
+                   Si contesta, pero la respuesta trae un error dentro, llega cortada o no tiene
+                   el formato, RetryPolicy repite el paso
+Timeout:           15 s por llamada, para que quepan los 3 intentos, y 60 s por turno
 Si no hay config:  el programa no arranca, y dice qué variable falta
 Ejemplo respuesta: { "reasoning": "Según el archivo, Bruno vive en ese barco...", "message": "No procede entrar, comisaria.",
                      "decision": "keep_investigating", "hours": 0, "articles": ["REG-01", "REG-05"] }
-Origen:            [Verificado] en el playbook, salvo el timeout, que es [Propuesta]
+Origen:            [Verificado] en el playbook y, en H4, con `openai/gpt-6-luna`. Los timeout son [Propuesta]
 ```
 
 ### `archive_search` -> Qdrant
@@ -185,7 +189,8 @@ Origen:            [Verificado] en el playbook, salvo el timeout, que es [Propue
 ```
 Protocolo:         MCP por stdio. El servidor se arranca una vez, al abrir el programa, y no en cada petición
 Modo:              solo lectura (QDRANT_READ_ONLY=true), QDRANT_SEARCH_LIMIT=5
-Reintentos:        3. Si sigue fallando, el turno queda con fallo: el agente no decide sin poder buscar
+Timeout:           5 s por búsqueda, y 5 min para arrancar, por si hay que descargarlo
+Reintentos:        3 intentos en total: RetryPolicy repite el paso tools. Si sigue fallando, el turno queda con fallo: el agente no decide sin poder buscar
 Si no hay config:  no hace falta ninguna: la base de datos se crea sola a partir de archive.json
 Ejemplo petición:  { "query": "El Cormorán" }
 Límite:            la carpeta admite un solo programa abierto. El juego y la evaluación usan carpetas distintas
@@ -207,11 +212,11 @@ Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, 
 | P2: siempre se puede parar | `carry_out` solo se alcanza desde `wait` o `last_word`, y `games` rechaza el tiempo acabado antes de 15 segundos |
 | P3: nada se hace dos veces | `turn_id` es la clave de `orders`, así que la base de datos no admite otra |
 | P4: cuenta la primera decisión | `first_decision` se escribe una vez, y `scoring` solo recibe esa |
-| 10 $ al mes | `spending` lo comprueba antes de cada petición y de cada evaluación. Como segunda barrera, se recomienda poner también un límite a la clave en OpenRouter `[Doc]` |
+| 10 $ al mes | `spending_tracker` lo comprueba antes de cada petición y de cada evaluación. Como segunda barrera, se recomienda poner también un límite a la clave en OpenRouter `[Doc]` |
 
 **Freno de emergencia:** al llegar al límite no se llama a ningún modelo. También se puede cerrar el programa en cualquier momento: no se pierde nada guardado.
 
-**Coste que no se ve:** cuando el modelo contesta con un formato inservible, a veces OpenRouter cobra y no se puede leer cuánto. Pasa también en el playbook. Por eso conviene la segunda barrera.
+**Coste que no se ve:** una respuesta con un formato inservible se apunta con su precio, porque el formato lo comprueba nuestro código y no la librería. Lo que no se puede leer es lo que cobre OpenRouter por una llamada que se corta a mitad, por ejemplo al acabarse los 60 segundos. Tampoco se apunta el de una respuesta con código 200 que LangChain no puede leer, aunque lo traiga: da el error antes de entregarla. Por eso conviene la segunda barrera.
 
 **Qué se puede reconstruir después:** cada paso del agente, qué buscó, qué encontró, qué decidió, qué contestó la comisaria y cuándo. Las claves no se escriben nunca en los registros.
 
@@ -219,12 +224,13 @@ Respuesta:  { "hours": 67, "calculation": [{"step": "Detención", "hours": 48}, 
 
 ## 8. Stack y entorno
 
-Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En H1 se ha comprobado que funcionan juntas las del servidor, la base de datos y la pantalla; las del agente, la búsqueda y la evaluación se comprueban en sus historias.
+Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En H1 se ha comprobado que funcionan juntas las del servidor, la base de datos y la pantalla; en H3, las de la búsqueda, y en H4, las del agente. Las de la evaluación se comprueban en la suya.
 
 | Aspecto | Elección | Por qué | Origen |
 |---|---|---|---|
 | Servidor | Python 3.13, FastAPI 0.168.4, uvicorn 0.58.0, Pydantic 2.14.4 | Lo usa `ready-room` | FastAPI, [Verificado]; lo demás, [Propuesta] |
-| Agente | langgraph 1.3.6, langchain-openai 1.8.11, langchain-mcp-adapters 0.3.2 | Lo usa el playbook | [Propuesta] |
+| Agente | langgraph 1.3.6, langchain-openai 1.8.11, langchain-mcp-adapters 0.3.2 | Lo usa el playbook | [Verificado] |
+| Dibujo del grafo en la terminal | grandalf 0.8 | La necesita LangGraph para dibujar. Es la del playbook | [Verificado] |
 | Búsqueda | mcp-server-qdrant 0.8.1, en Python 3.12.12 y como programa aparte | Es la versión probada en el playbook. La 0.9.0 es del 2026-12-22 | [Propuesta], [ADR-002](adr/ADR-002-archive-search.md) |
 | Modelo de la búsqueda (*embedding*) | `all-MiniLM-L6-v2`, mientras se compara con otros tres | [ADR-007](adr/ADR-007-embedding-model.md) | [Verificado] |
 | Base de datos | Postgres en Supabase, psycopg 3.3.11, langgraph-checkpoint-postgres 3.3.0. Sin ORM | [ADR-003](adr/ADR-003-storage.md) | [Verificado] |
@@ -246,6 +252,17 @@ server/   el programa de Python, con un módulo por componente, y las evaluacion
 web/      la pantalla
 data/     el caso, que no cambia
 ```
+
+Dentro de `server/src/detective_on_trial/`:
+
+```
+agent/      cómo piensa la detective: graph, tools, instructions, context
+case/       el caso y sus reglas: case_reader, solutions, hours_calculator
+services/   lo que está fuera del programa: model_client, archive_search, database, spending_tracker
+terminal, api, main, settings   por dónde se entra, y las claves
+```
+
+`case` no usa ninguna de las otras carpetas.
 
 ## 9. Patrones y principios
 

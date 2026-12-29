@@ -25,3 +25,4 @@ Se anota al cerrar cada fase, y al construir, por historia.
 | H1, «Todo encaja» | 3,5 | 2026-12-24 a 2026-12-26 | Medido antes de abrir la PR, con las revisiones y sus arreglos. No incluye el plan ni los pasos 1 y 2, que son del 2026-12-23. Incluye las explicaciones y dudas |
 | H2, «Lo que ve la detective» | 1,7 | 2026-12-26 a 2026-12-27 | Medido antes de abrir la PR, con las revisiones y sus arreglos. Incluye el plan, las explicaciones, y el cierre de H1 en GitHub |
 | H3, «Sus herramientas» | 3,3 | 2026-12-27 a 2026-12-28 | Medido antes de abrir la PR, con las revisiones y sus arreglos. Incluye el plan y las explicaciones. Es el total desde el 2026-12-24 menos H1 y H2 |
+| H4, «La detective decide» | 9,0 | 2026-12-28 a 2026-12-29 | Medido antes de abrir la PR, con las revisiones y sus arreglos. Incluye el plan, la explicación del código capa a capa y dos cambios en las skills. Es el total desde el 2026-12-24 menos H1, H2 y H3 |

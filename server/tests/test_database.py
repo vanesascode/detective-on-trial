@@ -1,6 +1,6 @@
 from conftest import TEST_SCHEMA
 
-from detective_on_trial.database import open_database
+from detective_on_trial.services.database import open_database
 
 
 def test_what_is_written_is_still_there_in_another_connection(database_url: str) -> None:

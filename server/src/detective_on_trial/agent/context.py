@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from detective_on_trial.case_reader import Evidence, Request, Situation, Suspect
+from detective_on_trial.case.case_reader import Evidence, Request, Situation, Suspect
 
 DAYS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 MONTHS = (
@@ -37,7 +37,7 @@ def build_context(situation: Situation) -> str:
             "# El caso",
             situation.summary,
             "# Petición",
-            _describe_request(situation.request),
+            describe_request(situation.request),
             "# Sospechosos",
             "\n".join(_describe_suspect(suspect) for suspect in situation.suspects),
             f"# Pruebas conocidas hasta ahora ({len(situation.evidence)})",
@@ -46,7 +46,7 @@ def build_context(situation: Situation) -> str:
     )
 
 
-def _describe_request(request: Request) -> str:
+def describe_request(request: Request) -> str:
     return "\n".join(
         [
             f"- Ahora es: {_format_moment(request.requested_at)}",

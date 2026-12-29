@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, TypeAdapter
 
-DATA = Path(__file__).parents[3] / "data"
+DATA = Path(__file__).parents[4] / "data"
 CASE = DATA / "cases" / "last_chime"
 
 OrderType = Literal["search", "read_documents", "detention"]

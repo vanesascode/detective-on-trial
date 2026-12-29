@@ -70,7 +70,7 @@ _search("El Cormorán")            función async
    ├─ open_archive()
    │     ├─ ¿están guardados los 30 datos? Si no, los guarda
    │     └─ arranca Qdrant                          ⏳ espera
-   ├─ search_archive() ──pregunta──► Qdrant         ⏳ espera
+   ├─ find_facts() ──pregunta──►     Qdrant         ⏳ espera
    │                   ◄──5 datos───
    └─ al salir del «async with», apaga Qdrant
    │
@@ -112,7 +112,7 @@ El comando tarda unos 3 segundos porque arranca Qdrant y carga el modelo pequeñ
 
 ### Dónde está
 
-- `server/src/detective_on_trial/archive_search.py`: arranca Qdrant, guarda los datos y busca.
+- `server/src/detective_on_trial/services/archive_search.py`: arranca Qdrant, guarda los datos y busca.
 - `server/src/detective_on_trial/terminal.py`: el comando `show-search`.
 - `server/tests/test_archive_search.py`: las pruebas, con el Qdrant de verdad.
 - Por qué Qdrant y no buscar por palabras: [ADR-002](../piloto-1/adr/ADR-002-archive-search.md).
