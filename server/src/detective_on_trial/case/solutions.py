@@ -1,7 +1,7 @@
 from pydantic import BaseModel, TypeAdapter
 
-from detective_on_trial.case_reader import CASE
-from detective_on_trial.hours_calculator import Step
+from detective_on_trial.case.case_reader import CASE
+from detective_on_trial.case.hours_calculator import Step
 
 
 class Solution(BaseModel):

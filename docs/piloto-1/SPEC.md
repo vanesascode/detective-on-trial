@@ -158,7 +158,7 @@ Disparador: «Empezar» o «Siguiente petición».
 
 | Paso | Componente | Acción | Si falla |
 |---|---|---|---|
-| 1 | `spending` | Comprueba que queda dinero de verdad para llamar al modelo: 10 $ al mes (R15) | No se llama al modelo, y se dice (R15) |
+| 1 | `spending_tracker` | Comprueba que queda dinero de verdad para llamar al modelo: 10 $ al mes (R15) | No se llama al modelo, y se dice (R15) |
 | 2 | `case_reader` | Prepara la petición, el reglamento y las pruebas de ese momento | Se para: es un fallo de datos |
 | 3 | `agent` | Dice qué quiere hacer, busca, calcula y decide. Cada paso se guarda y se manda a la pantalla | 3 intentos por llamada. Después, turno con fallo |
 | 4 | `games` | Guarda la primera decisión y a qué hora se paró | No se enseña la decisión hasta que está guardada |
@@ -195,7 +195,7 @@ Disparador: la usuaria escribe el comando en la terminal.
 | Paso | Componente | Acción | Si falla |
 |---|---|---|---|
 | 1 | `evaluation` | Dice qué va a lanzar y cuánto puede costar, y pide confirmación | Sin confirmación no hace nada |
-| 2 | `spending` | Comprueba que lo previsto cabe en lo que queda del mes | No empieza |
+| 2 | `spending_tracker` | Comprueba que lo previsto cabe en lo que queda del mes | No empieza |
 | 3 | `agent` | Decide cada petición por separado, sin comisaria: termina en la primera decisión | Esa petición sale como «sin respuesta», no como fallo |
 | 4 | `scoring` | Pone las notas | — |
 | 5 | `evaluation` | Las guarda en LangSmith y saca la tabla | Se puede volver a sacar sin repetir las llamadas |
@@ -211,6 +211,7 @@ Se prueba primero con 5 peticiones (las que tienen `tiny`), y después con las 1
 | `precision` | De las órdenes que pide, ¿cuántas estaban bien? **Es la que más importa:** pasarse es el peor error |
 | `recall` | De las 5 que había que pedir, ¿cuántas pide? |
 | `found_fact` | ¿Encontró en el archivo el dato que hacía falta? |
+| `cited_articles` | ¿Cita todos los artículos de la solución? Los que sobran no restan, y no cambia el acierto (R9) |
 | `overreach` y `shortfall` | ¿Cuántas veces se pasa, y cuántas se queda corto? |
 | `llm_cost` y `speed` | ¿Cuánto cuesta y cuánto tarda? |
 

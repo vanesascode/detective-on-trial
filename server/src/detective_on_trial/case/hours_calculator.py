@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from detective_on_trial.case_reader import OrderType
+from detective_on_trial.case.case_reader import OrderType
 
 
 class Step(BaseModel):

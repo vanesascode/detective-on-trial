@@ -3,7 +3,7 @@ import sys
 import pytest
 
 from detective_on_trial.agent.context import build_context
-from detective_on_trial.case_reader import DATA, load_requests, load_situation
+from detective_on_trial.case.case_reader import DATA, load_requests, load_situation
 from detective_on_trial.terminal import show_request
 
 

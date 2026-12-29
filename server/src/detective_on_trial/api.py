@@ -3,7 +3,7 @@ import logging
 import psycopg
 from fastapi import FastAPI, HTTPException
 
-from detective_on_trial.database import SCHEMA, open_database
+from detective_on_trial.services.database import SCHEMA, open_database
 
 DATABASE_UNAVAILABLE = (
     "No se puede conectar con la base de datos. Mire si el proyecto de Supabase está en pausa "

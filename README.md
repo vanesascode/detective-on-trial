@@ -2,7 +2,7 @@
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
 
-**En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y tres comandos para ver lo que recibirá la detective y probar sus dos herramientas.
+**En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y cuatro comandos: para ver lo que recibe la detective, probar sus dos herramientas y verla decidir una petición.
 
 ## Preparar el proyecto (una sola vez)
 
@@ -74,6 +74,20 @@ uv run show-search "El Cormorán"
 
 Enseña los 5 datos más parecidos por significado, aunque ninguno sirva. La primera vez descarga el buscador y su modelo, necesita internet y tarda más. Los datos se guardan en `server/qdrant_data`, que se puede borrar: se crea sola otra vez.
 
+## Ver a la detective decidir
+
+**Este comando gasta dinero:** menos de 1 céntimo por petición. Las peticiones 1 y 12, con `openai/gpt-6-luna`, costaron entre 0,0012 y 0,0020 dólares. Necesita el `.env` relleno. Desde la carpeta `server`, con el número de una petición, del 1 al 12:
+
+```powershell
+uv run show-decision 1
+```
+
+Enseña el dibujo del grafo y, después, lo que quiere hacer, lo que busca, lo que calcula y lo que decide, con el tiempo y el coste. No dice si ha acertado. Con `--model` se elige otro modelo: `uv run show-decision --help` enseña cuáles.
+
+Al llegar a 10 dólares en el mes, no llama a ningún modelo.
+
+Cada llamada se apunta en Supabase, en la tabla `model_calls`. Para verla en su web, en Table Editor, cambia el esquema `public` por `detective_on_trial`.
+
 ## Pasar las pruebas
 
 Las de la página, desde la carpeta `web`. No necesitan internet ni `.env`:
@@ -98,6 +112,10 @@ Para pasar solo una parte:
 | Que la detective no ve la solución ni pruebas futuras, sin tocar Supabase | `uv run pytest -v tests/test_agent_never_sees_the_solution.py` |
 | La calculadora de horas, sin tocar Supabase | `uv run pytest -v tests/test_hours_calculator.py` |
 | La búsqueda, con el Qdrant de verdad y sin tocar Supabase | `uv run pytest -v tests/test_archive_search.py` |
+| La conexión con el modelo, con respuestas inventadas y sin tocar Supabase | `uv run pytest -v tests/test_model_client.py` |
+| El tope de 10 $ al mes | `uv run pytest -v tests/test_spending_tracker.py` |
+| Los pasos de la detective, con un modelo inventado y sin tocar Supabase | `uv run pytest -v tests/test_graph.py` |
+| El comando `show-decision`, con un modelo inventado | `uv run pytest -v tests/test_show_decision.py` |
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 
@@ -124,6 +142,8 @@ uv run pyright
 | «Falta DATABASE_URL en .env», o el nombre de otra clave | Rellena esa clave en `.env` |
 | «No se puede conectar con la base de datos» | Si Supabase está en pausa, reactívalo en su web. Si no, revisa `DATABASE_URL` |
 | Al arrancar, un error dice que el puerto 8010 o el 5180 ya está en uso | El juego ya está abierto en otra terminal. Ciérralo allí con `Ctrl+C` y vuelve a arrancar |
+| «Falla la base de datos» | Mira el error que sale debajo. Si dice que una columna no existe, la tabla es de una versión anterior: bórrala en Supabase y se creará de nuevo. Si no, revisa `DATABASE_URL` |
+| «Ha fallado algo que no esperábamos» | Es un fallo del programa. Debajo sale el error recibido |
 | «El servidor no contesta» | Mira si el servidor está arrancado y si hay un error en su terminal. Después, recarga la página |
 | «No se ha podido buscar» | Si el buscador está abierto en otra terminal, ciérralo. La primera vez hace falta internet. Debajo sale el error recibido. Si dice «Connection closed», la causa está más arriba |
 | Fallan las pruebas de la base de datos y las de las claves pasan | Lo mismo: Supabase, internet o `DATABASE_URL` |

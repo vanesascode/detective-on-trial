@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import json
 import shutil
@@ -6,17 +7,20 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
 
+from anyio import BrokenResourceError, ClosedResourceError
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from mcp import ClientSession
 from mcp.types import TextContent
 
-from detective_on_trial.case_reader import load_archive
+from detective_on_trial.case.case_reader import load_archive
 
-DATABASE = Path(__file__).parents[2] / "qdrant_data"
+DATABASE = Path(__file__).parents[3] / "qdrant_data"
 RESULTS = 5
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 # Long enough for the first time, when the server and the embedding model are downloaded.
 TIMEOUT = timedelta(minutes=5)
+# A search takes about 0.02 seconds once the server is running.
+SEARCH_SECONDS = 5
 
 
 @asynccontextmanager
@@ -26,8 +30,14 @@ async def open_archive(database: Path = DATABASE) -> AsyncGenerator[ClientSessio
         yield session
 
 
-async def search_archive(session: ClientSession, query: str) -> list[str]:
-    answer = await _call(session, "qdrant-find", {"query": query})
+async def find_facts(session: ClientSession, query: str) -> list[str]:
+    try:
+        async with asyncio.timeout(SEARCH_SECONDS):
+            answer = await _call(session, "qdrant-find", {"query": query})
+    except TimeoutError as error:
+        raise RuntimeError(f"Qdrant has not answered in {SEARCH_SECONDS} seconds") from error
+    except (ClosedResourceError, BrokenResourceError) as error:
+        raise RuntimeError("Qdrant has closed the connection") from error
     if not answer:
         raise RuntimeError(f"Qdrant has no facts. Delete {DATABASE.name} to store them again")
     # The first entry repeats the query, which could be taken for a fact.

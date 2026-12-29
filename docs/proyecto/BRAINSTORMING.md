@@ -215,6 +215,17 @@ Se empieza con una sola aplicación, bien dividida por dentro (casos, órdenes, 
 | Contenedor (Docker) | Empaquetar el servidor y la página ya construida, para que funcionen igual en cualquier ordenador. El servidor entrega también la página: una sola dirección, sin proxy ni CORS | El juego se va a publicar (F8) |
 | CORS | Dejar que la página lea las respuestas de un servidor que está en otro dominio o puerto. Solo se da permiso a las direcciones propias, nunca a todas | La página y el servidor se publican en direcciones distintas, o la app de móvil llama al servidor. Si comparten dirección, no hace falta |
 
+### Si se cobra: que el tope de gasto no dependa de un solo contador
+
+Hoy hay respuestas rotas cuyo coste no se puede apuntar (`ARCHITECTURE.md`, «Coste que no se ve»). En un día normal es una parte pequeña del gasto. El riesgo es otro: si un proveedor pasa horas devolviendo respuestas rotas y las cobra, cada paso se repite 3 veces, nuestra tabla dice 0 y **el tope no salta**. Con muchos jugadores a la vez, solo se vería en la factura.
+
+| Protección | Para qué serviría aquí | Señal de que hace falta |
+| --- | --- | --- |
+| Límite de gasto en la clave de OpenRouter | Corta aunque falle nuestro contador | Desde ya: se pone en su web, sin código |
+| Aviso si suben de golpe las respuestas rotas | Enterarse en minutos, no con la factura | Juega gente que no es la usuaria |
+| Comparar cada día nuestra tabla con lo que ha cobrado OpenRouter | Ver cuánto se escapa de verdad | Se cobra por jugar |
+| Límite por jugador | Que una sola cuenta no agote el gasto de todos | Se cobra por jugar |
+
 ### MLOps: mantener la IA funcionando una vez publicada
 
 Este proyecto usa modelos ya hechos y no entrena ninguno, así que casi todo lo que toca es la rama llamada **LLMOps**. Lo que se aprende es lo mismo: versionar, medir, publicar y vigilar.
@@ -237,6 +248,7 @@ Para saber si aparece una señal hay que medir desde el principio: coste por par
 
 - **Alguien puede contar el final.** Es el precio de compartir los casos. ¿Basta con pedir que no se haga, o conviene cambiar algún detalle entre jugadores?
 - **Tamaño de los textos.** Si el reglamento cabe entero en una llamada, el RAG puede no mejorar nada. La evaluación por capas lo dirá.
+- **El máximo de 6 usos de herramientas puede ser un cuello de botella si el juego crece.** La petición 12 ya gasta 5: cuatro búsquedas y la calculadora. Con casos más largos o más herramientas, la detective podría quedarse sin calculadora y echar las cuentas de cabeza. Salidas posibles: subir el tope, contar aparte las búsquedas y la calculadora, o que una sola búsqueda admita varias preguntas. Las notas de H5 dirán si alguna de las 12 peticiones llega al tope.
 
 ## Preguntas para quien lo revise
 

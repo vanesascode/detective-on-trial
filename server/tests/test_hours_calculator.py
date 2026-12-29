@@ -2,8 +2,8 @@ import sys
 
 import pytest
 
-from detective_on_trial.hours_calculator import OrderHours, calculate_hours
-from detective_on_trial.solutions import load_solutions
+from detective_on_trial.case.hours_calculator import OrderHours, calculate_hours
+from detective_on_trial.case.solutions import load_solutions
 from detective_on_trial.terminal import show_hours
 
 

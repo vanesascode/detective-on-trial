@@ -1,6 +1,6 @@
 import pytest
 
-from detective_on_trial.case_reader import load_requests, load_situation
+from detective_on_trial.case.case_reader import load_requests, load_situation
 
 
 def evidence_ids(number: int) -> list[str]:

@@ -4,13 +4,17 @@ import sys
 from contextlib import nullcontext
 from functools import partial
 from pathlib import Path
+from typing import cast
 
+import anyio
 import pytest
+from mcp import ClientSession
 
-from detective_on_trial import archive_search, terminal
-from detective_on_trial.archive_search import open_archive, search_archive
-from detective_on_trial.case_reader import load_archive
-from detective_on_trial.solutions import load_solutions
+from detective_on_trial import terminal
+from detective_on_trial.case.case_reader import load_archive
+from detective_on_trial.case.solutions import load_solutions
+from detective_on_trial.services import archive_search
+from detective_on_trial.services.archive_search import find_facts, open_archive
 
 NEEDED_FACTS = sorted({need for solution in load_solutions() for need in solution.needs})
 
@@ -31,7 +35,7 @@ def found(database: Path) -> dict[str, list[str]]:
 def search_all(queries: list[str], database: Path) -> dict[str, list[str]]:
     async def search() -> dict[str, list[str]]:
         async with open_archive(database) as session:
-            return {query: await search_archive(session, query) for query in queries}
+            return {query: await find_facts(session, query) for query in queries}
 
     return asyncio.run(search())
 
@@ -117,7 +121,7 @@ def test_fails_when_the_stored_facts_are_lost(
     async def search() -> None:
         async with open_archive(without_facts) as session:
             with pytest.raises(RuntimeError, match="no facts"):
-                await search_archive(session, "pizza")
+                await find_facts(session, "pizza")
 
     asyncio.run(search())
 
@@ -148,3 +152,13 @@ def test_the_terminal_shows_the_error_when_it_cannot_search(
     message = capsys.readouterr().err
     assert "No se ha podido buscar" in message
     assert "FileNotFoundError('uvx')" in message
+
+
+@pytest.mark.parametrize("closed", [anyio.ClosedResourceError, anyio.BrokenResourceError])
+def test_a_search_with_the_server_closed_says_so(closed: type[Exception]) -> None:
+    class ClosedSession:
+        async def call_tool(self, _tool: str, _arguments: dict[str, str]) -> None:
+            raise closed
+
+    with pytest.raises(RuntimeError, match="Qdrant has closed the connection"):
+        asyncio.run(find_facts(cast(ClientSession, ClosedSession()), "pizza"))
