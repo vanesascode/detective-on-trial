@@ -135,16 +135,16 @@ En la atención al cliente de una tienda, para que un agente busque en los manua
 
 Tratar el modelo de embedding como una decisión propia desde el principio. Estaba escondido dentro de la decisión de usar Qdrant, con una prueba corta de dos modelos. Si falla él, el agente decide mal aunque el suyo sea bueno.
 
-### ¿Cómo busca tu agente un dato que no tiene, y qué pasa si busca mal?
+### ¿Cómo busca el agente un dato que no tiene, y qué pasa si busca mal?
 
 **En resumen:** Tiene una herramienta de búsqueda. Escribe lo que quiere saber, y mi código lo convierte en números con un modelo pequeño y le devuelve los cinco textos más parecidos por significado. El buscador nunca dice «no lo sé»: solo ordena por parecido. Si el agente pregunta mal, recibe cinco textos que no sirven y tiene que darse cuenta y buscar otra vez. Por eso mido dos cosas por separado: si el dato salió en la búsqueda y si después decidió bien. Así sé si falló el buscador o el agente.
 
 **Otras preguntas sobre esta pieza:**
 
-| Pregunta | Frase |
+| Pregunta | Respuesta |
 |---|---|
-| ¿Qué es un embedding? | «Una lista de números que representa el significado de un texto. Textos parecidos dan números parecidos» |
-| ¿Cómo elegiste el modelo de embedding? | «Empecé con uno pequeño que funcionó en una prueba corta. La elección final se mide con las búsquedas que hace el agente de verdad» |
-| ¿Qué es MCP? | «Una forma estándar de conectar herramientas con un agente. Mi código pide una herramienta por su nombre, sin saber cómo está hecha por dentro» |
-| ¿Por qué no le das todo el archivo al agente? | «Con 30 datos cabría. Con miles, no, y así he aprendido a buscar» |
-| ¿Puede el agente cambiar los datos? | «No. El buscador se abre en modo solo lectura, y la herramienta de guardar ni siquiera existe para él» |
+| ¿Qué es un embedding? | Una lista de números que representa el significado de un texto. Textos parecidos dan números parecidos |
+| ¿Cómo elegiste el modelo de embedding? | Empecé con uno pequeño que funcionó en una prueba corta. La elección final se mide con las búsquedas que hace el agente de verdad |
+| ¿Qué es MCP? | Una forma estándar de conectar herramientas con un agente. Mi código pide una herramienta por su nombre, sin saber cómo está hecha por dentro |
+| ¿Por qué no le das todo el archivo al agente? | Con 30 datos cabría. Con miles, no, y así he aprendido a buscar |
+| ¿Puede el agente cambiar los datos? | No. El buscador se abre en modo solo lectura, y la herramienta de guardar ni siquiera existe para él |

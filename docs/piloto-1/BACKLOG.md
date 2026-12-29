@@ -101,7 +101,6 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 | La primera búsqueda descarga el modelo que convierte el texto en números | H3 | Aceptarlo. En GitHub también se descarga y se busca de verdad (la usuaria, 2026-12-27) |
 | Al reconectarse la pantalla, los pasos pueden salir repetidos | H6 | Numerarlos y pedir solo los que faltan |
 | Supabase se pausa tras una semana sin uso | Todas | Aceptarlo: el error dice cómo reactivarlo |
-| No se sabe si las dos fotos se pueden publicar | Ninguna | Aceptarlo mientras el repositorio sea privado. Se resuelve antes de publicarlo |
 | `main` no está protegida: un push hecho a mano entra sin PR | Todas | Aceptado por la usuaria mientras el repositorio sea privado. Al publicarlo se activa la protección de ramas |
 
 ## Cortes

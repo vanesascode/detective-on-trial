@@ -299,12 +299,12 @@ Al escribir una prueba que vigila, empezar por lo peor que podría colarse: aqu�
 
 **Otras preguntas sobre esta pieza:**
 
-| Pregunta | Frase |
+| Pregunta | Respuesta |
 |---|---|
-| ¿Por qué no pasas el JSON directamente? | «Podría, pero entonces nadie comprueba los datos ni quita lo que el agente no debe ver. Además, elijo cómo se lo cuento» |
-| ¿Para qué sirve Pydantic? | «Para describir qué forma deben tener los datos y que se compruebe al leerlos. Si algo está mal, falla ahí y dice qué campo es» |
-| ¿Por qué no le dices al modelo que ignore las pruebas futuras? | «Porque podría no hacer caso. Lo que tiene que cumplirse siempre lo hace el código» |
-| ¿Cómo compruebas qué recibe el modelo? | «Con un comando que enseña el texto exacto, y con pruebas automáticas que lo revisan» |
-| ¿Cómo sabes que tu agente no hace trampa? | «La solución la lee un solo fichero, y una prueba falla si el agente lo usa, también a través de otro. La hice fallar a propósito para comprobarlo» |
-| ¿Cómo recuerda un agente la conversación? | «No la recuerda. El programa la guarda y se la vuelve a mandar en cada llamada» |
-| ¿Qué le das siempre y qué tiene que buscar? | «Lo corto que hace falta siempre va en el texto. Lo largo, o lo que hace falta a veces, se busca con una herramienta» |
+| ¿Por qué no pasas el JSON directamente? | Podría, pero entonces nadie comprueba los datos ni quita lo que el agente no debe ver. Además, elijo cómo se lo cuento |
+| ¿Para qué sirve Pydantic? | Para describir qué forma deben tener los datos y que se compruebe al leerlos. Si algo está mal, falla ahí y dice qué campo es |
+| ¿Por qué no le dices al modelo que ignore las pruebas futuras? | Porque podría no hacer caso. Lo que tiene que cumplirse siempre lo hace el código |
+| ¿Cómo compruebas qué recibe el modelo? | Con un comando que enseña el texto exacto, y con pruebas automáticas que lo revisan |
+| ¿Cómo sabes que el agente no hace trampa? | La solución la lee un solo fichero, y una prueba falla si el agente lo usa, también a través de otro. La hice fallar a propósito para comprobarlo |
+| ¿Cómo recuerda un agente la conversación? | No la recuerda. El programa la guarda y se la vuelve a mandar en cada llamada |
+| ¿Qué le das siempre y qué tiene que buscar? | Lo corto que hace falta siempre va en el texto. Lo largo, o lo que hace falta a veces, se busca con una herramienta |

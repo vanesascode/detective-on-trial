@@ -4,15 +4,13 @@ La construyen entre los dos: la usuaria y el agente que programa.
 
 ## Para qué es
 
-1. **Reunir ideas y ejemplos propios** que expliquen cómo se construye y se evalúa un agente.
-2. **Asentar lo aprendido:** pensar sobre lo que se ha hecho ayuda a entenderlo de verdad.
+1. **Asentar lo aprendido:** pensar sobre lo que se ha hecho ayuda a entenderlo de verdad.
+2. **Reunir ideas y ejemplos propios** que expliquen cómo se construye y se evalúa un agente.
 
 ## Qué hay
 
 - **Las piezas numeradas** (`01-`, `02-`…): lo aprendido en cada paso. Son para la usuaria.
 - **[`JUEGO-Y-EMPRESA.md`](JUEGO-Y-EMPRESA.md):** compara el juego con una aplicación de empresa. Se completa al final del piloto con lo mejor de las piezas, sobre todo con las respuestas a «¿en qué otro negocio serviría?».
-
-Antes de publicar el repositorio hay que decidir si las piezas se publican también.
 
 ## Cómo se hace
 

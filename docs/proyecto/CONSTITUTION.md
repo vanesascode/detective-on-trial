@@ -4,7 +4,7 @@ Fecha: 2026-12-23 · Responsable: la usuaria · Estado: aprobada por la usuaria 
 
 ## Propósito
 
-Que la usuaria entienda y sepa explicar cómo se construye y se evalúa un agente de IA, con un juego que es idea suya, y la divierte.
+Que la usuaria entienda y sepa explicar cómo se construye y se evalúa un agente de IA, con un juego que es idea suya y la divierte.
 
 ## Principios no negociables
 

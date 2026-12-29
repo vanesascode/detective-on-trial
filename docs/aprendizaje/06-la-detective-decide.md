@@ -385,18 +385,18 @@ En las devoluciones de una tienda: el agente lee la queja, busca el pedido y las
 
 Probar antes con el modelo de verdad. Con uno inventado, todo pasaba. Con el de verdad se vio en dos peticiones que preguntaba seis cosas en una sola búsqueda y se perdía un dato importante. Se arregló cambiando dos frases de la ficha de la herramienta, no el buscador.
 
-### ¿Qué decide el modelo y qué decide el código en tu agente, y por qué?
+### ¿Qué decide el modelo y qué decide el código en el agente, y por qué?
 
 **En resumen:** El modelo decide lo que exige entender: qué le falta saber, qué busca y si las pruebas bastan para pedir la orden. El código decide lo que tiene que cumplirse siempre: ejecuta las herramientas, hace las cuentas, no deja pasar de seis usos, repite solo el paso que falla y corta a los 60 segundos o al llegar al límite de gasto. Lo reparto así porque a un modelo se le puede pedir que cumpla una norma, pero no se le puede obligar. Si algo no puede fallar, va en el código.
 
 **Otras preguntas sobre esta pieza:**
 
-| Pregunta | Frase |
+| Pregunta | Respuesta |
 |---|---|
-| ¿Qué pasos da tu agente? | «Anuncia lo que quiere hacer, busca y calcula en bucle mientras le haga falta, y al final rellena un formulario con su decisión» |
-| ¿Por qué un grafo y no un agente ya hecho? | «Porque quería controlar el recorrido: un tope de herramientas, repetir solo el paso que falla y, más adelante, esperar a una persona» |
-| ¿El grafo hace que acierte más? | «No. Da control. Si acierta más o menos lo tengo que medir» |
-| ¿Qué es un *reducer*? | «La función que dice cómo juntar lo nuevo con lo que ya había en el estado. La mía añade los mensajes, para no perder la conversación» |
-| ¿Cómo evitas que el modelo vea algo que no debe? | «No se lo doy. La conexión va en el contexto, fuera de su vista, y una prueba revisa todo lo que recibe» |
-| ¿Cómo controlas el gasto? | «Apunto cada llamada con su coste y su paso, y paro al llegar al tope. Y recomiendo otro límite en el proveedor, que no depende de mi código» |
-| ¿Pruebas o evaluaciones? | «Las pruebas dicen si el código funciona. Las evaluaciones, cuánto acierta el modelo» |
+| ¿Qué pasos da el agente? | Anuncia lo que quiere hacer, busca y calcula en bucle mientras le haga falta, y al final rellena un formulario con su decisión |
+| ¿Por qué un grafo y no un agente ya hecho? | Porque quería controlar el recorrido: un tope de herramientas, repetir solo el paso que falla y, más adelante, esperar a una persona |
+| ¿El grafo hace que acierte más? | No. Da control. Si acierta más o menos lo tengo que medir |
+| ¿Qué es un *reducer*? | La función que dice cómo juntar lo nuevo con lo que ya había en el estado. La mía añade los mensajes, para no perder la conversación |
+| ¿Cómo evitas que el modelo vea algo que no debe? | No se lo doy. La conexión va en el contexto, fuera de su vista, y una prueba revisa todo lo que recibe |
+| ¿Cómo controlas el gasto? | Apunto cada llamada con su coste y su paso, y paro al llegar al tope. Y recomiendo otro límite en el proveedor, que no depende de mi código |
+| ¿Pruebas o evaluaciones? | Las pruebas dicen si el código funciona. Las evaluaciones, cuánto acierta el modelo |

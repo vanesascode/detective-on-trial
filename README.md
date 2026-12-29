@@ -2,6 +2,8 @@
 
 Juego en el que un agente de IA investiga un crimen ficticio y tú, la comisaria, decides si te fías de él.
 
+![Una comisaría de noche, con lluvia en las ventanas y detectives trabajando](docs/comisaria-noir-cover.jpeg)
+
 **En construcción.** De momento hay una página que dice si el juego está conectado con la base de datos, y cuatro comandos: para ver lo que recibe la detective, probar sus dos herramientas y verla decidir una petición.
 
 ## Preparar el proyecto (una sola vez)

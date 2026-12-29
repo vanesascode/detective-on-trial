@@ -161,11 +161,11 @@ Antes de crear un fichero, preguntar si existirá en producción o si lo exige u
 
 **Otras preguntas sobre esta pieza:**
 
-| Pregunta | Frase |
+| Pregunta | Respuesta |
 |---|---|
-| ¿Qué es CORS? | «El navegador no deja que una página lea lo que contesta otro origen. CORS es el permiso para hacerlo, y lo doy solo a los orígenes que lo necesitan» |
-| ¿Por qué no lo usas? | «Porque la página y la API comparten origen: mientras programo, con el proxy de Vite» |
-| ¿Cómo proteges las claves? | «Fuera del repositorio, y además cuido por dónde pueden escaparse: los errores de las pruebas, los registros y la red. Lo seguro va puesto por defecto, para no depender de acordarme» |
-| ¿Para qué sirve `sslmode=require`? | «Por defecto, Postgres intenta cifrar, pero si no puede, se conecta igual. Con `require` obligo a cifrar: si no se puede, no se conecta y la contraseña no llega a salir» |
-| ¿Por qué pytest? | «Las pruebas se leen casi como frases, y con *fixtures* y *parametrize* cubro muchos casos sin repetir código» |
-| ¿Y para probar a la detective? | «Pytest sirve cuando la respuesta correcta es siempre la misma. La detective puede contestar distinto cada vez, así que su acierto se mide aparte, con evaluaciones» |
+| ¿Qué es CORS? | El navegador no deja que una página lea lo que contesta otro origen. CORS es el permiso para hacerlo, y lo doy solo a los orígenes que lo necesitan |
+| ¿Por qué no lo usas? | Porque la página y la API comparten origen: mientras programo, con el proxy de Vite |
+| ¿Cómo proteges las claves? | Fuera del repositorio, y además cuido por dónde pueden escaparse: los errores de las pruebas, los registros y la red. Lo seguro va puesto por defecto, para no depender de acordarme |
+| ¿Para qué sirve `sslmode=require`? | Por defecto, Postgres intenta cifrar, pero si no puede, se conecta igual. Con `require` obligo a cifrar: si no se puede, no se conecta y la contraseña no llega a salir |
+| ¿Por qué pytest? | Las pruebas se leen casi como frases, y con *fixtures* y *parametrize* cubro muchos casos sin repetir código |
+| ¿Y para probar a la detective? | Pytest sirve cuando la respuesta correcta es siempre la misma. La detective puede contestar distinto cada vez, así que su acierto se mide aparte, con evaluaciones |

@@ -253,9 +253,7 @@ Si se descubre que el agente podía ver la solución, el piloto se para, y las n
 
 ## 8. Preguntas abiertas
 
-| Pregunta | Quién responde | Qué bloquea |
-|---|---|---|
-| ¿De dónde salen las dos fotos, y se pueden publicar? | Usuaria | Publicar el repositorio |
+Ninguna. Las dos fotos se pueden publicar (la usuaria, 2026-12-29).
 
 ## 9. Experiencia de usuario
 

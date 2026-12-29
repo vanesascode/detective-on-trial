@@ -7,7 +7,7 @@ Estado: borrador. Se completa al final del piloto 1, con resultados reales. Lo p
 Este documento muestra dos cosas:
 
 1. **Qué valor tiene el juego** comparado con una aplicación profesional de empresa: por dentro resuelve los mismos problemas.
-2. **Por qué lo que ha usado para crearlo le sirve a una empresa:** con las mismas skills y la misma forma de trabajar puede construir la infraestructura de IA que esa empresa necesite.
+2. **Por qué lo que se ha usado para crearlo sirve en una empresa:** con las mismas skills y la misma forma de trabajar se construye la infraestructura de IA que una empresa necesita.
 
 ## Qué pieza equivale a cuál
 
