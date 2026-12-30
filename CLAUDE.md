@@ -40,6 +40,7 @@ Lee solo lo que necesites para la tarea.
 - **Código:** en tramos pequeños. Tras cada uno, para, explícalo en llano, di qué pieza del playbook practica y a cuál de las 8 preguntas de `DISCOVERY.md` (sección 6) ayuda a responder, y haz una pregunta para comprobar que se entiende. No sigas hasta que ella lo diga.
 - **Aprendizaje:** al terminar una pieza, escribe su fichero como dice [`docs/aprendizaje/README.md`](docs/aprendizaje/README.md), y resúmeselo para que diga si falta algo.
 - **Idioma:** conversación y documentos en español llano; código, ficheros y campos en inglés.
+- **Vocabulario de IA:** el término internacional (de LangSmith, de LangChain o general) va entre paréntesis junto al nuestro: «las 12 peticiones con sus soluciones (el *dataset*)», «el modelo que convierte los textos en números (*embedding*)».
 - **Dinero:** no lances nada que llame a una API de pago o cree datos en LangSmith sin que lo pida. Escribe el código y dale el comando.
 - **Secretos:** no abras nunca un `.env`; usa `.env.example`.
 - **Git:** pregunta antes de crear o cambiar de rama y antes de cada commit o push. Pocos commits, y siempre con una PR que ella revisa y fusiona. Tras cada push, crea la PR o actualiza su descripción, y avisa si va a quedar atrasada respecto a `main`. Antes de decir en qué estado está algo, compruébalo en GitHub.

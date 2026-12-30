@@ -194,13 +194,13 @@ Disparador: la usuaria escribe el comando en la terminal.
 
 | Paso | Componente | Acción | Si falla |
 |---|---|---|---|
-| 1 | `evaluation` | Dice qué va a lanzar y cuánto puede costar, y pide confirmación | Sin confirmación no hace nada |
+| 1 | `evaluation` | Hace una llamada de prueba, dice qué va a lanzar y cuánto puede costar, y pide confirmación | Sin confirmación no lanza nada más |
 | 2 | `spending_tracker` | Comprueba que lo previsto cabe en lo que queda del mes | No empieza |
 | 3 | `agent` | Decide cada petición por separado, sin comisaria: termina en la primera decisión | Esa petición sale como «sin respuesta», no como fallo |
 | 4 | `scoring` | Pone las notas | — |
 | 5 | `evaluation` | Las guarda en LangSmith y saca la tabla | Se puede volver a sacar sin repetir las llamadas |
 
-Se prueba primero con 5 peticiones (las que tienen `tiny`), y después con las 12, tres veces por modelo.
+Se lanzan las 12 peticiones, tres veces por modelo.
 
 ### Las notas
 
@@ -208,7 +208,7 @@ Se prueba primero con 5 peticiones (las que tienen `tiny`), y después con las 1
 |---|---|
 | `accuracy` | ¿En cuántas acierta la decisión y las horas? |
 | `decision_accuracy` | ¿En cuántas acierta la decisión, sin mirar las horas? |
-| `precision` | De las órdenes que pide, ¿cuántas estaban bien? **Es la que más importa:** pasarse es el peor error |
+| `precision` | De las órdenes que pide, ¿cuántas había que pedir? No mira las horas. **Es la que más importa:** pasarse es el peor error |
 | `recall` | De las 5 que había que pedir, ¿cuántas pide? |
 | `found_fact` | ¿Encontró en el archivo el dato que hacía falta? |
 | `cited_articles` | ¿Cita todos los artículos de la solución? Los que sobran no restan, y no cambia el acierto (R9) |
@@ -217,7 +217,7 @@ Se prueba primero con 5 peticiones (las que tienen `tiny`), y después con las 1
 
 **Pasarse** es pedir una orden que no procede. **Quedarse corto** es no pedir una que sí. `[Propuesta]`
 
-**Qué modelo se usa para jugar** `[Propuesta]`: entre los que contestan en 15 segundos o menos en al menos 11 de cada 12 peticiones, el de mayor `precision`; si empatan, el de mayor `accuracy`; si siguen empatando, el más barato. Si uno acierta siempre, se elige otro, porque no habría nada que pillar.
+**Qué modelo se usa para jugar** (la usuaria, 2026-12-30): entre los que contestan en 15 segundos o menos en al menos 11 de cada 12 peticiones y no se pasan nunca (`precision` 1,00), el que falle más o menos una de cada 12, para que la comisaria tenga algo que pillar. Si empatan, el más barato. Hoy es `openai/gpt-6-luna` sin razonar (`none`): [ADR-006](adr/ADR-006-models.md).
 
 ## 6. Criterios de aceptación
 
@@ -245,8 +245,8 @@ Si se descubre que el agente podía ver la solución, el piloto se para, y las n
 
 ## 7. Requisitos no funcionales
 
-- **Coste:** 10 $ al mes como máximo. `[Propuesta]` Estimación: unos 0,05 $ por partida o por evaluación de 12 peticiones con cualquiera de los tres modelos. Se mide con la prueba corta.
-- **Tiempo:** que el agente piense en 15 segundos o menos es un objetivo, no algo que se pueda imponer (R14). Se consigue eligiendo un modelo rápido, con poco razonamiento (`low`) y pocas llamadas, y midiéndolo.
+- **Coste:** 10 dólares al mes como máximo. Medido en H5: una evaluación de 12 peticiones cuesta entre 0,01 y 0,04 dólares, según el modelo. Una partida se medirá al jugar.
+- **Tiempo:** que el agente piense en 15 segundos o menos es un objetivo, no algo que se pueda imponer (R14). Se consigue eligiendo un modelo rápido, que no razone antes de contestar (`none`) y con pocas llamadas, y midiéndolo.
 - **Medir el éxito:** la métrica principal no la puede medir el programa. Cada pregunta contestada se anota en `PILOT-LOG.md`, que crea `run-pilot`, con fecha, resultado y el trozo de código con el que se contrastó.
 - **Lo que se observa:** tiempos, coste, aciertos y errores que se escaparon quedan guardados en cada partida.
 - **Accesibilidad:** se juega entero con el teclado, y ningún aviso depende solo del color.

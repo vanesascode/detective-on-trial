@@ -40,11 +40,14 @@ class SpendingTracker:
         )
 
     def check_limit(self) -> None:
-        if self._spent_this_month() >= MONTHLY_LIMIT:
+        if self.remaining_this_month() <= 0:
             raise SpendingLimitError(
                 f"Se ha llegado al límite de este mes: {MONTHLY_LIMIT} $. "
                 "No se llama a ningún modelo hasta el mes que viene."
             )
+
+    def remaining_this_month(self) -> Decimal:
+        return MONTHLY_LIMIT - self._spent_this_month()
 
     def _spent_this_month(self) -> Decimal:
         [row] = self._connection.execute(

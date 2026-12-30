@@ -14,7 +14,7 @@ from detective_on_trial import terminal
 from detective_on_trial.case.case_reader import load_archive
 from detective_on_trial.case.solutions import load_solutions
 from detective_on_trial.services import archive_search
-from detective_on_trial.services.archive_search import find_facts, open_archive
+from detective_on_trial.services.archive_search import EMBEDDING_MODEL, find_facts, open_archive
 
 NEEDED_FACTS = sorted({need for solution in load_solutions() for need in solution.needs})
 
@@ -32,9 +32,11 @@ def found(database: Path) -> dict[str, list[str]]:
     return search_all([*load_archive(), *map(name_of, NEEDED_FACTS), "pizza", FAKE_FACT], database)
 
 
-def search_all(queries: list[str], database: Path) -> dict[str, list[str]]:
+def search_all(
+    queries: list[str], database: Path, embedding_model: str = EMBEDDING_MODEL
+) -> dict[str, list[str]]:
     async def search() -> dict[str, list[str]]:
-        async with open_archive(database) as session:
+        async with open_archive(database, embedding_model) as session:
             return {query: await find_facts(session, query) for query in queries}
 
     return asyncio.run(search())
@@ -77,7 +79,7 @@ def stored(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """The facts sent to an invented Qdrant, which stores nothing."""
     facts: list[str] = []
 
-    def start_server(database: Path, read_only: bool) -> nullcontext[None]:
+    def start_server(database: Path, embedding_model: str, read_only: bool) -> nullcontext[None]:
         database.mkdir(exist_ok=True)
         return nullcontext()
 
@@ -90,11 +92,10 @@ def stored(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 
 def test_stores_the_facts_again_only_when_the_embedding_model_changes(
-    stored: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    stored: list[str], tmp_path: Path
 ) -> None:
     for model, times_stored in (("one", 1), ("one", 1), ("another", 2)):
-        monkeypatch.setattr(archive_search, "EMBEDDING_MODEL", model)
-        search_all([], tmp_path / "qdrant_data")
+        search_all([], tmp_path / "qdrant_data", model)
         assert len(stored) == times_stored * len(load_archive())
 
 
@@ -124,6 +125,17 @@ def test_fails_when_the_stored_facts_are_lost(
                 await find_facts(session, "pizza")
 
     asyncio.run(search())
+
+
+def test_without_facts_it_names_the_two_folders_that_can_be_empty(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def find_nothing(session: None, tool: str, arguments: dict[str, str]) -> str:
+        return ""
+
+    monkeypatch.setattr(archive_search, "_call", find_nothing)
+    with pytest.raises(RuntimeError, match="qdrant_data, or qdrant_data_evaluation"):
+        asyncio.run(find_facts(cast(ClientSession, None), "pizza"))
 
 
 def test_the_terminal_shows_the_facts(

@@ -8,8 +8,8 @@
 __pycache__/
 *.pyc
 
-# Search database, made again from data/archive.json
-server/qdrant_data/
+# Search databases, made again from data/archive.json
+server/qdrant_data*/
 
 # Node
 node_modules/

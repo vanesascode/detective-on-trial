@@ -8,6 +8,7 @@ class Solution(BaseModel):
     request_id: str
     decision: str
     hours: int
+    articles: list[str]
     calculation: list[Step]
     reason: str
     missing: str | None

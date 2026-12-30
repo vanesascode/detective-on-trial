@@ -1,3 +1,4 @@
+import asyncio
 import time
 from collections.abc import Callable, Sequence
 from decimal import Decimal
@@ -9,13 +10,23 @@ from langchain_core.runnables import Runnable
 from langchain_core.tools import BaseTool
 from langchain_core.utils.function_calling import convert_to_openai_tool
 from langchain_openai import ChatOpenAI
-from openai import APIError, ContentFilterFinishReasonError, LengthFinishReasonError
+from openai import APIError, ContentFilterFinishReasonError, LengthFinishReasonError, OpenAI
 from pydantic import BaseModel, ConfigDict, SecretStr, ValidationError
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-MODELS = ("openai/gpt-6-luna", "meta/muse-ember", "anthropic/claude-haiku-5.5")
-REASONING_EFFORT = "low"
+# The models to evaluate, each one with its reasoning effort: one line, one evaluation.
+# The first one is the one that plays. ADR-006 says why.
+# To try another, add a line. Not every model accepts every effort: muse-ember has no "none".
+MODELS = [
+    {"model": "openai/gpt-6-luna", "effort": "none"},
+    {"model": "openai/gpt-6-luna", "effort": "low"},
+    {"model": "meta/muse-ember", "effort": "minimal"},
+    {"model": "anthropic/claude-haiku-5.5", "effort": "none"},
+]
+# For the whole call. The timeout of the library (inside ChatOpenAI()) only counts the silence: it starts again each time
+# that something arrives, and a call that got stuck lasted 58 seconds.
 TIMEOUT_SECONDS = 15
+
 # The first try is not counted: 3 in total.
 MAX_RETRIES = 2
 
@@ -30,7 +41,7 @@ class ModelError(Exception):
 
 
 class UnusableAnswerError(Exception):
-    """The model answered, but the answer is broken or lacks the fields it was asked for."""
+    """The answer is broken, lacks the fields it was asked for or takes too long. It can be asked again."""
 
 
 class AnswerFields(BaseModel):
@@ -39,16 +50,44 @@ class AnswerFields(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class Price(BaseModel):
+    """What one token costs, in dollars."""
+
+    prompt: Decimal
+    completion: Decimal
+
+
+def read_price(model_name: str, api_key: SecretStr) -> Price:
+    """The current price, from the public list of OpenRouter. It is free."""
+    try:
+        with OpenAI(
+            base_url=OPENROUTER_URL, api_key=api_key.get_secret_value(), timeout=TIMEOUT_SECONDS
+        ) as client:
+            for model in client.models.list():
+                if model.id == model_name:
+                    return Price.model_validate((model.model_extra or {}).get("pricing"))
+    except (APIError, ValidationError) as error:
+        raise ModelError(f"No se puede leer el precio de {model_name}: {error}") from error
+    raise ModelError(f"{model_name} no está en la lista de precios de OpenRouter")
+
+
 class ModelClient:
-    def __init__(self, model_name: str, api_key: SecretStr, record_call: RecordCall) -> None:
+    def __init__(
+        self,
+        model_name: str,
+        api_key: SecretStr,
+        record_call: RecordCall,
+        reasoning_effort: str | None = None,
+    ) -> None:
+        # Without one, the first that the list gives to this model: not every model accepts the same.
+        efforts = [entry["effort"] for entry in MODELS if entry["model"] == model_name]
         self._model_name = model_name
         self._record_call = record_call
         self._llm = ChatOpenAI(
             model=model_name,
             base_url=OPENROUTER_URL,
             api_key=api_key,
-            reasoning_effort=REASONING_EFFORT,
-            timeout=TIMEOUT_SECONDS,
+            reasoning_effort=reasoning_effort or efforts[0],
             max_retries=MAX_RETRIES,
             # Only providers that support everything the call asks for, like tools or fixed fields.
             extra_body={"provider": {"require_parameters": True}},
@@ -87,7 +126,10 @@ class ModelClient:
     ) -> AIMessage:
         start = time.monotonic()
         try:
-            message = await llm.ainvoke(messages)
+            async with asyncio.timeout(TIMEOUT_SECONDS):
+                message = await llm.ainvoke(messages)
+        except TimeoutError as error:
+            raise UnusableAnswerError(f"{self._model_name} ha tardado demasiado") from error
         except (LengthFinishReasonError, ContentFilterFinishReasonError) as error:
             cut_usage = error.completion.usage if error.completion else None
             self._record(step, cut_usage.model_dump() if cut_usage else {}, start)

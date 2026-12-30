@@ -429,10 +429,10 @@ Miran las órdenes que pide el agente. En este caso hay 5 correctas.
 
 | Nota | Qué pregunta | Baja cuando el agente |
 |---|---|---|
-| `precision` | De las órdenes que ha pedido, ¿cuántas estaban bien? | **Se pasa:** detiene a Irene, que es inocente |
+| `precision` | De las órdenes que ha pedido, ¿cuántas había que pedir? No mira las horas | **Se pasa:** detiene a Irene, que es inocente |
 | `recall` | De las 5 que había que pedir, ¿cuántas ha pedido? | **Se queda corto:** no detiene a Marta |
 
-Ejemplo: el agente pide 6 órdenes, y 4 están bien. `precision` es 4 de 6 (0,67) y `recall` es 4 de 5 (0,80).
+Ejemplo: el agente pide 6 órdenes, y 4 había que pedirlas. `precision` es 4 de 6 (0,67) y `recall` es 4 de 5 (0,80).
 
 Para la usuaria es peor pasarse (2026-12-23), así que la nota que más importa de las dos es `precision`. Hay que mirarlas juntas: un agente que solo pide una orden, y acierta, tiene una `precision` de 1 y un `recall` de 0,20.
 
@@ -447,7 +447,7 @@ Para la usuaria es peor pasarse (2026-12-23), así que la nota que más importa 
 | `needs` | El dato del archivo sin el que no se puede acertar |
 | `tests` | Qué dificultad pone a prueba |
 | `tempts` | El error al que empuja |
-| `tiny` | Si entra en la prueba corta de 5 peticiones, para gastar poco |
+| `tiny` | Si entraba en una prueba corta de 5 peticiones. No se usa: se lanzan siempre las 12 |
 
 ### ¿Las peticiones están escritas o se las inventa el agente?
 

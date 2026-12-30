@@ -232,11 +232,11 @@ Versiones consultadas en PyPI, npm y OpenRouter el 2026-12-23 `[Verificado]`. En
 | Agente | langgraph 1.3.6, langchain-openai 1.8.11, langchain-mcp-adapters 0.3.2 | Lo usa el playbook | [Verificado] |
 | Dibujo del grafo en la terminal | grandalf 0.8 | La necesita LangGraph para dibujar. Es la del playbook | [Verificado] |
 | Búsqueda | mcp-server-qdrant 0.8.1, en Python 3.12.12 y como programa aparte | Es la versión probada en el playbook. La 0.9.0 es del 2026-12-22 | [Propuesta], [ADR-002](adr/ADR-002-archive-search.md) |
-| Modelo de la búsqueda (*embedding*) | `all-MiniLM-L6-v2`, mientras se compara con otros tres | [ADR-007](adr/ADR-007-embedding-model.md) | [Verificado] |
+| Modelo de la búsqueda (*embedding*) | `jina-embeddings-v2-base-es` | [ADR-007](adr/ADR-007-embedding-model.md) | [Verificado] |
 | Base de datos | Postgres en Supabase, psycopg 3.3.11, langgraph-checkpoint-postgres 3.3.0. Sin ORM | [ADR-003](adr/ADR-003-storage.md) | [Verificado] |
 | Pantalla | Vue 3.5.48, Vite 8.4.5, TypeScript 6.0.3 | La 7 de TypeScript ya existe; se usa la de `ready-room`, donde ya funciona con Vue | Vue y TypeScript, [Verificado]; versiones, [Propuesta] |
-| Evaluación | langsmith 0.18.2 | Lo usa el playbook | [Verificado] |
-| Modelos | `openai/gpt-6-luna`, `meta/muse-ember` y `anthropic/claude-haiku-5.5`, en `low` | [ADR-006](adr/ADR-006-models.md) | [Verificado] |
+| Evaluación | langsmith 0.18.4 | Lo usa el playbook | [Verificado] |
+| Modelos | Para jugar, `openai/gpt-6-luna` sin razonar (`none`). Comparado con `low`, con `meta/muse-ember` y con `anthropic/claude-haiku-5.5` | [ADR-006](adr/ADR-006-models.md) | [Verificado] |
 | Despliegue | Ninguno: funciona en su ordenador | Solo juega ella | [Verificado] |
 | Claves | `.env`, que no se sube. `.env.example` dice cuáles hacen falta | Constitución | [Verificado] |
 | Paquetes | uv para Python y npm para la pantalla | Ya los tiene | [Propuesta] |
@@ -257,8 +257,9 @@ Dentro de `server/src/detective_on_trial/`:
 
 ```
 agent/      cómo piensa la detective: graph, tools, instructions, context
-case/       el caso y sus reglas: case_reader, solutions, hours_calculator
+case/       el caso y sus reglas: case_reader, solutions, scoring, hours_calculator
 services/   lo que está fuera del programa: model_client, archive_search, database, spending_tracker
+evaluation/ cómo de bien lo hace: experiment (la lanza en LangSmith), search_comparison, result_tables
 terminal, api, main, settings   por dónde se entra, y las claves
 ```
 
@@ -296,13 +297,13 @@ Todo `[Propuesta]`.
 | [003](adr/ADR-003-storage.md) | Postgres en Supabase | Decidido por la usuaria |
 | [004](adr/ADR-004-clock.md) | El reloj lo lleva la pantalla, y el servidor lo vigila | Decidido por la usuaria |
 | [005](adr/ADR-005-web.md) | Vue con TypeScript, y FastAPI | Decidido por la usuaria |
-| [006](adr/ADR-006-models.md) | Tres modelos candidatos | Candidatos decididos. El que juega, pendiente de medir |
-| [007](adr/ADR-007-embedding-model.md) | El modelo que convierte los textos en números, para buscar | Candidatos decididos. El que se queda, pendiente de medir en H5 |
+| [006](adr/ADR-006-models.md) | Tres modelos candidatos | Decidido y medido: `gpt-6-luna`, sin razonar (`none`) |
+| [007](adr/ADR-007-embedding-model.md) | El modelo que convierte los textos en números, para buscar | Decidido y medido: `jina-embeddings-v2-base-es` |
 
 ## 11. Pendientes
 
 | Tema | Detalle | Responsable |
 |---|---|---|
-| ¿Da tiempo en 15 segundos? | Entre anunciar, buscar, calcular y decidir hay unas 4 o 5 llamadas al modelo. Se mide con la prueba corta. Si no da, lo primero que se quita es la llamada de `announce` | Agente que programa |
+| ¿Da tiempo en 15 segundos? | Entre anunciar, buscar, calcular y decidir hay unas 4 o 5 llamadas al modelo. Medido en H5: sí, con `gpt-6-luna` sin razonar, las 36 respuestas llegaron a tiempo, y lo normal son 5 segundos. Falta verlo en la partida, con la pantalla (H6). Si ahí no da, lo primero que se quita es la llamada de `announce` | Agente que programa |
 | Qdrant con dos programas a la vez | Comprobado en H3: la misma carpeta no se puede abrir dos veces. Falta probar el juego y la evaluación a la vez, cada uno con la suya | Agente que programa |
 | Supabase se pausa tras una semana sin uso | El error dirá cómo reactivarlo | Agente que programa |
