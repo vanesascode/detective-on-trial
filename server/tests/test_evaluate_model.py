@@ -341,3 +341,24 @@ def test_says_which_requests_were_corrected_in_langsmith(
     terminal.evaluate_model()
     output = capsys.readouterr().out
     assert "Corregidas en LangSmith: REQ-11, REQ-12." in output
+
+
+def test_what_a_game_spends_at_the_same_time_is_not_counted(
+    connection: psycopg.Connection[DictRow],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def connect(
+        name: str, _api_key: SecretStr, record_call: RecordCall, reasoning_effort: str
+    ) -> FakeModel:
+        record_call("count_tokens", name, Decimal("0.002"), 1.5)
+        return fake_model(REFERENCE_TOKENS)
+
+    def play_and_say_no(_question: str) -> str:
+        spend(connection, "1")
+        return "n"
+
+    monkeypatch.setattr(terminal, "ModelClient", connect)
+    monkeypatch.setattr("builtins.input", play_and_say_no)
+    terminal.evaluate_model()
+    assert "Gastado: 0,0020 $" in capsys.readouterr().out

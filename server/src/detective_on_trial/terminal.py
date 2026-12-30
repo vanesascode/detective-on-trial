@@ -219,7 +219,6 @@ def evaluate_model() -> None:
         with open_database(settings.database_url.get_secret_value()) as connection:
             spending_tracker = SpendingTracker(connection, "evaluation")
             spending_tracker.check_limit()
-            remaining = spending_tracker.remaining_this_month()
             price = read_price(options.model, settings.openrouter_api_key)
             create_model = partial(
                 ModelClient,
@@ -244,8 +243,7 @@ def evaluate_model() -> None:
                 show_report(result)
                 print(f"Notas en LangSmith: {result.address}")
             finally:
-                spent = remaining - spending_tracker.remaining_this_month()
-                print(f"Gastado: {_format_cost([spent])}")
+                print(f"Gastado: {_format_cost([spending_tracker.spent])}")
     except (SettingsError, SpendingLimitError, *MODEL_ERRORS) as error:
         parser.exit(1, f"{error}\n")
     except psycopg.Error as error:

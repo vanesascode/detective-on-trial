@@ -19,6 +19,8 @@ class SpendingTracker:
     def __init__(self, connection: Connection[DictRow], source: Source) -> None:
         self._connection = connection
         self._source = source
+        # Only with this tracker: the table also has what others spend at the same time.
+        self.spent = Decimal(0)
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS model_calls (
@@ -34,6 +36,8 @@ class SpendingTracker:
         )
 
     def record_call(self, step: str, model_name: str, cost: Decimal, seconds: float) -> None:
+        # First, so that a call that cannot be saved still counts as spent.
+        self.spent += cost
         self._connection.execute(
             "INSERT INTO model_calls (source, step, model, cost, seconds) VALUES (%s, %s, %s, %s, %s)",
             (self._source, step, model_name, cost, seconds),

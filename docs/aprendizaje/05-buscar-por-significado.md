@@ -38,7 +38,7 @@ LLM los lee ◄───────────── nuestro código ◄──
 
 ### Dónde está el modelo pequeño
 
-Es un fichero de unos 87 MB. Se descarga de internet la primera vez y **se queda guardado en el disco**. Al buscar, se carga en la memoria del ordenador, y se libera al cerrar el buscador. No se paga, y los textos no salen del ordenador.
+Es un fichero de unos 615 MB. Se descarga de internet la primera vez y **se queda guardado en el disco**. Al buscar, se carga en la memoria del ordenador, y se libera al cerrar el buscador. No se paga, y los textos no salen del ordenador.
 
 **Tiene que ser el mismo modelo al guardar y al buscar.** Cada modelo hace los números a su manera: con dos distintos, compararlos no tendría sentido.
 

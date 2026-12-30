@@ -185,7 +185,7 @@ claude-haiku-5.5    ...
 
 ### Suposiciones que quiero que veas antes de aprobar
 
-1. Para el «puede costar hasta» cuento 0,01 dólares por petición, 5 veces lo más caro que hemos visto. Con ese tope, todo H5 serían 1,20 dólares como mucho. Si algún modelo se acerca, lo subo.
+1. Para el «puede costar hasta» cuento 0,01 dólares por petición, 5 veces lo más caro que hemos visto. Con ese tope, todo H5 serían 1,20 dólares como mucho. Si algún modelo se acerca, lo subo. **Cambiado el 2026-12-30:** ya no hay un tope fijo. El coste sale del precio de cada modelo y de una llamada de prueba.
 2. **Desde la primera evaluación, las 12 peticiones y sus soluciones no se tocan** (`PILOT-BRIEF.md`). Si hay que corregir una, se repiten todas las evaluaciones.
 3. Las instrucciones de la detective tampoco cambian durante H5. Si falla, ese fallo es justo lo que quien juega tiene que pillar.
 4. Las soluciones se suben a LangSmith, a tu cuenta. Todo es inventado, y la detective no lee nada de allí.
@@ -249,4 +249,5 @@ Propongo revisar el código del tramo 1 antes del paso 5, que es el que más gas
 - 2026-12-30: la usuaria pide que el margen de coste tenga en cuenta que cada modelo corta el texto en fichas a su manera. `evaluate-model` hace una llamada de prueba antes de pedir confirmación (gasta menos de una décima de céntimo) y ajusta el margen comparando con Haiku.
 - 2026-12-30: revisión de código de los pasos 1 a 5, con un agente nuevo: 7 hallazgos (1 grave, 2 medianos, 4 leves). El grave: `compare-models` y `compare-searches` solo habrían visto las evaluaciones de las últimas 24 horas. La usuaria pide arreglar los siete. Queda sin arreglo posible que una llamada cortada por tardar no se apunte en el gasto, porque OpenRouter no dice su precio. Dos pruebas de `test_model_comparison.py` cambian, porque una evaluación a medias ya no cuenta.
 - 2026-12-30: revisión crítica, con otro agente nuevo: 5 problemas, y la usuaria pide arreglar los cinco. Las peticiones corregidas se actualizan en LangSmith y se avisa; una evaluación cuenta si se contestó al menos la mitad; el informe dice por qué no hubo respuesta; un fallo de LangSmith ya no culpa a la búsqueda; y los textos ya no dicen que contestar `n` es gratis.
+- 2026-12-30: PR #15 abierta. CodeRabbit deja 6 comentarios. Arreglados tres: el tamaño del buscador en la ficha 05, el coste de este plan, y «Gastado», que ya solo suma las llamadas de esa evaluación. En los otros tres el código no cambia: la confirmación después de la llamada de prueba, el límite del mes por petición (`DECISIONES.md`) y las llamadas cortadas en `show-decision`, que no se avisan.
 - 2026-12-29: H4 cerrada y publicada en el repositorio público. Plan de H5 escrito, pendiente de aprobación. Los precios de los tres modelos siguen igual que en el ADR-006 (OpenRouter, 2026-12-29).
