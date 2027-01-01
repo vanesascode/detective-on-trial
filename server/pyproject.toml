@@ -10,6 +10,7 @@ dependencies = [
     "langchain-mcp-adapters>=0.3.2",
     "langchain-openai>=1.8.11",
     "langgraph>=1.3.6",
+    "langsmith>=0.18.4",
     "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -22,6 +23,9 @@ show-request = "detective_on_trial.terminal:show_request"
 show-hours = "detective_on_trial.terminal:show_hours"
 show-search = "detective_on_trial.terminal:show_search"
 show-decision = "detective_on_trial.terminal:show_decision"
+evaluate-model = "detective_on_trial.terminal:evaluate_model"
+compare-searches = "detective_on_trial.terminal:compare_searches"
+compare-models = "detective_on_trial.terminal:compare_models"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

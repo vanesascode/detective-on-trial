@@ -237,6 +237,8 @@ Este proyecto usa modelos ya hechos y no entrena ninguno, así que casi todo lo 
 | Publicar poco a poco y poder volver atrás | Probar un agente nuevo con pocas partidas antes que con todas | Juega gente que no es la usuaria |
 | Vigilar en producción | Ver aciertos, coste, tiempo de respuesta y errores, con avisos | Juega gente que no es la usuaria |
 | Repetir la evaluación cada cierto tiempo | Detectar que un proveedor ha cambiado el modelo sin avisar | El agente depende de un modelo que no controlamos |
+| Probar los modelos nuevos cada pocos meses, con las mismas peticiones | Elegir siempre entre los que nadie supera a la vez en aciertos y en precio (*Pareto frontier*), dentro del presupuesto. Cómo se hace: [`07-comparar-modelos.md`](../aprendizaje/07-comparar-modelos.md#comparar-varios-modelos) | Sale un modelo interesante, o han pasado unos tres meses |
+| Peticiones más difíciles | Que la detective falle lo justo para que el juego enganche, también con modelos mejores | Los modelos aciertan casi todo |
 | Convertir los fallos reales en casos de prueba | Que cada error encontrado al jugar no se repita | Hay partidas de otras personas, con su permiso |
 | Entrenar o ajustar un modelo propio | Aprender MLOps completo: datos, entrenamiento, registro de modelos y despliegue. Por ejemplo, un modelo pequeño que haga la tarea más barato | Hay cientos de decisiones corregidas y los modelos normales salen caros o lentos |
 

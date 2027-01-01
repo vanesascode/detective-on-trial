@@ -20,7 +20,7 @@ Condiciones del brief, a cargo de la usuaria:
 
 Sin fechas ni horas comprometidas: la disponibilidad cambia cada semana. Llevaba 5,3 horas medidas al terminar el diseño. A las 45 se para a mirar si compensa seguir igual; no es un límite ([`HORAS.md`](../proyecto/HORAS.md)).
 
-Los tamaños comparan unas historias con otras: **S** pequeña, **M** media, **L** grande. No se dan horas porque aún no hay medidas de este proyecto. Al cerrar el bloque 1 se calculan con las reales.
+Los tamaños comparan unas historias con otras: **S** pequeña, **M** media, **L** grande. Medido en el bloque 1: una S son unas 2 horas; una M, unas 3,5; y una L, unas 8. Con esas medidas, a los bloques 2 y 3 les quedan unas 35 horas, y el piloto acabaría en unas 65. El aviso de las 45 llegaría en el bloque 2.
 
 ## Definición de hecho
 
@@ -57,7 +57,7 @@ No se empieza el bloque siguiente hasta que ella lo diga. Esto es práctica: las
 | H2 | **Lo que ve la detective.** Como usuaria quiero ver en la terminal qué recibe el agente en cada petición, para comprobar que no ve la solución | A1, A2 | H1 | S | [#2](https://github.com/vanesascode/detective-on-trial/issues/2) |
 | H3 | **Sus herramientas.** Como usuaria quiero buscar en el archivo y calcular horas desde la terminal, para ver qué encuentra y cómo sale la cuenta | R12: cada búsqueda devuelve 5 datos. El ejemplo de Marta da 67 horas, con sus pasos | H1 | M | [#3](https://github.com/vanesascode/detective-on-trial/issues/3) |
 | H4 | **La detective decide.** Como usuaria quiero pedirle una petición en la terminal y ver sus pasos y su decisión, para entender cómo piensa | A12 en la terminal. Usa las herramientas 6 veces como máximo | H2, H3 | L | [#4](https://github.com/vanesascode/detective-on-trial/issues/4) |
-| H5 | **Comparar modelos.** Como usuaria quiero evaluar los tres modelos y ver sus notas en LangSmith, para saber cuánto fallan y elegir con cuál se juega | A9 (la nota), A12 en la evaluación, A13, A15. Pide confirmación antes de gastar. Antes de las 12 peticiones, se comparan los 4 modelos de búsqueda ([ADR-007](adr/ADR-007-embedding-model.md)) | H4 | L | [#5](https://github.com/vanesascode/detective-on-trial/issues/5) |
+| H5 | **Comparar modelos.** Como usuaria quiero evaluar los tres modelos y ver sus notas en LangSmith, para saber cuánto fallan y elegir con cuál se juega | A9 (la nota), A12 en la evaluación, A13, A15. Pide confirmación antes de gastar. Antes de las 12 peticiones, se comparan los 3 modelos de búsqueda ([ADR-007](adr/ADR-007-embedding-model.md)) | H4 | L | [#5](https://github.com/vanesascode/detective-on-trial/issues/5) |
 | H6 | **Verla pensar.** Como comisaria quiero empezar una partida y ver en directo los pasos de la detective, para seguir su razonamiento | R11, R14, R16, R17, R18, y A12 en la pantalla | H5 | L | [#6](https://github.com/vanesascode/detective-on-trial/issues/6) |
 | H7 | **Decidir a tiempo.** Como comisaria quiero contestar «Adelante» o dejar que pasen 15 segundos, para decidir si me fío | A3, A4, A7 | H6 | M | [#7](https://github.com/vanesascode/detective-on-trial/issues/7) |
 | H8 | **La evaluación.** Como comisaria quiero ver los dos sellos y la explicación al terminar el turno, para entender quién acertó | A9 (el texto), A10, y A14 en las dos combinaciones en que no la para | H7 | M | [#8](https://github.com/vanesascode/detective-on-trial/issues/8) |
@@ -79,7 +79,7 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 | H2 | 1. Leer el caso y filtrar las pruebas por fecha. 2. Preparar lo que recibe el agente y enseñarlo. 3. Leer la solución aparte, con la prueba que impide usarla desde `agent` | 1. En la petición 1 no sale el informe de huellas. 2. Se leen las 12. 3. A1 y A2 |
 | H3 | 1. Calculadora. 2. Crear la base de datos de búsqueda desde `archive.json`. 3. Buscar a través de MCP | 1. Un ejemplo por tipo de orden. 2. Hay 30 datos. 3. «El Cormorán» encuentra el barco |
 | H4 | 1. Llamar al modelo, reintentar y apuntar el coste. 2. Tope de 10 $. 3. Grafo con `announce`, `agent`, `tools` y `decide`. 4. Comando para una petición | 1 a 3. Con un modelo inventado. 4. Lo lanza la usuaria: es la primera vez que se gasta. Además, A1 se comprueba en todo lo que recibe el modelo: también en las instrucciones y en lo que devuelven las herramientas. Y dos cosas del buscador que deja H3: los 3 intentos de `ARCHITECTURE.md`, sección 6, y una espera menor que los 60 segundos de R14, porque ahora es de 5 minutos para dar tiempo a la primera descarga |
-| H5 | 1. Notas, con la de los artículos (`cited_articles`) aparte del acierto. 2. Peticiones en LangSmith. 3. Comando con coste previsto y confirmación. 4. Comparar los 4 modelos de búsqueda con lo que buscó la detective. 5. Tabla que compara los modelos del agente | 1. A9 y A15. Además, una respuesta con la decisión y las horas bien, pero sin REG-09, cuenta como acierto y falla en `cited_articles`. 2 y 3. Con servicios inventados. 4. La usuaria lanza 5 peticiones; con esas búsquedas se mide gratis y se elige uno. 5. La usuaria lanza las 12, tres veces por modelo |
+| H5 | 1. Notas, con la de los artículos (`cited_articles`) aparte del acierto. 2. Peticiones en LangSmith. 3. Comando con coste previsto y confirmación. 4. Comparar los 3 modelos de búsqueda con lo que buscó la detective. 5. Tabla que compara los modelos del agente | 1. A9 y A15. Además, una respuesta con la decisión y las horas bien, pero sin REG-09, cuenta como acierto y falla en `cited_articles`. 2 y 3. Con servicios inventados. 4. La usuaria lanza las 12 una vez; con esas búsquedas se mide gratis y se elige uno. 5. La usuaria lanza las 12, tres veces por modelo |
 | H6 | 1. Guardar partida, turno y pasos. 2. Mandar los pasos en directo. 3. Inicio y chat, con el rótulo de la fecha y las novedades antes de cada petición: hay que escribir una frase por prueba, y las revisa la usuaria. 4. Globo, con las horas explicadas y los avisos de tardanza | 1. Se leen de la base de datos. 2. Llegan en orden y sin repetirse. 3 y 4. En el navegador, con respuestas inventadas |
 | H7 | 1. Parar el grafo y llevar a cabo la orden. 2. Aceptar una sola respuesta. 3. Reloj y botones | 1. A3. 2. A4 y A7. 3. En el navegador |
 | H8 | 1. Texto y sellos cuando no la para. 2. Mandar la solución solo con el turno cerrado. 3. Panel de la evaluación | 1. A14. 2. A10. 3. En el navegador |
@@ -93,15 +93,14 @@ Se ajustan al empezar cada una. Si una historia pasa de unas 400 líneas de camb
 
 | Riesgo | Historias | Salida recomendada |
 |---|---|---|
-| Los tres modelos aciertan siempre: no hay nada que pillar | H5 | Parar en el bloque 1 y decidirlo con las notas delante. No se prepara nada antes |
-| La detective tarda más de 15 segundos: son 4 o 5 llamadas | H5, H6 | Medir en H5. Si no llega, quitar primero la llamada de `announce`, como dice `ARCHITECTURE.md`, y volver a medir |
+| Los tres modelos aciertan siempre: no hay nada que pillar | H5 | No ha pasado: Ember acierta las 36, pero Luna sin razonar falla más o menos una de cada 12, y es la que juega |
+| La detective tarda más de 15 segundos: son 4 o 5 llamadas | H5, H6 | Medido en H5: Luna sin razonar contesta en unos 5 segundos, y las 36 a tiempo. Falta verlo en la partida (H6). Si ahí no llega, quitar primero la llamada de `announce`, como dice `ARCHITECTURE.md`, y volver a medir |
 | Guardar cada paso en Supabase añade espera que la evaluación no mide, porque allí se guarda en memoria | H6 | Medir una petición real al terminar H6 |
 | En Windows, la base de datos y el buscador pueden pedir modos distintos de funcionar si se usan a la vez de forma asíncrona | H1, H3, H6 | Usar la conexión normal de Postgres, como el playbook, y comprobar en H3 que las dos funcionan en el mismo programa |
 | Las pruebas de «nada se hace dos veces» necesitan un Postgres de verdad | H1, H7, H11 | En GitHub, uno temporal que se borra al terminar. En su ordenador, un esquema de pruebas aparte en Supabase |
 | La primera búsqueda descarga el modelo que convierte el texto en números | H3 | Aceptarlo. En GitHub también se descarga y se busca de verdad (la usuaria, 2026-12-27) |
 | Al reconectarse la pantalla, los pasos pueden salir repetidos | H6 | Numerarlos y pedir solo los que faltan |
 | Supabase se pausa tras una semana sin uso | Todas | Aceptarlo: el error dice cómo reactivarlo |
-| `main` no está protegida: un push hecho a mano entra sin PR | Todas | Aceptado por la usuaria mientras el repositorio sea privado. Al publicarlo se activa la protección de ramas |
 
 ## Cortes
 
@@ -111,6 +110,6 @@ Ninguno. Todo lo de la spec tiene historia.
 
 | Bloque | Revisión | Aprendizaje: qué explica ya y qué falta | Qué funcionó | Qué no | Qué cambiar | Horas |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | H1 a H5 cumplen sus criterios. La detective falla lo suficiente, le bastan 15 segundos y juega `gpt-6-luna` sin razonar. En H5, las pruebas a mano salen bien y falta la del día siguiente ([guion](review/h5-revision-manual.md)) | | | | | 24,5 (H1 a H5) |
 | 2 | | | | | | |
 | 3 | | | | | | |

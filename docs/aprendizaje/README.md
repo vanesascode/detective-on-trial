@@ -54,5 +54,6 @@ Fecha: <AAAA-MM-DD> · Preguntas de DISCOVERY.md a las que ayuda: <números>
 | 04   | [De los datos al agente: JSON, objetos y texto](04-de-los-datos-al-agente.md)      | Escrita                              |
 | 05   | [Buscar por significado: Qdrant](05-buscar-por-significado.md)                     | Escrita                              |
 | 06   | [La detective decide](06-la-detective-decide.md)                                   | Escrita                              |
+| 07   | [Comparar modelos](07-comparar-modelos.md)                                         | Escrita                              |
 
 Se añaden según se construyen.

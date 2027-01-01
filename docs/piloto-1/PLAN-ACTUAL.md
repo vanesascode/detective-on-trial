@@ -1,241 +1,253 @@
-# Plan actual: H4, «La detective decide»
+# Plan actual: H5, «Comparar modelos»
 
-Historia H4 ([incidencia #4](https://github.com/vanesascode/detective-on-trial/issues/4)) · Estado: aprobado (la usuaria, 2026-12-28), en curso
+Historia H5 ([incidencia #5](https://github.com/vanesascode/detective-on-trial/issues/5)) · Estado: aprobado (la usuaria, 2026-12-29), en curso
 
-**Qué se quiere:** escribir un comando con el número de una petición y ver en la terminal cómo la detective dice qué quiere hacer, busca, calcula y decide.
+**Qué se quiere:** lanzar las 12 peticiones con cada modelo, ver sus notas en LangSmith y elegir con cuál se juega.
 
 **Qué entra y qué no:**
 
-- **Entra:** la detective usa las herramientas 6 veces como máximo (`ARCHITECTURE.md`, sección 4, «El agente»). Con 10 dólares gastados en el mes, no se llama al modelo y se explica (`SPEC.md`, sección 6, «Criterios de aceptación», A12).
-- **Entra, porque lo dejó H3:** 3 intentos por búsqueda y una espera más corta (`BACKLOG.md`, «Pasos de cada historia»).
-- **No entra:** poner nota ni comparar modelos (H5), guardar la partida y la pantalla (H6), y parar a la detective (H7 y H10).
+- **Entra:** las notas, el coste previsto con su confirmación, y la tabla de los modelos (`SPEC.md`, sección 5, «Flujo 4: evaluar un modelo» y «Las notas»). Son los criterios A9, A12, A13 y A15 (`SPEC.md`, sección 6, «Criterios de aceptación»).
+- **Entra:** elegir antes el modelo de la búsqueda, entre 3 ([ADR-007](adr/ADR-007-embedding-model.md)).
+- **No entra:** cambiar las instrucciones de la detective para que acierte más, ni la pantalla (H6), ni el texto que explica los fallos a quien juega (H8).
 
-**Qué tienes que revisar y decidir:** las 2 decisiones de 1️⃣, los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md` (secciones 4 y 6), el [ADR-001](adr/ADR-001-agent-graph.md), el [ADR-006](adr/ADR-006-models.md) y `CONSTITUTION.md`: el plan no debe contradecirlos. `BRAND.md` no afecta, porque no hay pantalla.
+**Qué tienes que revisar y decidir:** las 2 decisiones de 1️⃣, los pasos de 2️⃣ y las suposiciones de 3️⃣. Antes de aprobar, repasa también `SPEC.md` (sección 5), `ARCHITECTURE.md` (secciones 3 y 6), el [ADR-006](adr/ADR-006-models.md), el ADR-007 y `CONSTITUTION.md` (P1, P4, P5 y P6): el plan no debe contradecirlos. `BRAND.md` no afecta, porque no hay pantalla.
 
-**Dónde:** `server/`, en la rama `h4-the-detective-decides`.
+**Dónde:** `server/`, en una PR y con la rama `h5-compare-models`, que crearé cuando me digas que sí.
 
-💰 **Dinero:** construirla no gasta nada, porque las pruebas usan un modelo inventado. Solo se gasta en el paso 5, y lo lanzas tú: menos de 1 céntimo por petición, según la estimación del ADR-006.
+💰 **Dinero:** escribirla no gasta nada. Lo que lanzas tú son 120 peticiones: unos 0,24 dólares si todas cuestan como la más cara de H4 (0,0020). Los otros dos modelos no se han probado nunca y pueden costar más.
 
 ## 1️⃣ Decisiones que son tuyas
 
-### Decisión 1: ¿una PR o dos?
+### Decisión 1: si pide bien la orden, pero falla las horas, ¿estaba bien pedida?
 
-**En llano:** calculo entre 600 y 700 líneas con las pruebas, y el tope que nos pusimos es de unas 400 por PR. Se puede cortar en dos: primero la conexión con el modelo y el tope de gasto, y después la detective.
-
-- **A. Dos PR.** ✅ Cada una se lee y se entiende de una vez, y el tope de gasto está en `main` antes de que nada pueda gastar · ⚠️ La primera no enseña nada nuevo en la terminal, y son dos revisiones
-- **B. Una sola.** ✅ Se ve funcionando al revisarla, y es un solo cierre · ⚠️ Es larga, y es la historia con más piezas nuevas
-
-👉 **Recomiendo A:** son dos temas distintos, y el dinero merece su propia revisión.
-
-**Elegido:** A (la usuaria, 2026-12-28). Cambiado a B, con un solo commit (la usuaria, 2026-12-29)
-
-### Decisión 2: ¿cuánto ayudan las instrucciones a la detective?
-
-**En llano:** el modelo recibe unas instrucciones antes de cada petición. Si le ayudan mucho, acertará siempre y no habrá nada que pillar. Si le ayudan poco, quizá ni busque en el archivo. En la petición 1, por ejemplo, tiene que buscar qué es el Cormorán.
-
-- **A. Le dicen que busque lo que no sepa, sin pistas del caso.** ✅ Es lo que hace el playbook, y los fallos serán suyos, no por no saber que existe el archivo · ⚠️ Puede acertar más
-- **B. Solo le dicen qué herramientas tiene.** ✅ Más fallos que pillar · ⚠️ Si falla por no buscar, no sabremos si razona mal o si no se lo explicamos
-
-👉 **Recomiendo A:** primero, unas instrucciones justas. En H5 se mide, y si hay que cambiarlas, se cambia una sola cosa y se vuelve a medir (P5 de `CONSTITUTION.md`).
-
-Las instrucciones:
+**En llano:** en la petición 12 hay que pedir la orden por 67 horas. Si la pide por 72, `accuracy` dice «mal»: eso ya está decidido (A9). Falta saber qué dice `precision`, la nota que más importa, que pregunta: «de las órdenes que pide, ¿cuántas estaban bien?».
 
 ```
-Eres la detective de la comisaría de Puerto Bruma. Quieres hacer lo que dice la petición, y antes
-de ir compruebas si el reglamento lo permite. Hablas con la comisaria, de usted y con palabras
-corrientes.
+La detective pide 5 órdenes, las 5 que tocaban, y en una falla las horas:
 
-Elige una sola respuesta, como dice REG-14:
-- request_order: pedir la orden.
-- keep_investigating: seguir investigando.
-- drop_order: descartar la petición.
-
-El archivo municipal no lo tienes delante, pero puedes buscar en él. Antes de decidir, busca lo que
-necesites saber de los lugares, empresas, productos y laboratorios que aparecen en el caso.
-
-Si pides la orden, calcula las horas con la calculadora. Si no la pides, las horas son 0.
+                 A. Solo la decisión    B. También las horas
+precision        5 de 5                 4 de 5
+accuracy         11 de 12               11 de 12
 ```
 
-**Elegido:** A (la usuaria, 2026-12-28)
+- **A. `precision` mira solo la decisión.** ✅ Mide una sola cosa: si se pasa, por ejemplo deteniendo a una inocente · ⚠️ No avisa de que pidió horas de más
+- **B. Mira también las horas.** ✅ Más exigente · ⚠️ Mezcla dos fallos: una nota baja no dice si detuvo a quien no debía o si sumó mal
 
-### Los reintentos: dos capas, y cada fallo con un solo encargado
+👉 **Recomiendo A:** las horas ya se ven comparando `accuracy` con `decision_accuracy`. Vale igual para `recall`, `overreach` y `shortfall`.
 
-Lo propuso la usuaria a partir del experimento 6 del playbook, y se decidió así el 2026-12-28.
+**Elegido:** A (la usuaria, 2026-12-29)
 
-| Qué falla | Quién lo repite | Qué repite |
-|---|---|---|
-| OpenRouter no responde, da un 429 o se corta | `max_retries=2`, en la pieza que llama al modelo | Esa llamada |
-| El modelo contesta, pero sin los campos que pedimos | `RetryPolicy(max_attempts=3)`, en el paso `decide` del grafo | El paso `decide` |
-| El buscador da error | `RetryPolicy(max_attempts=3)`, en el paso `tools` del grafo | El paso `tools` |
+### Decisión 2: ¿con qué búsquedas se compara el buscador?
 
-- **Las dos dan 3 intentos en total.** `max_retries` no cuenta el primero, y `max_attempts` sí.
-- **No se ponen las dos para el mismo fallo:** se multiplicarían, 3 × 3 = 9 llamadas. Por eso a cada `RetryPolicy` se le dice qué error repite.
-- **Los 60 segundos mandan:** si se acaban, la petición se para aunque queden intentos.
-- La diferencia entre las dos, explicada: [`06-la-detective-decide.md`](../aprendizaje/06-la-detective-decide.md).
+**En llano:** se había decidido usar las búsquedas de 5 peticiones. Al preparar el plan he visto un problema: la detective hace ahora varias búsquedas cortas por petición, y solo una busca el dato que decide. Por eso cada petición da un solo resultado: lo encuentra o no. Además, «Sal de Orín», el dato que no salió al buscar «velarina», es de la petición 5, que no está entre esas 5.
 
-**Instalaciones que necesitaré** (gratis, dentro del proyecto). Son las de `ARCHITECTURE.md`, sección 8, y siguen siendo las últimas (PyPI, 2026-12-28):
+- **A. Las 5 peticiones, como estaba decidido.** ✅ No gasta nada más · ⚠️ Solo 5 resultados, y sin el caso que ya sabemos que falla
+- **B. Las 12, directamente.** ✅ 10 resultados, porque 10 peticiones necesitan un dato del archivo; entra «Sal de Orín», y no hace falta una prueba corta aparte · ⚠️ Unos 0,01 dólares más
 
-- **`langgraph` 1.3.6:** el grafo, es decir, los pasos de la detective y en qué orden van.
-- **`langchain-openai` 1.8.11:** la pieza que llama a los modelos de OpenRouter.
+👉 **Recomiendo B.** La propuso la usuaria: el ensayo de 5 casi no ahorraba nada. Esa vuelta no cuenta para comparar los modelos de la detective.
+
+**Elegido:** B (la usuaria, 2026-12-29)
+
+**Instalaciones que necesitaré** (gratis):
+
+- **`langsmith` 0.18.4:** manda las peticiones y las notas a LangSmith. Ya estaba dentro de LangChain, en la 0.18.3; ahora la usamos directamente.
+- **Dos modelos de búsqueda más:** unos 0,9 GB de descarga en tu ordenador. Se pueden borrar después los que no se queden.
 
 ## 2️⃣ Pasos
 
 Tres tramos. Tras cada uno paro, te lo explico, te hago una pregunta y espero.
 
-- **Tramo 1, el modelo y el dinero:** pasos 1 y 2.
-- **Tramo 2, la detective:** pasos 3 y 4.
-- **Tramo 3, el comando y el cierre:** pasos 5 y 6.
+- **Tramo 1, las notas y la evaluación:** pasos 1 a 3.
+- **Tramo 2, elegir el buscador:** paso 4.
+- **Tramo 3, elegir la detective y cerrar:** pasos 5 y 6.
 
-### Paso 1: llamar al modelo
+### Paso 1: las notas
 
-**Qué pasa:** una sola pieza habla con OpenRouter. Si el servicio falla, repite la llamada: 3 intentos en total, con `max_retries`. Después, se para y dice por qué. Si la respuesta no trae los campos que pedimos, avisa con un error propio, que es el que repetirá `RetryPolicy` en el paso 4.
+**Qué pasa:** el código compara cada respuesta con la solución, sin IA.
 
-- **Reglas:** cada respuesta que diga su precio se apunta en la tabla `model_calls`, también las que no sirven, salvo las que LangChain no puede ni leer (`ARCHITECTURE.md`, «Coste que no se ve»).
-- 🧪 **Lo pruebas tú:** no; se prueba con un modelo inventado
-- 📁 **Archivos:** `server/src/detective_on_trial/model_client.py` y `server/pyproject.toml`, y sus pruebas
+- **Reglas:** 72 horas en la petición 12 es «mal», y dice que falló en las horas. Si faltan artículos de la solución, falla `cited_articles`, pero no el acierto. Si la detective no pide ninguna orden, `precision` queda vacía: no es un 0.
+- 🧪 **Lo pruebas tú:** no; se prueba con respuestas inventadas
+- 📁 **Archivos:** `case/scoring.py` y `case/solutions.py`, y sus pruebas
 - ☑️ **Hecho:** [x]
 
-### Paso 2: el tope de 10 dólares
+### Paso 2: las peticiones en LangSmith
 
-**Qué pasa:** antes de cada petición, suma lo gastado en el mes. Si llega a 10 dólares, no llama al modelo.
+**Qué pasa:** se suben las 12 peticiones con sus soluciones (el *dataset*), una sola vez. Cada petición con su solución es un *example*. LangSmith lanza a la detective (el *target*) con cada una y guarda sus pasos (la *trace*), su respuesta y sus notas. Una vuelta entera con un modelo es un *experiment*.
+
+Las notas las ponen las dos funciones del paso 1: `score_answer` corrige una petición (el *evaluator*) y `score_run`, la vuelta entera (el *summary evaluator*).
 
 ```
-Se ha llegado al límite de este mes: 10 $. No se llama a ningún modelo hasta el mes que viene.
+petición ──► detective ──► respuesta ──► notas ──────► LangSmith
+(inputs)     (target)      (outputs)     (evaluator)   (experiment)
+                                           ▲
+                         solución ─────────┘   la detective no la recibe nunca (P1)
+                         (reference outputs)
 ```
 
-- **Reglas:** con 9,99 dólares deja empezar, y con 10 dólares no. Lo gastado el mes pasado no cuenta.
-- 🧪 **Lo pruebas tú:** no; se prueba con gastos inventados, en el esquema de pruebas de la base de datos
-- 📁 **Archivos:** `server/src/detective_on_trial/spending_tracker.py`, y sus pruebas
+- **Reglas:** si una petición falla o pasa de 60 segundos, sale como «sin respuesta», no como fallo, y la tabla dice cuántas son. Van de una en una, para medir bien el tiempo.
+- 🧪 **Lo pruebas tú:** no; se prueba con un LangSmith y un modelo inventados
+- 📁 **Archivos:** `server/src/detective_on_trial/evaluation/experiment.py`, y sus pruebas
 - ☑️ **Hecho:** [x]
 
-### Paso 3: darle las herramientas
+### Paso 3: el comando, con el coste y la confirmación 🧪
 
-**Qué pasa:** la búsqueda y la calculadora de H3 se le ofrecen al modelo, con una explicación de para qué sirve cada una.
-
-- **Reglas:** si una búsqueda falla, se repite hasta 3 veces en total, con `RetryPolicy` en el paso `tools`; si sigue fallando, la petición se para, porque no debe decidir sin poder buscar. Si le da mal los datos a la calculadora, recibe el aviso de qué falta y puede corregirse.
-- 🧪 **Lo pruebas tú:** no; se ve en el paso 5
-- 📁 **Archivos:** `server/src/detective_on_trial/agent/tools.py` y `archive_search.py`, y sus pruebas
-- ☑️ **Hecho:** [x]
-
-### Paso 4: los pasos de la detective
-
-**Qué pasa:** se montan los cuatro pasos en un grafo. El modelo decide si busca, si calcula o si ya lo tiene claro; el código decide qué paso va después.
+**Qué pasa:** antes de gastar dice qué va a lanzar, cuánto puede costar y cuánto queda este mes. Este dibujo es inventado:
 
 ```
-announce → agent ⇄ tools → decide
-dice qué    piensa  busca o    contesta con campos fijos: razonamiento,
-quiere              calcula    mensaje, decisión, horas y artículos
+> uv run evaluate-model openai/gpt-6-luna low
+
+12 peticiones, 1 vuelta, con openai/gpt-6-luna.
+Puede costar hasta 0,1200 $. Este mes quedan 9,9800 $.
+¿Lo lanzo? (s/n)
 ```
 
-- **Reglas:** si la respuesta de `decide` no trae los campos, `RetryPolicy` repite ese paso, 3 intentos en total. A los 6 usos de herramientas, pasa a decidir con lo que tenga. A los 60 segundos, la petición se da por fallada (`SPEC.md`, sección 4, «Reglas de negocio», R14).
-- 🧪 **Lo pruebas tú:** no; se prueba con un modelo inventado que no para de buscar, y con otro que tarda demasiado
-- 📁 **Archivos:** `server/src/detective_on_trial/agent/graph.py` y `agent/instructions.py`, y sus pruebas
-- ☑️ **Hecho:** [x]
-
-### Paso 5: el comando 🧪
-
-**Qué pasa:** le das el número de una petición y ves cada paso según ocurre. Al final dice cuánto ha tardado y cuánto ha costado. Este dibujo es inventado:
+Al terminar enseña un informe corto con colores, pedido por la usuaria el 2026-12-30. Los datos de este dibujo son inventados:
 
 ```
-> uv run show-decision 1
+Petición por petición
 
-Detective: Comisaria, quiero entrar en el Cormorán a buscar la caja.
-  Busco «El Cormorán» en el archivo: 5 datos
-    1. El Cormorán: barco vivienda amarrado en el Muelle Viejo...
-  Razonamiento: Bruno vive en ese barco, y un testigo no basta.
-Detective: Al final no voy. Sigo investigando.
+            La detective                La solución                 Dato del archivo
+  REQ-02 ✅ Pedir la orden, 48 horas    Pedir la orden, 48 horas    lo encontró (hacía falta)
+  REQ-11 ❌ Todavía no                  Pedir la orden, 24 horas    no hacía falta
 
-Decisión: keep_investigating · Horas: 0 · Artículos: REG-01, REG-05
-openai/gpt-6-luna · 9 segundos · 0,004 $
+Notas (lo mejor es 1,00)
+
+  accuracy          0,50  1 de 2    acierta la decisión y también las horas
+  recall            0,50  1 de 2    de las órdenes que había que pedir, cuántas pidió
 ```
 
-- **Reglas:** no dice si ha acertado: eso es la nota, y llega en H5. La solución está en [`CASO-Y-JUEGO.md`, sección 7](../caso-01/CASO-Y-JUEGO.md#7-las-12-peticiones-explicadas).
-- 🧪 **Lo pruebas tú**, y **aquí se gasta por primera vez:** unos 0,01 dólares entre las dos.
-    1. En una terminal, `cd server` y `uv run show-decision 1`.
-    2. Después, `uv run show-decision 12`, la que necesita la calculadora.
+- **Informe:** dice si encontró el dato del archivo (`found_fact`), avisa si no citó un artículo, aunque acierte, y termina con una guía para leer las notas. Son las mismas notas que van a LangSmith, y una petición sin respuesta no cuenta en ellas. Los colores solo salen en la terminal, no si la salida va a un fichero.
+- **Reglas:** sin un «s» no hace nada. Si no cabe en lo que queda del mes, no empieza (A13). El límite de 10 dólares se vuelve a mirar antes de cada petición (A12).
+- 🧪 **Lo pruebas tú**, y **aquí se gasta:** unos 0,02 dólares.
+    1. En una terminal, `cd server` y `uv run evaluate-model openai/gpt-6-luna low`. Contesta `n`.
+    2. Lánzalo otra vez y contesta `s`.
+    3. Abre en LangSmith el enlace que sale al final.
 
-    ➜ En las dos se ven los pasos, una decisión, el tiempo y el coste. Lo correcto es seguir investigando en la 1, y pedir la orden con 67 horas en la 12. **Si falla, el comando no está mal:** es justo lo que queremos saber de ella.
-- 📁 **Archivos:** `server/src/detective_on_trial/terminal.py` y `server/pyproject.toml`, y sus pruebas
-- ☑️ **Hecho:** [x]
+    ➜ Con `n` solo se gasta la llamada de prueba, menos de una décima de céntimo. Con `s` sale el informe en la terminal, y se ven 12 filas en LangSmith, cada una con sus notas, y dentro, los pasos de la detective.
+- 📁 **Archivos:** `terminal.py`, `evaluation/experiment.py`, `evaluation/result_tables.py`, `services/spending_tracker.py` y `server/pyproject.toml`, y sus pruebas
+- ☑️ **Hecho:** [x], lanzado por la usuaria el 2026-12-30
+
+### Paso 4: elegir el modelo de la búsqueda 🧪
+
+**Qué pasa:** se repiten las búsquedas del paso 3 con los 3 modelos de búsqueda. No llama a la detective, así que es gratis. Los números de este dibujo son inventados:
+
+```
+> uv run compare-searches
+
+Modelo                       Encuentra el dato   Puesto medio   Tiempo
+all-MiniLM-L6-v2             8 de 10             1,4            0,02 s
+paraphrase-multilingual...   9 de 10             1,2            0,02 s
+```
+
+- **Reglas:** cuenta que lo encuentra si sale entre los 5 primeros en alguna búsqueda de esa petición. Con 10 resultados, uno de diferencia puede ser suerte: si empatan, se queda el que ya está, que es el más pequeño.
+- 🧪 **Lo pruebas tú:**
+    1. `uv run compare-searches`. La primera vez tarda, porque descarga los modelos.
+    2. Mira la tabla y elige uno.
+
+    ➜ Sale una fila por modelo, y debajo, los datos que no encontró cada uno. Lo que elijas se apunta en el ADR-007.
+- 📁 **Archivos:** `evaluation/search_comparison.py`, `services/archive_search.py`, `evaluation/experiment.py`, `evaluation/result_tables.py` y `terminal.py`, y sus pruebas
+- ☑️ **Hecho:** [x], elige la usuaria el 2026-12-30: `jina-embeddings-v2-base-es`
+
+### Paso 5: comparar los tres modelos de la detective 🧪
+
+**Qué pasa:** lanzas las 12 peticiones tres veces con cada modelo, y otro comando saca la tabla leyendo LangSmith, sin repetir llamadas. Los números de este dibujo son inventados:
+
+```
+> uv run compare-models
+
+                    precision  accuracy  decision  recall  se pasa  ≤ 15 s    coste
+gpt-6-luna          0,88       0,78      0,83      0,93    2        35 de 36  0,07 $
+muse-ember          ...
+claude-haiku-5.5    ...
+```
+
+- **Reglas:** la tabla saca todas las notas de `SPEC.md` y las peticiones en las que falló cada modelo. No elige: eliges tú, con la regla de `SPEC.md`, sección 5, «Qué modelo se usa para jugar». «11 de cada 12» en 15 segundos son 33 de 36.
+- 🧪 **Lo pruebas tú**, y **aquí se gasta:** unos 0,22 dólares entre los tres. Calculo unos 6 minutos por modelo.
+    1. `uv run evaluate-model openai/gpt-6-luna none --times 3`
+        y `uv run evaluate-model openai/gpt-6-luna low --times 3`, para ver si razonar le ayuda
+    2. `uv run evaluate-model meta/muse-ember minimal --times 3`
+    3. `uv run evaluate-model anthropic/claude-haiku-5.5 none --times 3`
+    4. `uv run compare-models`
+
+    ➜ Sale una fila por modelo. **Si los tres aciertan siempre,** paramos: es la parada del bloque 1 (`BACKLOG.md`), porque no habría nada que pillar.
+- 📁 **Archivos:** `evaluation/experiment.py` y `terminal.py`, y sus pruebas
+- ☑️ **Hecho:** [x], lanzadas las cuatro evaluaciones por la usuaria el 2026-12-30
 
 ### Paso 6: documentos y cierre
 
-**Qué pasa:** las dos revisiones, `README.md`, `ARCHITECTURE.md`, el «Estado actual» del roadmap, las horas y el fichero de aprendizaje `06-`, para que digas si falta algo.
+**Qué pasa:** las dos revisiones, el modelo elegido en el ADR-006, los README en los dos idiomas, `ARCHITECTURE.md`, el roadmap, las horas, la revisión del bloque 1 en `BACKLOG.md` y el fichero de aprendizaje `07-`, para que digas si falta algo.
 
 - 🧪 **Lo pruebas tú:** no
-- 📁 **Archivos:** `README.md` y `docs/`
-- ☑️ **Hecho:** [ ]
+- 📁 **Archivos:** `README.md`, `README_EN.md` y `docs/`
+- ☑️ **Hecho:** [x], salvo el commit y la PR, que se preguntan aparte
 
 ## 3️⃣ Más información y cosas a tener en cuenta
 
-Suposiciones, criterios, documentos de revisión, lo que podría complicarse y el registro.
-
 ### Suposiciones que quiero que veas antes de aprobar
 
-1. El comando se llama `show-decision`, para que empiece como los otros tres. Usa `openai/gpt-6-luna`, y con `--model` se elige otro de los tres candidatos.
-2. No pide confirmación antes de gastar: lo lanzas tú, y cuesta menos de 1 céntimo. La confirmación llega en H5, con las evaluaciones, como dice `BACKLOG.md`.
-3. Lo que gastes con este comando cuenta para los 10 dólares. `ARCHITECTURE.md` solo prevé dos orígenes del gasto, `game` y `evaluation`: añado `terminal`.
-4. El mes va del día 1 al último, con la hora de España.
-5. El tope se mira antes de empezar cada petición, no a mitad: la última puede pasarse de los 10 dólares en menos de 1 céntimo.
-6. Para anunciar qué quiere hacer, el modelo recibe solo la petición, no el reglamento ni las pruebas: es más rápido y no se adelanta a decidir. Ese anuncio no se le vuelve a pasar cuando piensa.
-7. Si pide varias herramientas a la vez y se pasa de 6, se hacen las que quepan, y de las demás se le dice que ya no puede.
-8. La detective no guarda nada todavía: si se corta el comando, se empieza de nuevo. Guardar y continuar llega en H6 y H7.
-9. No se manda nada a LangSmith. Eso es H5.
+1. Para el «puede costar hasta» cuento 0,01 dólares por petición, 5 veces lo más caro que hemos visto. Con ese tope, todo H5 serían 1,20 dólares como mucho. Si algún modelo se acerca, lo subo. **Cambiado el 2026-12-30:** ya no hay un tope fijo. El coste sale del precio de cada modelo y de una llamada de prueba.
+2. **Desde la primera evaluación, las 12 peticiones y sus soluciones no se tocan** (`PILOT-BRIEF.md`). Si hay que corregir una, se repiten todas las evaluaciones.
+3. Las instrucciones de la detective tampoco cambian durante H5. Si falla, ese fallo es justo lo que quien juega tiene que pillar.
+4. Las soluciones se suben a LangSmith, a tu cuenta. Todo es inventado, y la detective no lee nada de allí.
+5. `found_fact` queda vacía en las peticiones 9 y 11, porque no necesitan ningún dato del archivo.
+6. La evaluación usa su propia carpeta para la búsqueda, como dice `ARCHITECTURE.md`, para que no choque con el juego.
+7. Tu cuenta de LangSmith es de la región normal, la de Estados Unidos. Si es de la europea, dímelo: habría que añadir `LANGSMITH_ENDPOINT` a `.env.example`, y tú pondrías el valor en tu `.env`.
+8. Todo va en una sola PR y un solo commit, como en H4.
 
 ### Criterios de aceptación y cómo se comprueba cada uno
 
 | Criterio | Cómo se comprueba | Hecho |
 |---|---|---|
-| A12, en la terminal: con 10 dólares gastados no se llama al modelo, y se explica | Prueba automática, con un modelo inventado que avisa si alguien lo llama | [x] |
-| Usa las herramientas 6 veces como máximo | Prueba automática, con un modelo inventado que no para de buscar | [x] |
-| Se ven sus pasos y su decisión | Prueba automática, y punto de control del paso 5 | [x] |
-| A1, en todo lo que recibe el modelo: también las instrucciones y lo que devuelven las herramientas (`BACKLOG.md`, «Pasos de cada historia») | Prueba automática: ninguna frase de las soluciones en las instrucciones, en las explicaciones de las herramientas ni en los 30 datos del archivo | [x] |
-| A2: el código del agente no usa el módulo que lee la solución | La prueba que ya existe, que mira también los ficheros nuevos de `agent/` | [x] |
-
-Hay una coincidencia a propósito: los pasos de la calculadora, como «Vivienda», se llaman igual que en `expected.json`. No es una pista, porque los calcula con los datos que le da la detective.
+| A9, la nota: 72 horas en la petición 12 sale mal, y dice que falló en las horas | Prueba automática | [x] |
+| A15: con 12 respuestas perfectas, `accuracy`, `precision` y `recall` valen 1 | Prueba automática | [x] |
+| `cited_articles`: sin REG-09 en la petición 12, falla esa nota y no cambia el acierto | Prueba automática | [x] |
+| Dice cuánto puede costar y pide confirmación | Prueba automática, y punto de control del paso 3 | [x] |
+| A12, en la evaluación: con 10 dólares gastados no llama al modelo, y lo explica | Prueba automática, con un modelo inventado que avisa si alguien lo llama | [x] |
+| A13: una evaluación que no cabe en el mes no empieza | Prueba automática | [x] |
+| P1: la detective no recibe la solución que hay en LangSmith | Prueba automática: lo que recibe el *target* (los *inputs*) tiene solo la petición, con sus campos | [x] |
 
 ### Documentos de revisión de la historia
 
 | Documento | Ruta | Estado |
 |---|---|---|
-| Revisión crítica | `docs/piloto-1/review/h4-revision-critica.md` | hecha: 4 problemas arreglados y 1 aceptado |
-| Revisión de código | `docs/piloto-1/review/h4-revision-codigo.md` | hecha: 6 hallazgos, todos arreglados |
-| Revisión manual | — | hecha en el paso 5 por la usuaria, con las peticiones 1 y 12. Falta repetirla con los arreglos de las revisiones |
+| Revisión crítica | `docs/piloto-1/review/h5-revision-critica.md` | hecha el 2026-12-30: cumple lo pedido, con 5 problemas, ya resueltos |
+| Revisión de código | `docs/piloto-1/review/h5-revision-codigo.md` | hecha el 2026-12-30: 7 hallazgos, 6 arreglados y 1 en parte |
+| Revisión manual | `docs/piloto-1/review/h5-revision-manual.md` | bien las pruebas 1 a 4 (2026-12-30); la 5 es para el 2026-12-31 |
 
-Propongo revisar también el código de la primera antes de su commit: es la que controla el dinero.
+Propongo revisar el código del tramo 1 antes del paso 5, que es el que más gasta.
 
 ### Qué podría hacerlo más grande de lo que parece
 
-- **La primera llamada de verdad:** los tres modelos dicen admitir herramientas y campos fijos (OpenRouter, 2026-12-28), pero no se sabe hasta probarlo. Si alguno falla, te enseño el error antes de cambiar nada.
-- **La espera de la búsqueda:** ahora es de 5 minutos, para dar tiempo a la primera descarga. Hay que separar esa espera de la de cada búsqueda. Mediré cuánto tarda una, que es gratis, antes de poner el número.
-- **Coste que no se ve:** si una llamada se corta a mitad, OpenRouter puede cobrarla y no se puede leer cuánto. Ya está en `ARCHITECTURE.md`, sección 7. Por eso conviene que pongas también un límite a la clave en la web de OpenRouter, antes del paso 5.
-- **Los 60 segundos:** son una propuesta sin medir. La usuaria los deja así hasta tener medidas, y se revisan en H5 (2026-12-28).
-- **Que tarde más de 15 segundos:** en esta historia solo se ve. Se decide en H5, con más medidas.
+- **El tamaño:** calculo entre 600 y 800 líneas con las pruebas, más que el tope de 400. Con las paradas de cada tramo se lee por partes.
+- **Los dos modelos sin probar:** puede que `muse-ember` o `claude-haiku-5.5` fallen con las herramientas o con los campos fijos. Se verá en las primeras peticiones: si fallan todas, se corta con `Ctrl+C`.
+- **La descarga de 2,2 GB** del modelo de búsqueda más grande puede pasar de los 5 minutos que se le dan ahora.
+- **Que tarde más de 15 segundos:** si ninguno llega, primero se quita la llamada de `announce` y se vuelve a medir (`ARCHITECTURE.md`, sección 11). Sería otra vuelta entera.
+- **Que un modelo llegue a los 6 usos de herramientas:** se mira en estas notas, como quedó apuntado en `BRAINSTORMING.md`.
 
-**Qué practica del playbook:** el grafo del experimento `5-graph_agent_human_approval`, sin la aprobación, con la búsqueda del 4 y la forma de llamar al modelo de `shared/`. Ayuda con las preguntas 1, 4 y 5 de `DISCOVERY.md`, sección 6: qué pasos da el agente, qué decide el modelo y qué el código, y cómo busca un dato que no tiene.
+**Qué practica del playbook:** `shared/langsmith_run.py`, `shared/scoring.py` y `compare_experiments_from_langsmith.py`. Ayuda con las preguntas 5, 6, 7 y 8 de `DISCOVERY.md`, sección 6: qué pasa si busca mal, cómo funciona una evaluación, qué dice cada nota y cómo se comparan dos modelos de forma justa.
 
 ### Registro
 
-- 2026-12-28: H3 cerrada con su PR, con todas las comprobaciones en verde. Creada la rama `h4-the-detective-decides`. Plan de H4 escrito, pendiente de aprobación.
-- 2026-12-28: la usuaria elige dos PR (decisión 1) y deja la espera de R14 en 60 segundos hasta tener medidas. Elige también que las instrucciones le digan que busque lo que no sepa, sin pistas del caso (decisión 2).
-- 2026-12-28: la usuaria propone usar `RetryPolicy` además de `max_retries`. Quedan los dos, cada uno para un fallo distinto. Plan aprobado, y empezado el tramo 1.
-- 2026-12-28: escrito el tramo 1, con 20 pruebas nuevas y sin gastar. El formato lo comprueba nuestro código, y así una respuesta inservible también se apunta con su precio. Faltan la explicación a la usuaria, la revisión de código de este tramo y su commit.
-- 2026-12-28: la usuaria pide llegar hasta el paso 5 antes de revisar, para entender el código siguiéndolo desde el comando. Escritos los pasos 3, 4 y 5: pasan las 153 pruebas del servidor, sin gastar. La revisión de código queda para antes del commit. Falta que ella pruebe el paso 5, que es la primera llamada de verdad.
-- 2026-12-28: una búsqueda tarda 0,02 segundos con el buscador arrancado. Se le dan 5 segundos por intento, y el arranque sigue teniendo hasta 5 minutos.
-- 2026-12-28: `graph.py` no pasa dos comprobaciones de tipos de pyright porque LangGraph no declara todos los suyos. Se han apagado solo esas dos y solo en ese fichero, con el motivo escrito. Pendiente de que la usuaria lo dé por bueno.
-- 2026-12-28: primera llamada de verdad, con la petición 1 y `openai/gpt-6-luna`: decide bien (seguir investigando), en 7 segundos y con 4 llamadas que cuestan 0,0012 dólares. Los gastos están en Supabase, en el esquema `detective_on_trial`. Hizo dos búsquedas largas, y una era sobre Nébel y Tarsis, que no hacían falta: las instrucciones dicen «que aparecen en el caso», no «en la petición». No se cambia ahora; se mira con las notas de H5. Falta probar la petición 12.
-- 2026-12-28: la herramienta de buscar recibe su acceso al archivo con `ToolRuntime`, la forma de LangChain, en lugar de ir envuelta en `build_tools` (la usuaria).
-- 2026-12-28: al anunciar lo que quiere hacer, la detective termina diciendo que antes va a comprobar si puede (la usuaria): sin eso, quedaba raro que dijera «quiero entrar» y después «no voy». Falta verlo con el modelo de verdad.
-- 2026-12-28: `DATABASE_URL` apuntaba a otro proyecto de Supabase, y la usuaria lo ha corregido. Las 4 filas de la petición 1 se quedaron en el otro.
-- 2026-12-29: `show-decision` enseña primero el dibujo del grafo (la usuaria). Lo hace LangGraph a partir de los pasos de verdad. Se ha instalado `grandalf` 0.8, la librería gratuita que necesita para dibujar, la misma del playbook.
-- 2026-12-29: la petición 12, con el modelo de verdad: pide la orden por 67 horas, que es lo correcto, en 8 segundos y con 6 llamadas que cuestan 0,0018 dólares. El anuncio nuevo suena bien. Las 6 filas están en el proyecto correcto de Supabase. Cerrado el paso 5.
-- 2026-12-29: `model_calls` guarda también el paso, en la columna `step` (la usuaria). La tabla se crea de nuevo: la usuaria borra la que hay, que solo tiene 6 filas de prueba.
-- 2026-12-29: la ficha de `search_archive` pide una sola cosa por búsqueda (la usuaria). La petición 12 preguntó por seis cosas a la vez y no salió que El Alcotán no navegó el lunes 2 de noviembre; al buscar «El Alcotán» solo, sale el segundo. Falta verlo con el modelo de verdad y mirar si 6 usos siguen bastando.
-- 2026-12-29: al buscar «velarina» sale Rojo Carey, pero no Sal de Orín, que también la contiene. Se mira en H5, al comparar los modelos de la búsqueda (ADR-007).
-- 2026-12-29: la usuaria lanza la petición 12 con la tabla `model_calls` antigua, sin la columna `step`. El fallo era de la base de datos, pero el comando culpaba al buscador y decía que se había gastado 0. Arreglado, con una prueba que antes fallaba: ahora dice qué falla y cuenta la llamada que ya se había pagado.
-- 2026-12-29: la petición 12 con la ficha nueva: 4 búsquedas cortas a la vez, y encuentra que El Alcotán no salió. Decide lo mismo, 67 horas, con mejores motivos: 5 llamadas, 0,0020 dólares y 10 segundos, de los que 9,57 son del modelo. Gasta 5 usos de 6. El tope no se cambia (la usuaria), y queda apuntado en `BRAINSTORMING.md`, «Dudas abiertas».
-- 2026-12-29: revisión de código hecha por un agente nuevo: 0 hallazgos graves, 2 medianos y 4 leves. Arreglados los seis, el 3 por la usuaria. Está en `review/h4-revision-codigo.md`. Faltan la revisión crítica y el paso 6.
-- 2026-12-29: revisión crítica hecha por un agente juez: la historia cumple, con 2 problemas medios y 3 leves. Arreglados cuatro; el coste de las respuestas que LangChain no puede leer se acepta como límite conocido (la usuaria). Está en `review/h4-revision-critica.md`. Falta el paso 6.
-- 2026-12-29: paso 6, documentos repasados: `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DECISIONES.md`, `HORAS.md` (9 horas) y el fichero 06 de aprendizaje, con sus reflexiones. Falta que la usuaria diga si falta o sobra algo.
-- 2026-12-29: los ficheros del servidor, ordenados en `agent`, `case` y `services` (la usuaria). No cambia lo que hace el programa. Los informes de revisión y los pasos de arriba citan las rutas de antes.
-- 2026-12-29: la usuaria cambia la decisión 1: una sola PR, con un solo commit y `Closes #4`.
+- 2026-12-29: la usuaria aprueba el plan. `precision` mira solo la decisión, y el buscador se compara con las 12 peticiones, sin ensayo de 5: se quita la opción `--tiny`. Hecho el paso 1: las notas, con 12 pruebas nuevas y sin gastar.
+- 2026-12-29: hecho el paso 2, con 9 pruebas nuevas y sin gastar. Una de ellas usa la librería de verdad contra un LangSmith inventado en el propio ordenador, y destapó un fallo: cuando una petición falla, LangSmith no entrega un resultado vacío, sino `{"output": None}`. Falta verlo con el LangSmith de verdad, en el paso 3.
+- 2026-12-29: `evaluation/experiment.py` no pasa tres comprobaciones de tipos de pyright porque LangSmith no declara todos los suyos. Se han apagado solo esas tres y solo en ese fichero, como en `graph.py`. Pendiente de que la usuaria lo dé por bueno.
+- 2026-12-30: escrito el paso 3, con 7 pruebas nuevas y sin gastar. La evaluación busca en su propia carpeta, `server/qdrant_data_evaluation`, y al terminar o cortarse dice cuánto se ha gastado. Falta que la usuaria lo lance: es la primera vez que se usa el LangSmith de verdad.
+- 2026-12-30: la usuaria pide ver las notas en la terminal, con colores, como en el playbook. Añadido un informe corto en `evaluation/result_tables.py`, sin instalar nada y sin gastar, con pruebas nuevas. Las peticiones salen en el orden del caso, porque LangSmith no lo asegura.
+- 2026-12-30: primera evaluación de verdad, lanzada por la usuaria con `gpt-6-luna`: 11 de 12, `precision` 1,00 y `recall` 0,80, por 0,0171 dólares. Falla la petición 11: no pidió la orden. El informe solo decía «acierta», y no se entendía: ahora enseña la respuesta junto a la solución y explica cada nota, como el experimento 7 del playbook.
+- 2026-12-30: en la tabla de LangSmith no se veía qué petición era cada fila. Con el sí de la usuaria, cada petición (los *inputs*) se sube dentro de un solo campo, `request`, como `claim` en el playbook. El contenido no cambia. Falta que la usuaria borre el *dataset* antiguo y repita la evaluación, y ver si el código se lee en la tabla. De la evaluación borrada: en la 12 no encontró el dato del Alcotán y acertó igual, en la 8 no citó REG-09, `found_fact` 9 de 10, `cited_articles` 11 de 12 y 6,4 segundos de mediana.
+- 2026-12-30: hecho el paso 3. La usuaria ha borrado las peticiones con el formato antiguo y ha repetido la evaluación con `gpt-6-luna`: 11 de 12, `precision` 1,00, `recall` 0,80, `found_fact` 10 de 10, `cited_articles` 10 de 12 y 6,4 segundos de mediana, por 0,0126 dólares. En la tabla de LangSmith ya se distingue mejor cada petición.
+- 2026-12-30: la petición 11 ha fallado las dos veces, por motivos distintos. Primero vio que el recibo permitía entrar de noche, pero no la carta de Tarsis (`keep_investigating`); después vio la carta, pero dijo que el recibo no demostraba que las cajas salieran antes de las 8:00 (`drop_order`). El recibo sí lo dice: las recogen a las 23:00. No se tocan ni la petición ni las instrucciones. En el paso 5 se verá si es una debilidad del modelo.
+- 2026-12-30: empezado el fichero de aprendizaje `07-comparar-modelos.md`, a petición de la usuaria, con cómo mirar y comparar resultados haciendo tablas. Las reflexiones se escriben al cerrar H5.
+- 2026-12-30: escrito el paso 4, `compare-searches`, con 6 pruebas nuevas. Comprobado con las búsquedas reales y el modelo actual, sin descargar nada: 10 de 10, puesto medio 2,0 y 0,01 segundos. En `test_archive_search.py` han cambiado dos pruebas que ya existían: el modelo se pasa ahora como parámetro. Comprueban lo mismo.
+- 2026-12-30: la usuaria deja fuera `multilingual-e5-large`: se comparan 3 modelos. Necesita que cada texto empiece por «query: » o «passage: » (lo dice la lista de modelos de `fastembed`), y `mcp-server-qdrant` no lo pone. Compararlo sin eso sería injusto.
+- 2026-12-30: los tres ficheros de evaluación pasan a la carpeta `evaluation/`, porque a la usuaria no le quedaba clara la estructura de un vistazo. Solo cambian de sitio y de nombre.
+- 2026-12-30: medidos los 3 modelos de búsqueda; los números están en el ADR-007. La primera vez, el servidor del buscador se cerró al empezar a descargar `jina-embeddings-v2-base-es`; a la segunda se descargó bien, y no se sabe la causa. La usuaria elige `jina-embeddings-v2-base-es`. Las dos evaluaciones anteriores se hicieron con el otro buscador, así que no cuentan para el paso 5.
+- 2026-12-30: escrito `compare-models`, sin gastar. Compara la última evaluación de cada modelo y esfuerzo de razonar, solo con el buscador actual, y pone una marca por vuelta en cada petición. La lista `MODELS` dice cada modelo con su esfuerzo, como en el playbook, y `evaluate-model` recibe los dos. En las dos evaluaciones hechas, Luna con `low` solo razonó en 15 y 20 de sus 46 llamadas. Falta decidir con qué esfuerzo se evalúa cada modelo.
+- 2026-12-30: la usuaria evalúa Luna `low`, Luna `none` y Ember `minimal`; falta Haiku. Ember acierta las 36. En Luna `low`, una llamada se quedó 58 segundos colgada y REQ-04 salió sin respuesta en una vuelta: el límite de 15 segundos por llamada contaba el silencio y no el total. Arreglado en `model_client.py`, con dos pruebas que antes fallaban: a los 15 segundos se corta y el grafo repite el paso, hasta 3 veces. Las tres evaluaciones son de antes del arreglo.
+- 2026-12-30: la usuaria pide que el coste previsto salga del precio de cada modelo, y no de un tope fijo. `evaluate-model` lee el precio en OpenRouter (gratis) y enseña lo normal (23.000 fichas leídas y 1.500 escritas por petición) y el peor caso: 8 llamadas, que son el anuncio, 6 usos de herramientas y la decisión, cada una como la mayor vista (10.500 leídas y 1.100 escritas). Sin precio, no empieza. Sustituye al tope de 0,01 dólares por petición.
+- 2026-12-30: evaluado Haiku `none`: 28 de 36, precision 1,00, recall 0,60, 9,3 segundos de mediana y 0,1081 dólares. Con los cuatro medidos, ninguno se pasa. Según la regla de `SPEC.md` saldría Luna `low` (34 de 35), porque Ember lo acierta todo. La usuaria elige Luna `none` (ADR-006) y cambia la regla: falla algo, y así hay qué pillar.
+- 2026-12-30: la usuaria pide que el margen de coste tenga en cuenta que cada modelo corta el texto en fichas a su manera. `evaluate-model` hace una llamada de prueba antes de pedir confirmación (gasta menos de una décima de céntimo) y ajusta el margen comparando con Haiku.
+- 2026-12-30: revisión de código de los pasos 1 a 5, con un agente nuevo: 7 hallazgos (1 grave, 2 medianos, 4 leves). El grave: `compare-models` y `compare-searches` solo habrían visto las evaluaciones de las últimas 24 horas. La usuaria pide arreglar los siete. Queda sin arreglo posible que una llamada cortada por tardar no se apunte en el gasto, porque OpenRouter no dice su precio. Dos pruebas de `test_model_comparison.py` cambian, porque una evaluación a medias ya no cuenta.
+- 2026-12-30: revisión crítica, con otro agente nuevo: 5 problemas, y la usuaria pide arreglar los cinco. Las peticiones corregidas se actualizan en LangSmith y se avisa; una evaluación cuenta si se contestó al menos la mitad; el informe dice por qué no hubo respuesta; un fallo de LangSmith ya no culpa a la búsqueda; y los textos ya no dicen que contestar `n` es gratis.
+- 2026-12-30: PR #15 abierta. CodeRabbit deja 6 comentarios. Arreglados tres: el tamaño del buscador en la ficha 05, el coste de este plan, y «Gastado», que ya solo suma las llamadas de esa evaluación. En los otros tres el código no cambia: la confirmación después de la llamada de prueba, el límite del mes por petición (`DECISIONES.md`) y las llamadas cortadas en `show-decision`, que no se avisan.
+- 2026-12-29: H4 cerrada y publicada en el repositorio público. Plan de H5 escrito, pendiente de aprobación. Los precios de los tres modelos siguen igual que en el ADR-006 (OpenRouter, 2026-12-29).

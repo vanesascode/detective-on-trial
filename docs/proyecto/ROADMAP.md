@@ -6,10 +6,10 @@ Reglas del proyecto: [CONSTITUTION.md](CONSTITUTION.md)
 ## Estado actual
 
 - **Funcionalidad en curso:** F1, piloto 1
-- **Fase:** Build, bloque 1. H1, «Todo encaja», terminada. H2, «Lo que ve la detective», terminada. H3, «Sus herramientas», terminada. H4, «La detective decide», terminada. Las historias están en las [incidencias de GitHub](https://github.com/vanesascode/detective-on-trial/issues?q=is%3Aissue)
-- **Siguiente skill:** `build-implementation`, con H5, «Comparar modelos», de [`BACKLOG.md`](../piloto-1/BACKLOG.md)
+- **Fase:** Build, bloque 1. H1, «Todo encaja», terminada. H2, «Lo que ve la detective», terminada. H3, «Sus herramientas», terminada. H4, «La detective decide», terminada. H5, «Comparar modelos», terminada: juega `gpt-6-luna` sin razonar. Con ella acaba el bloque 1. Las historias están en las [incidencias de GitHub](https://github.com/vanesascode/detective-on-trial/issues?q=is%3Aissue)
+- **Siguiente paso:** la parada del bloque 1, en [`BACKLOG.md`](../piloto-1/BACKLOG.md): la usuaria repasa las piezas de aprendizaje, practica las preguntas y hace la retrospectiva. Después, `build-implementation` con H6, «Verla pensar», cuando ella lo diga
 - **Próxima puerta:** puerta 2, decidir al terminar el piloto. Sin fecha
-- **Última actualización:** 2026-12-29, al publicar el repositorio
+- **Última actualización:** 2026-12-30, al cerrar H5
 
 ## Funcionalidades
 

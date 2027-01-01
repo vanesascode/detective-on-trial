@@ -82,6 +82,10 @@ async def work_on(situation: Situation, model: Model, search: Search, on_step: O
     return added["decision"]
 
 
+def start_conversation(situation: Situation) -> list[AnyMessage]:
+    return [SystemMessage(instructions.INVESTIGATE), HumanMessage(build_context(situation))]
+
+
 def draw_graph(model: Model) -> str:
     return _build_graph(model).get_graph().draw_ascii()
 
@@ -97,11 +101,7 @@ def _build_graph(model: Model):
             "announce", [SystemMessage(instructions.ANNOUNCE), HumanMessage(request)]
         )
         # The conversation starts here, without the announcement: it must not weigh on the decision.
-        conversation = [
-            SystemMessage(instructions.INVESTIGATE),
-            HumanMessage(build_context(state["situation"])),
-        ]
-        return {"announcement": reply.text, "messages": conversation}
+        return {"announcement": reply.text, "messages": start_conversation(state["situation"])}
 
     async def agent(state: DetectiveState) -> dict[str, Any]:
         return {"messages": [await model.reply("agent", state["messages"], TOOLS)]}

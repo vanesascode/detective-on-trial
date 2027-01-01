@@ -32,13 +32,13 @@ LLM los lee ◄───────────── nuestro código ◄──
 | Pieza | Qué es |
 |---|---|
 | **Qdrant** | La base de datos que guarda los vectores y encuentra los más parecidos |
-| **Modelo pequeño** (*embedding*) | Convierte un texto en 384 números. No escribe ni conversa, como hace un LLM. Se llama `all-MiniLM-L6-v2` |
+| **Modelo pequeño** (*embedding*) | Convierte un texto en 768 números. No escribe ni conversa, como hace un LLM. Es `jina-embeddings-v2-base-es`; hasta el 2026-12-30 era `all-MiniLM-L6-v2`, que da 384 |
 | **Trozo** (*chunk*) | Cada texto que se guarda. Aquí no hay que trocear: el archivo ya son 30 datos cortos. Con documentos largos, sí |
 | **MCP** | La forma estándar de conectar una herramienta con un agente. Nuestro código habla así con Qdrant |
 
 ### Dónde está el modelo pequeño
 
-Es un fichero de unos 87 MB. Se descarga de internet la primera vez y **se queda guardado en el disco**. Al buscar, se carga en la memoria del ordenador, y se libera al cerrar el buscador. No se paga, y los textos no salen del ordenador.
+Es un fichero de unos 615 MB. Se descarga de internet la primera vez y **se queda guardado en el disco**. Al buscar, se carga en la memoria del ordenador, y se libera al cerrar el buscador. No se paga, y los textos no salen del ordenador.
 
 **Tiene que ser el mismo modelo al guardar y al buscar.** Cada modelo hace los números a su manera: con dos distintos, compararlos no tendría sentido.
 
@@ -48,13 +48,13 @@ Es un fichero de unos 87 MB. Se descarga de internet la primera vez y **se queda
 
 | Modelo | Tamaño | Números por texto | Idiomas |
 |---|---|---|---|
-| `all-MiniLM-L6-v2` (el nuestro) | 0,09 GB | 384 | Inglés |
+| `all-MiniLM-L6-v2` (el primero que usamos) | 0,09 GB | 384 | Inglés |
 | `paraphrase-multilingual-MiniLM-L12-v2` | 0,22 GB | 384 | Unos 50 |
-| `jina-embeddings-v2-base-es` | 0,64 GB | 768 | Español e inglés |
+| `jina-embeddings-v2-base-es` (el nuestro) | 0,64 GB | 768 | Español e inglés |
 | `multilingual-e5-large` | 2,24 GB | 1024 | Unos 100 |
 
 - **Más números** permiten más matices, pero el modelo pesa más y tarda más.
-- **No se elige por su ficha: se mide,** igual que el modelo del agente. El nuestro está pensado para inglés y ganó por poco al de varios idiomas con textos en español. Cómo se mide está en el [ADR-007](../piloto-1/adr/ADR-007-embedding-model.md).
+- **No se elige por su ficha: se mide,** igual que el modelo del agente. El primero estaba pensado para inglés. Al medirlo con las búsquedas de la detective, ganó uno hecho para español. Los ejemplos están en [`07-comparar-modelos.md`](07-comparar-modelos.md).
 - **Al cambiar de modelo hay que volver a guardar los datos.** Nuestro código lo hace solo.
 - **Los de pago, como los de OpenAI, no se pueden usar con `mcp-server-qdrant`.** Es un límite de ese programa y no de Qdrant, que guarda los números sin importarle qué modelo los hizo. Harían falta otro programa o código propio.
 

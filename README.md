@@ -92,6 +92,99 @@ Al llegar a 10 dólares en el mes, no llama a ningún modelo.
 
 Cada llamada se apunta en Supabase, en la tabla `model_calls`. Para verla en su web, en Table Editor, cambia el esquema `public` por `detective_on_trial`.
 
+## Evaluar y comparar modelos
+
+Desde la carpeta `server`, con el `.env` relleno. Las notas se guardan en LangSmith.
+
+| Qué hace | Comando | ¿Gasta? |
+|---|---|---|
+| Lanza las 12 peticiones con un modelo, tres veces, y enseña sus notas | `uv run evaluate-model openai/gpt-6-luna none --times 3` | **Sí** |
+| Pone en una tabla la última evaluación completa de cada modelo | `uv run compare-models` | No |
+| Compara los modelos que buscan en el archivo, con lo que ya buscó la detective | `uv run compare-searches` | No |
+
+### Cómo funciona `evaluate-model`
+
+Se le dice el modelo y cuánto razona antes de contestar (*reasoning effort*). Antes de lanzar nada, calcula lo que puede costar y pide confirmación:
+
+```text
+Qué va a pasar
+  La detective resolverá las 12 peticiones del caso, 3 veces cada una.
+  Modelo: openai/gpt-6-luna. Cuánto razona antes de contestar: none.
+  Después verás sus notas, comparadas con las soluciones.
+
+Cuánto puede costar
+  Lo normal:  unos 0,06 $
+  Como mucho: unos 0,26 $, si da todas las vueltas posibles
+    No cuenta las llamadas que se repitan por un fallo. De las que se cortan
+    por tardar demasiado, OpenRouter no nos dice el precio.
+  Este mes te quedan 9,70 $.
+  (Es barato. Lo normal con claude-haiku-5.5 son unos 0,11 $.)
+
+De dónde sale
+  Los modelos cobran por ficha (token), que es un trozo de texto.
+  Este cobra 0,10 $ por cada millón que lee y 0,50 $ por cada millón que escribe.
+  Cada modelo corta el mismo texto en más o menos fichas.
+  Le hemos mandado un texto de prueba, y gpt-6-luna lo corta en 2969 fichas.
+  (Referencia: claude-haiku-5.5 lo corta en 5293.)
+  La cuenta completa está en README.md, en «Cómo funciona evaluate-model».
+
+¿Lo lanzo? (s/n)
+```
+
+La línea que dice si es barato o caro lo compara con `claude-haiku-5.5`, el modelo que más ha costado hasta ahora.
+
+**Por qué hace una prueba.** Los modelos cobran por ficha (*token*), que es un trozo de texto, y cada uno corta el texto a su manera. Dos modelos con el mismo precio pueden costar muy distinto por el mismo trabajo. Por eso se le manda un texto una sola vez y se mira en cuántas fichas lo cuenta.
+
+**Cómo sale el margen.** De `claude-haiku-5.5` ya se sabe cuánto gasta en una evaluación entera, así que sirve de referencia. Si otro modelo cuenta la mitad de fichas que él, se calcula la mitad de gasto, y se multiplica por su precio.
+
+- **Lo normal:** lo que gasta Haiku de media, ajustado con la prueba. Puede salir menos si el proveedor rebaja el texto repetido (*prompt caching*).
+- **El peor caso:** 8 llamadas por petición, todas tan grandes como la mayor que se ha visto. No cuenta las llamadas que se repiten por un fallo.
+
+**El cálculo, paso a paso,** con Luna y tres vueltas, que son 36 peticiones (12 × 3). Los precios son 0,10 dólares por millón de fichas leídas y 0,50 por millón escritas:
+
+```text
+1. Cuánto cuenta Luna comparada con Haiku
+   2.969 / 5.293 = 0,56
+
+2. Lo normal: Haiku lee 23.000 fichas y escribe 1.500 en cada petición
+   una petición:   23.000 × 0,10 / 1.000.000  +  1.500 × 0,50 / 1.000.000  =  0,00305
+   las 36:         0,00305 × 36    =  0,1098
+   ajustado:       0,1098 × 0,56   =  0,0616 dólares
+
+3. El peor caso: 8 llamadas por petición, de 10.500 fichas leídas y 1.100 escritas
+   una llamada:    10.500 × 0,10 / 1.000.000  +  1.100 × 0,50 / 1.000.000  =  0,0016
+   las 36:         0,0016 × 8 × 36  =  0,4608
+   ajustado:       0,4608 × 0,56    =  0,2585 dólares
+```
+
+El programa no redondea hasta el final, así que el 0,56 lleva más decimales.
+
+**Lo que calcula y lo que costó de verdad,** en dólares, con tres vueltas de cada modelo (2026-12-30). Los tres cobran lo mismo por ficha:
+
+| Modelo | Fichas en la prueba | Sin ajustar con la prueba | Ajustado con la prueba | Costó |
+|---|---|---|---|---|
+| Haiku `none` | 5.293 | 0,11 a 0,46 | 0,11 a 0,46 | 0,108 |
+| Ember `minimal` | 3.469 | 0,11 a 0,46 | 0,07 a 0,30 | 0,039 |
+| Luna `none` | 2.969 | 0,11 a 0,46 | 0,06 a 0,26 | 0,040 |
+
+Sin la prueba, a los tres se les calcularía lo mismo. Ember y Luna costaron aún menos por la rebaja del texto repetido, que el cálculo no cuenta. Sin esa rebaja, Luna habría costado 0,059 y Ember, 0,079.
+
+**La prueba ya gasta,** aunque después contestes `n`: menos de una décima de céntimo con los modelos de la lista.
+
+**La prueba no sabe** si el modelo escribirá o razonará mucho. Con uno nuevo, lanza primero una sola vuelta (sin `--times`).
+
+Con los modelos de la lista, tres vueltas costaron entre 0,04 y 0,11 dólares. Lanza las evaluaciones de una en una. Si el peor caso no cabe en lo que queda del mes, no empieza.
+
+**Si cortas una evaluación a medias,** `compare-models` no la usa: enseña la anterior que esté completa.
+
+**Para probar otro modelo,** añade una línea a `MODELS`, en `server/src/detective_on_trial/services/model_client.py`. El primero de la lista es el que se usa para jugar.
+
+`compare-searches` descarga unos 950 MB la primera vez.
+
+![La tabla de compare-models, con cuatro modelos](docs/aprendizaje/models-comparison-30-12-2026.png)
+
+Cómo se leen estos resultados: [Comparar modelos](docs/aprendizaje/07-comparar-modelos.md).
+
 ## Pasar las pruebas
 
 Las de la página, desde la carpeta `web`. No necesitan internet ni `.env`:
@@ -120,6 +213,9 @@ Para pasar solo una parte:
 | El tope de 10 $ al mes | `uv run pytest -v tests/test_spending_tracker.py` |
 | Los pasos de la detective, con un modelo inventado y sin tocar Supabase | `uv run pytest -v tests/test_graph.py` |
 | El comando `show-decision`, con un modelo inventado | `uv run pytest -v tests/test_show_decision.py` |
+| Las notas y la evaluación, con un LangSmith inventado y sin tocar Supabase | `uv run pytest -v tests/test_scoring.py tests/test_experiment.py` |
+| Las tablas que comparan modelos y buscadores, sin tocar Supabase | `uv run pytest -v tests/test_result_tables.py tests/test_model_comparison.py tests/test_search_comparison.py` |
+| El comando `evaluate-model`, con un modelo y un LangSmith inventados | `uv run pytest -v tests/test_evaluate_model.py` |
 | La base de datos | `uv run pytest -v tests/test_database.py` |
 | La respuesta de `/api/health` | `uv run pytest -v tests/test_health.py` |
 
@@ -153,6 +249,20 @@ uv run pyright
 | Fallan las pruebas de la base de datos y las de las claves pasan | Lo mismo: Supabase, internet o `DATABASE_URL` |
 
 Antes de copiar un error en otro sitio, comprueba que no salga tu contraseña.
+
+## Borrarlo todo cuando ya no se use
+
+Al borrar la carpeta del proyecto se van también las librerías (`.venv` y `node_modules`) y los datos del buscador (`server/qdrant_data` y `server/qdrant_data_evaluation`). Lo demás está fuera y se borra aparte:
+
+| Qué | Dónde está | Cómo se borra |
+|---|---|---|
+| Los modelos de la búsqueda, hasta 1 GB | En Windows, `%LOCALAPPDATA%\Temp\fastembed_cache` | Escribe esa ruta en el Explorador de archivos y borra las carpetas `models--…`. Si otro proyecto usa `fastembed`, los volverá a descargar |
+| El programa del buscador, `mcp-server-qdrant` | En la caché de `uv`, junto a lo de otros proyectos | `uv cache prune` quita lo que ya no se usa. `uv cache clean` la vacía entera, y los demás proyectos volverán a descargar lo suyo |
+| Las peticiones y las evaluaciones | En LangSmith, en «Datasets & Experiments» | Borra `detective-on-trial-last-chime` |
+| Lo que se ha gastado en cada llamada | En Supabase, en los esquemas `detective_on_trial` y `detective_on_trial_test` | Borra esos dos esquemas. Borra el proyecto entero solo si no guarda nada más |
+| La clave de OpenRouter | En la web de OpenRouter | Bórrala, para que nadie pueda gastar con ella |
+
+Mientras se use el proyecto, no hace falta borrar nada. Si se borran los modelos, se descargan otra vez al buscar.
 
 ## Más información
 

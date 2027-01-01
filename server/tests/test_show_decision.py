@@ -75,7 +75,7 @@ def test_shows_every_step_the_decision_and_the_cost(
         "Razonamiento: Bruno vive en ese barco",
         "Detective: Al final no voy.",
         "Decisión: keep_investigating · Horas: 0 · Artículos: REG-01, REG-05",
-        f"{MODELS[0]} · 0 segundos · 0,0042 $",
+        f"{MODELS[0]['model']} · 0 segundos · 0,0042 $",
     ]
     places = [output.find(text) for text in shown]
     assert -1 not in places
@@ -96,7 +96,7 @@ def test_at_the_limit_no_model_is_called_and_it_says_why(
         pytest.fail("a model has been called")
 
     monkeypatch.setattr(terminal, "ModelClient", connect)
-    SpendingTracker(connection, "game").record_call("agent", MODELS[0], Decimal(10), 1.5)
+    SpendingTracker(connection, "game").record_call("agent", MODELS[0]["model"], Decimal(10), 1.5)
     with pytest.raises(SystemExit) as stopped:
         terminal.show_decision()
     assert stopped.value.code == 1
